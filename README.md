@@ -22,6 +22,7 @@ Released under the [Zero-Clause BSD License](LICENSE).
 >     - Grok 4.7 (Cursor)
 >     - GPT-6 Astra (Codex)
 >     - GPT-6.1 Sol (Codex)
+>     - Gemini 4 Neon/Hydrogen (Antigravity)
 > - それ以外の各ファイルは、原則として人間(Ayasaka-Koto)が作成しています。ただし、以下の例外を含みます
 >     - 数行程度の自明な実装で、人間が書いてもAIが書いても同じコードを書くであろうと予想し、実際そうであったもの ("リッチなコピペ"としての利用)
 >     - 一部のJSDoc `@example`のコード
