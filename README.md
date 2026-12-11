@@ -24,6 +24,7 @@ Released under the [Zero-Clause BSD License](LICENSE).
 >     - GPT-6.1 Sol (Codex)
 > - それ以外の各ファイルは、原則として人間(Ayasaka-Koto)が作成しています。ただし、以下の例外を含みます
 >     - 数行程度の自明な実装で、人間が書いてもAIが書いても同じコードを書くであろうと予想し、実際そうであったもの ("リッチなコピペ"としての利用)
+>     - 一部のJSDoc `@example`のコード
 >     - 各ファイルのコードを実装するための、アルゴリズムなどの学習 (主にPerplexity Education Proの"ステップバイステップで学ぶ"を利用しています)
 
 > [!TIP]

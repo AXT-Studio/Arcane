@@ -129,6 +129,18 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: `initialValues`を与えた場合 最悪O(N) (Nは初期値`initialValues`のサイズ)、そうでない場合 最悪O(1)
      *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(
+     *     0, // e: 区間和の単位元は0
+     *     (a, b) => a + b, // op: 区間の総和を求める関数
+     *     (s, f, len) => s + f * len, // mapping: 長さlenの区間に一律fを加算すると和はf * len増える
+     *     0, // id: 加算の単位元は0
+     *     (newF, oldF) => newF + oldF, // composition: 加算の合成は足し算でOK
+     *     [1, 2, 3, 4, 5], // initialValues: 初期配列
+     * );
+     * ```
+     *
      * @param e - [区間総積] モノイド演算の単位元
      * @param op - [区間総積] モノイド演算を表す純粋関数
      * @param mapping - [区間作用] 作用を行う純粋関数
@@ -255,6 +267,14 @@ export class LazyReversibleRBST<S, F> {
      * 現在の木が持つ要素数を返します。
      *
      * 時間計算量: 最悪O(1)
+     *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * console.log(rbst.size); // => 5
+     * rbst.insert(5, 6); // ※(0-indexedで)5番目に`6`を追加
+     * console.log(rbst.size); // => 6
+     * ```
      */
     get size(): number {
         return this.#getSize(this.#root);
@@ -266,12 +286,21 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
      *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * const right = rbst.split(2);
+     * console.log(rbst.toArray()); // => [1, 2]
+     * console.log(right.toArray()); // => [3, 4, 5]
+     * ```
+     *
      * @param k - こちら側に先頭いくつを残すか
      * @returns - もともとの木の先頭`k`個以外を要素として持つ木
      * @throws {RangeError} - kがこの木が持つ要素数より大きいか0未満の場合
      */
     split(k: number): LazyReversibleRBST<S, F> {
-        if (k < 0 || k > this.size || !Number.isSafeInteger(k)) throw new RangeError("k must be an integer in [0, size]");
+        if (k < 0 || k > this.size || !Number.isSafeInteger(k))
+            throw new RangeError("k must be an integer in [0, size]");
         const [left, right] = this.#split(this.#root, k);
         this.#root = left;
         const R = new LazyReversibleRBST(this.#e, this.#op, this.#mapping, this.#id, this.#composition);
@@ -284,6 +313,15 @@ export class LazyReversibleRBST<S, F> {
      * 操作後、`other`は要素を持たない(空の)木になります。
      *
      * 時間計算量: 期待O(log N) (Nは合計要素数)
+     *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const left = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2]);
+     * const right = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [3, 4, 5]);
+     * left.merge(right);
+     * console.log(left.toArray()); // => [1, 2, 3, 4, 5]
+     * console.log(right.size); // => 0 (結合後、otherは空になる)
+     * ```
      *
      * @param other - 後ろに結合する別の木
      * @throws {Error} - otherに自身を指定した場合
@@ -300,6 +338,14 @@ export class LazyReversibleRBST<S, F> {
      * そのような要素が存在しない場合は`undefined`を返します。
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
+     *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [10, 20, 30]);
+     * console.log(rbst.at(1)); // => 20
+     * console.log(rbst.at(-1)); // => 30 (後ろから1番目)
+     * console.log(rbst.at(5)); // => undefined (範囲外)
+     * ```
      *
      * @param k - 何番目の要素を得るか。0-indexed
      * @returns - 配列の`k`番目の要素 (`k`が負数なら後ろから`-k`番目の要素。存在しない場合`undefined`)
@@ -333,12 +379,20 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
      *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * rbst.set(2, 10);
+     * console.log(rbst.toArray()); // => [1, 2, 10, 4, 5]
+     * ```
+     *
      * @param k - 何番目の要素を変更するか。0-indexed
      * @param val - 変更後の値
      * @throws {RangeError} - kが0未満・size以上・非整数の場合
      */
     set(k: number, val: S): void {
-        if (k < 0 || k >= this.size || !Number.isSafeInteger(k)) throw new RangeError("k must be an integer in [0, size - 1]");
+        if (k < 0 || k >= this.size || !Number.isSafeInteger(k))
+            throw new RangeError("k must be an integer in [0, size - 1]");
         const updateStack: RBSTNode<S, F>[] = [];
         let currentNode = this.#root;
         let currentK = k;
@@ -373,12 +427,21 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
      *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 4]);
+     * rbst.insert(2, 3); // 2番目(0-indexed)の直前に3を挿入
+     * rbst.insert(4, 5); // 末尾(sizeと同じindex)に5を挿入
+     * console.log(rbst.toArray()); // => [1, 2, 3, 4, 5]
+     * ```
+     *
      * @param k - 何番目の要素の直前に挿入するか。(sizeと同じだと末尾)
      * @param val - 挿入する値
      * @throws {RangeError} - kが0未満・size超過・非整数の場合
      */
     insert(k: number, val: S): void {
-        if (k < 0 || k > this.size || !Number.isSafeInteger(k)) throw new RangeError("k must be an integer in [0, size]");
+        if (k < 0 || k > this.size || !Number.isSafeInteger(k))
+            throw new RangeError("k must be an integer in [0, size]");
         // 先頭k個とそれ以外で切る
         const [head, tail] = this.#split(this.#root, k);
         // 挿入するノードを作る
@@ -392,6 +455,13 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
      *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * rbst.delete(2);
+     * console.log(rbst.toArray()); // => [1, 2, 4, 5]
+     * ```
+     *
      * @param k - 何番目の要素を削除するか
      * @throws {RangeError} - kが0未満・size以上・非整数の場合
      */
@@ -403,6 +473,12 @@ export class LazyReversibleRBST<S, F> {
      * 配列の区間[l, r)の区間モノイド積を計算します。
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
+     *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * console.log(rbst.query(1, 4)); // => 9 (index 1〜3 の和: 2 + 3 + 4)
+     * ```
      *
      * @param l - 区間の左端 (0-indexed, l含む)
      * @param r - 区間の右端 (0-indexed, r含まない)
@@ -428,6 +504,12 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: 最悪O(1)
      *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * console.log(rbst.queryAll()); // => 15 (1 + 2 + 3 + 4 + 5)
+     * ```
+     *
      * @returns - 区間[0, size)のモノイド積
      */
     queryAll(): S {
@@ -438,6 +520,14 @@ export class LazyReversibleRBST<S, F> {
      * 配列の区間[l, r)すべての要素に、パラメーター`f`で表される作用を適用します。
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
+     *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * rbst.apply(1, 4, 10); // index 1〜3 の要素に10を加算
+     * console.log(rbst.toArray()); // => [1, 12, 13, 14, 5]
+     * console.log(rbst.query(1, 4)); // => 39 (12 + 13 + 14)
+     * ```
      *
      * @param l - 区間の左端 (0-indexed, l含む)
      * @param r - 区間の右端 (0-indexed, r含まない)
@@ -462,6 +552,13 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
      *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * rbst.reverse(1, 4); // index 1〜3 ([2, 3, 4]) を反転
+     * console.log(rbst.toArray()); // => [1, 4, 3, 2, 5]
+     * ```
+     *
      * @param l - 区間の左端 (0-indexed, l含む)
      * @param r - 区間の右端 (0-indexed, r含まない)
      * @throws {RangeError} - l <= rでないか、範囲外を含む区間を指定したとき
@@ -484,6 +581,13 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
      *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * rbst.applyAt(2, 10); // 2番目の要素に10を加算
+     * console.log(rbst.at(2)); // => 13
+     * ```
+     *
      * @param k - 作用を適用する要素のindex (0-indexed)
      * @param f - `k`番目に適用する作用
      * @throws {RangeError} - 範囲外を指定したとき
@@ -497,6 +601,13 @@ export class LazyReversibleRBST<S, F> {
      * 具体的には、[l, m)と[m, r)の入れ替えを行います。
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
+     *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * rbst.rotate(1, 3, 5); // [1, 3) ([2, 3]) と [3, 5) ([4, 5]) を入れ替え
+     * console.log(rbst.toArray()); // => [1, 4, 5, 2, 3]
+     * ```
      *
      * @param l - 巡回シフト範囲の左端 (0-indexed, l含む)
      * @param m - シフト後に左端に来る要素のindex (0-indexed)
@@ -527,6 +638,13 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
      *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * rbst.deleteRange(1, 4); // index 1〜3 を削除
+     * console.log(rbst.toArray()); // => [1, 5]
+     * ```
+     *
      * @param l - 区間の左端 (0-indexed, l含む)
      * @param r - 区間の右端 (0-indexed, r含まない)
      * @throws {RangeError} - l <= rでないか、範囲外を含む区間を指定したとき
@@ -548,6 +666,15 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
      *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 5]);
+     * const other = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [2, 3, 4]);
+     * rbst.insertTree(1, other); // 1番目(0-indexed)の直前にotherを挿入
+     * console.log(rbst.toArray()); // => [1, 2, 3, 4, 5]
+     * console.log(other.size); // => 0 (挿入後、otherは空になる)
+     * ```
+     *
      * @param k - 何番目の要素の直前に挿入するか。(sizeと同じだと末尾)
      * @param other - 挿入する配列(木)
      * @throws {Error} - otherに自身を指定した場合
@@ -555,7 +682,8 @@ export class LazyReversibleRBST<S, F> {
      */
     insertTree(k: number, other: LazyReversibleRBST<S, F>): void {
         if (other === this) throw new Error("Cannot insert a tree into itself");
-        if (k < 0 || k > this.size || !Number.isSafeInteger(k)) throw new RangeError("k must be an integer in [0, size]");
+        if (k < 0 || k > this.size || !Number.isSafeInteger(k))
+            throw new RangeError("k must be an integer in [0, size]");
         // [0, k)と[k, size)に分ける
         const [head, tail] = this.#split(this.#root, k);
         // other.#rootを間に挟むようにmerge
@@ -584,6 +712,13 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: 最悪O(N) (Nは要素数)
      *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * rbst.reverse(0, 3);
+     * console.log(rbst.toArray()); // => [3, 2, 1, 4, 5]
+     * ```
+     *
      * @returns - 現在このインスタンスが持っている要素を順番通り配列に書き出したもの
      */
     toArray(): S[] {
@@ -596,6 +731,31 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: 全要素の反復が最悪O(N) (Nは要素数)
      *
+     * @example for...of ループを用いた反復処理
+     * このメソッドが存在することで、`for...of`ループを使用して`Treap`内の要素を反復処理できます。
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3]);
+     * for (const val of rbst) {
+     *     console.log(val);
+     * }
+     * // Expected Log Outputs :
+     * // <number> 1
+     * // <number> 2
+     * // <number> 3
+     * ```
+     *
+     * @example イテレーターを手動で手繰る
+     * 返されたイテレーターオブジェクトの`next()`メソッドを手動で呼び出すことで、反復処理の制御を細かく行うこともできます。
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3]);
+     * const iterator = rbst[Symbol.iterator]();
+     * console.log(iterator.next().value); // Expected Log Output : 1
+     * console.log(iterator.next().value); // Expected Log Output : 2
+     * console.log(iterator.next().value); // Expected Log Output : 3
+     * console.log(iterator.next().done);  // Expected Log Output : true
+     * console.log(iterator.next().value); // Expected Log Output : undefined
+     * ```
+     *
      * @yields 配列内の要素
      */
     *[Symbol.iterator](): Generator<S, void, undefined> {
@@ -607,6 +767,13 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
      *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * // l = 1 から始めて、区間和が6以下である最大のrを探索
+     * console.log(rbst.maxRight(1, (sum) => sum <= 6)); // => 3 ([1, 3)の和は2+3=5で6以下、[1, 4)の和は9で6超過のため)
+     * ```
+     *
      * @param l - 区間の左端 (0-indexed, l含む)
      * @param fn - 区間の総モノイド積が満たすべき条件 (積`s: S`を取って条件を満たすかをbooleanで返す関数)
      * @returns - 条件を満たす最長の区間[l, r)の`r` (0-indexed, r含まない)
@@ -615,7 +782,8 @@ export class LazyReversibleRBST<S, F> {
      */
     maxRight(l: number, fn: (s: S) => boolean): number {
         if (!fn(this.#e)) throw new Error("fn(e) must be true");
-        if (l < 0 || l > this.size || !Number.isSafeInteger(l)) throw new RangeError("l must be an integer in [0, size]");
+        if (l < 0 || l > this.size || !Number.isSafeInteger(l))
+            throw new RangeError("l must be an integer in [0, size]");
         if (l === this.size) return this.size;
         // 一旦lより左は除外する
         const [head, range] = this.#split(this.#root, l);
@@ -657,6 +825,13 @@ export class LazyReversibleRBST<S, F> {
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
      *
+     * @example 作用: 区間加算 / 区間総積: 区間和
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3, 4, 5]);
+     * // r = 5 から始めて、区間和が10以下である最小のlを探索
+     * console.log(rbst.minLeft(5, (sum) => sum <= 10)); // => 3 ([3, 5)の和は4+5=9で10以下、[2, 5)の和は12で10超過のため)
+     * ```
+     *
      * @param r - 区間の右端 (0-indexed, r含まない)
      * @param fn - 区間の総モノイド積が満たすべき条件 (積`s: S`を取って条件を満たすかをbooleanで返す関数)
      * @returns - 条件を満たす最長の区間[l, r)の`l` (0-indexed, l含む)
@@ -665,7 +840,8 @@ export class LazyReversibleRBST<S, F> {
      */
     minLeft(r: number, fn: (s: S) => boolean): number {
         if (!fn(this.#e)) throw new Error("fn(e) must be true");
-        if (r < 0 || r > this.size || !Number.isSafeInteger(r)) throw new RangeError("r must be an integer in [0, size]");
+        if (r < 0 || r > this.size || !Number.isSafeInteger(r))
+            throw new RangeError("r must be an integer in [0, size]");
         if (r === 0) return 0;
         // 一旦rより右は除外する
         const [range, tail] = this.#split(this.#root, r);
@@ -704,9 +880,17 @@ export class LazyReversibleRBST<S, F> {
 
     /**
      * 配列が`compareFn`でソートされていることを前提として、`val`**以上**と判定される最初の要素のindexを取得します。
-     * そのようなキーが存在しない場合はundefinedを返します。
+     * そのような要素が存在しない場合はundefinedを返します。
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
+     *
+     * @example 作用: 区間加算 / 区間総積: 区間和 (昇順ソート済み配列での探索)
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 3, 3, 5]);
+     * console.log(rbst.lowerBound(3, (a, b) => a - b)); // => { index: 1, value: 3 } (重複時は最初のindex)
+     * console.log(rbst.lowerBound(4, (a, b) => a - b)); // => { index: 3, value: 5 }
+     * console.log(rbst.lowerBound(6, (a, b) => a - b)); // => undefined
+     * ```
      *
      * @param val - 基準値
      * @param compareFn - ソート比較関数(aがbより先なら負、aがbより後なら正、順序が等しいなら0を返す)
@@ -751,9 +935,16 @@ export class LazyReversibleRBST<S, F> {
 
     /**
      * 配列が`compareFn`でソートされていることを前提として、`val`**を超える**と判定される最初の要素のindexを取得します。
-     * そのようなキーが存在しない場合はundefinedを返します。
+     * そのような要素が存在しない場合はundefinedを返します。
      *
      * 時間計算量: 期待O(log N) (Nは要素数)
+     *
+     * @example 作用: 区間加算 / 区間総積: 区間和 (昇順ソート済み配列での探索)
+     * ```ts
+     * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 3, 3, 5]);
+     * console.log(rbst.upperBound(3, (a, b) => a - b)); // => { index: 3, value: 5 } (3より大きい最初の要素)
+     * console.log(rbst.upperBound(5, (a, b) => a - b)); // => undefined
+     * ```
      *
      * @param val - 基準値
      * @param compareFn - ソート比較関数(aがbより先なら負、aがbより後なら正、順序が等しいなら0を返す)
