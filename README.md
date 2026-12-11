@@ -39,43 +39,23 @@ Released under the [Zero-Clause BSD License](LICENSE).
 
 ## Installation
 
-このライブラリは[JSR](https://jsr.io/@ayaexptech/arcane)パッケージとして公開されています。
+このライブラリはJSRにて公開されています。パッケージ名は[`@ayaexptech/arcane`](https://jsr.io/@ayaexptech/arcane)です。
 
-- Web (esm.sh CDN)
+- Web (via esm.sh CDN)
     ```js
     import * as arcane from "https://esm.sh/jsr/@ayaexptech/arcane";
+    import { BinarySearch } from "https://esm.sh/jsr/@ayaexptech/arcane";
     ```
-- npm
-    ```bash
+- npm, pnpm, Bun, Vite+
+    ```sh
     npx jsr add @ayaexptech/arcane
-    ```
-    ```js
-    import * as arcane from "@ayaexptech/arcane";
-    ```
-- pnpm
-    ```bash
     pnpm add jsr:@ayaexptech/arcane
-    ```
-    ```js
-    import * as arcane from "@ayaexptech/arcane";
-    ```
-- Deno (Add Package)
-    ```bash
-    deno add jsr:@ayaexptech/arcane
-    ```
-    ```js
-    import * as arcane from "@ayaexptech/arcane";
-    ```
-- Deno (Adhoc Import)
-    ```js
-    import * as arcane from "jsr:@ayaexptech/arcane";
-    ```
-- Bun
-    ```bash
     bunx jsr add @ayaexptech/arcane
+    vp add jsr:@ayaexptech/arcane # pnpm 10.9以降、もしくはyarn 4.9以降に委譲される場合に限る
     ```
-    ```js
+    ```ts
     import * as arcane from "@ayaexptech/arcane";
+    import { BinarySearch } from "@ayaexptech/arcane";
     ```
 
 ## Contributing
