@@ -271,7 +271,7 @@ export class LazyReversibleRBST<S, F> {
      * @throws {RangeError} - kがこの木が持つ要素数より大きいか0未満の場合
      */
     split(k: number): LazyReversibleRBST<S, F> {
-        if (k < 0 || k > this.size || !Number.isSafeInteger(k)) throw new RangeError("TODO: エラーメッセージ考える");
+        if (k < 0 || k > this.size || !Number.isSafeInteger(k)) throw new RangeError("k must be an integer in [0, size]");
         const [left, right] = this.#split(this.#root, k);
         this.#root = left;
         const R = new LazyReversibleRBST(this.#e, this.#op, this.#mapping, this.#id, this.#composition);
@@ -289,7 +289,7 @@ export class LazyReversibleRBST<S, F> {
      * @throws {Error} - otherに自身を指定した場合
      */
     merge(other: LazyReversibleRBST<S, F>): void {
-        if (other === this) throw new Error("TODO: エラーメッセージ考える");
+        if (other === this) throw new Error("Cannot merge a tree with itself");
         this.#root = this.#merge(this.#root, other.#root);
         other.#root = null;
     }
@@ -338,7 +338,7 @@ export class LazyReversibleRBST<S, F> {
      * @throws {RangeError} - kが0未満・size以上・非整数の場合
      */
     set(k: number, val: S): void {
-        if (k < 0 || k >= this.size || !Number.isSafeInteger(k)) throw new RangeError("TODO: エラーメッセージ考える");
+        if (k < 0 || k >= this.size || !Number.isSafeInteger(k)) throw new RangeError("k must be an integer in [0, size - 1]");
         const updateStack: RBSTNode<S, F>[] = [];
         let currentNode = this.#root;
         let currentK = k;
@@ -378,7 +378,7 @@ export class LazyReversibleRBST<S, F> {
      * @throws {RangeError} - kが0未満・size超過・非整数の場合
      */
     insert(k: number, val: S): void {
-        if (k < 0 || k > this.size || !Number.isSafeInteger(k)) throw new RangeError("TODO: エラーメッセージ考える");
+        if (k < 0 || k > this.size || !Number.isSafeInteger(k)) throw new RangeError("k must be an integer in [0, size]");
         // 先頭k個とそれ以外で切る
         const [head, tail] = this.#split(this.#root, k);
         // 挿入するノードを作る
@@ -411,7 +411,7 @@ export class LazyReversibleRBST<S, F> {
      */
     query(l: number, r: number): S {
         if (l < 0 || r > this.size || l > r || !Number.isSafeInteger(l) || !Number.isSafeInteger(r))
-            throw new RangeError("TODO: エラーメッセージ考える");
+            throw new RangeError("l and r must be integers satisfying 0 <= l <= r <= size");
         if (l === r) return this.#e;
         // 先頭r個とそれ以降で分割 → 前者を先頭l個とそれ以降で分割
         const [rem, tail] = this.#split(this.#root, r);
@@ -446,7 +446,7 @@ export class LazyReversibleRBST<S, F> {
      */
     apply(l: number, r: number, f: F): void {
         if (l < 0 || r > this.size || l > r || !Number.isSafeInteger(l) || !Number.isSafeInteger(r))
-            throw new RangeError("TODO: エラーメッセージ考える");
+            throw new RangeError("l and r must be integers satisfying 0 <= l <= r <= size");
         if (l === r) return;
         // 先頭r個とそれ以降で分割 → 前者を先頭l個とそれ以降で分割
         const [rem, tail] = this.#split(this.#root, r);
@@ -468,7 +468,7 @@ export class LazyReversibleRBST<S, F> {
      */
     reverse(l: number, r: number): void {
         if (l < 0 || r > this.size || l > r || !Number.isSafeInteger(l) || !Number.isSafeInteger(r))
-            throw new RangeError("TODO: エラーメッセージ考える");
+            throw new RangeError("l and r must be integers satisfying 0 <= l <= r <= size");
         if (l === r) return;
         // 先頭r個とそれ以降で分割 → 前者を先頭l個とそれ以降で分割
         const [rem, tail] = this.#split(this.#root, r);
@@ -513,7 +513,7 @@ export class LazyReversibleRBST<S, F> {
             !Number.isSafeInteger(r) ||
             !Number.isSafeInteger(m)
         )
-            throw new RangeError("TODO: エラーメッセージ考える");
+            throw new RangeError("l, m, r must be integers satisfying 0 <= l <= m <= r <= size");
         if (l === r) return;
         // head [0, l)・left [l, m)・right [m, r)・tail [r, size)に分けて、head→right→left→tailの順につなぎ直す
         const [rem1, tail] = this.#split(this.#root, r);
@@ -533,7 +533,7 @@ export class LazyReversibleRBST<S, F> {
      */
     deleteRange(l: number, r: number): void {
         if (l < 0 || r > this.size || l > r || !Number.isSafeInteger(l) || !Number.isSafeInteger(r))
-            throw new RangeError("TODO: エラーメッセージ考える");
+            throw new RangeError("l and r must be integers satisfying 0 <= l <= r <= size");
         if (l === r) return;
         // [l, r)とその前後に分ける
         const [rem, tail] = this.#split(this.#root, r);
@@ -554,8 +554,8 @@ export class LazyReversibleRBST<S, F> {
      * @throws {RangeError} - kが0未満・size超過・非整数の場合
      */
     insertTree(k: number, other: LazyReversibleRBST<S, F>): void {
-        if (other === this) throw new Error("TODO: エラーメッセージ考える");
-        if (k < 0 || k > this.size || !Number.isSafeInteger(k)) throw new RangeError("TODO: エラーメッセージ考える");
+        if (other === this) throw new Error("Cannot insert a tree into itself");
+        if (k < 0 || k > this.size || !Number.isSafeInteger(k)) throw new RangeError("k must be an integer in [0, size]");
         // [0, k)と[k, size)に分ける
         const [head, tail] = this.#split(this.#root, k);
         // other.#rootを間に挟むようにmerge
@@ -614,8 +614,8 @@ export class LazyReversibleRBST<S, F> {
      * @throws {Error} - `fn(e)`は`true`である必要があり、そうでない場合はError
      */
     maxRight(l: number, fn: (s: S) => boolean): number {
-        if (!fn(this.#e)) throw new Error("TODO: エラーメッセージ考える");
-        if (l < 0 || l > this.size || !Number.isSafeInteger(l)) throw new RangeError("TODO: エラーメッセージ考える");
+        if (!fn(this.#e)) throw new Error("fn(e) must be true");
+        if (l < 0 || l > this.size || !Number.isSafeInteger(l)) throw new RangeError("l must be an integer in [0, size]");
         if (l === this.size) return this.size;
         // 一旦lより左は除外する
         const [head, range] = this.#split(this.#root, l);
@@ -664,8 +664,8 @@ export class LazyReversibleRBST<S, F> {
      * @throws {Error} - `fn(e)`は`true`である必要があり、そうでない場合はError
      */
     minLeft(r: number, fn: (s: S) => boolean): number {
-        if (!fn(this.#e)) throw new Error("TODO: エラーメッセージ考える");
-        if (r < 0 || r > this.size || !Number.isSafeInteger(r)) throw new RangeError("TODO: エラーメッセージ考える");
+        if (!fn(this.#e)) throw new Error("fn(e) must be true");
+        if (r < 0 || r > this.size || !Number.isSafeInteger(r)) throw new RangeError("r must be an integer in [0, size]");
         if (r === 0) return 0;
         // 一旦rより右は除外する
         const [range, tail] = this.#split(this.#root, r);
