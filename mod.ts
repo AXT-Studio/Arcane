@@ -12,6 +12,7 @@ export { GridIndex } from "./src/GridIndex.ts";
 export { GridIndex2D } from "./src/GridIndex2D.ts";
 export { IntervalSet } from "./src/IntervalSet.ts";
 export { Iteration } from "./src/Iteration.ts";
+export { LazyReversibleRBST } from "./src/LazyReversibleRBST.ts";
 export { LazySegmentTree } from "./src/LazySegmentTree.ts";
 export { LinearSieve } from "./src/LinearSieve.ts";
 export { MaxFlow } from "./src/MaxFlow.ts";
