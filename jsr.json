@@ -3,5 +3,6 @@
     "version": "0.0.0",
     "license": "0BSD",
     "include": ["README.md", "LICENSE", "src/**/*.ts"],
-    "exports": "./mod.ts"
+    "exclude": ["src/**/*.test.ts"],
+    "exports": "./src/mod.ts"
 }
