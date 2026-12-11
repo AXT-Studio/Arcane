@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SparseTable } from "../src/SparseTable.ts";
+import { SparseTable } from "./mod.ts";
 
 describe("SparseTable - JSDoc @example", () => {
     it("new SparseTable()", () => {

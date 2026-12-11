@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TwoSAT } from "../src/TwoSAT.ts";
+import { TwoSAT } from "./mod.ts";
 
 describe("TwoSAT - JSDoc @example", () => {
     it("new TwoSAT()", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CubicBezierEasing } from "../src/Easings.ts";
+import { CubicBezierEasing } from "./mod.ts";
 
 describe("CubicBezierEasing - JSDoc @example", () => {
     it("CubicBezierEasing.ctrlPts", () => {

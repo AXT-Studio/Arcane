@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LazySegmentTree } from "../src/LazySegmentTree.ts";
+import { LazySegmentTree } from "./mod.ts";
 
 function maxChmaxTree(size = 100) {
     return new LazySegmentTree(

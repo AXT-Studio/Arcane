@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Iteration } from "../src/Iteration.ts";
+import { Iteration } from "./mod.ts";
 
 describe("Iteration - JSDoc @example", () => {
     it("Iteration.next_permutation() [順列を配列に展開する]", () => {

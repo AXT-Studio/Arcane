@@ -2,7 +2,7 @@
 // Import
 // ================================================================
 
-import { BinaryHeapLite } from "./BinaryHeap";
+import { BinaryHeapLite } from "../BinaryHeap/mod.ts";
 
 // ================================================================
 // Exports

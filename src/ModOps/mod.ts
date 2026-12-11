@@ -2,7 +2,7 @@
 // Imports
 // ================================================================
 
-import { ExtendedMath } from "./ExtendedMath";
+import { ExtendedMath } from "../ExtendedMath/mod.ts";
 
 // ================================================================
 // Exports

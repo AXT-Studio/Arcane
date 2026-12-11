@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ModOps } from "../src/ModOps.ts";
-import { ModOpsFast } from "../src/ModOpsFast.ts";
+import { ModOps } from "../ModOps/mod.ts";
+import { ModOpsFast } from "./mod.ts";
 
 describe("ModOpsFast - JSDoc @example", () => {
     it("new ModOpsFast()", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Vector2DFloat, Vector2DInt } from "../src/Vector2D.ts";
+import { Vector2DFloat, Vector2DInt } from "./mod.ts";
 
 describe("Vector2DFloat - JSDoc @example", () => {
     it("new Vector2DFloat()", () => {

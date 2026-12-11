@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { UniqueID } from "../src/UniqueID.ts";
+import { UniqueID } from "./mod.ts";
 
 describe("UniqueID - JSDoc @example", () => {
     it("UniqueID.generateUUIDv7() [現在時刻に基づいてUUIDv7を生成する例]", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CompareFn } from "../src/CompareFn.ts";
+import { CompareFn } from "./mod.ts";
 
 describe("CompareFn - JSDoc @example", () => {
     it("CompareFn.number_asc() [Array#sort()の比較関数として使用]", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GridIndex2D } from "../src/GridIndex2D.ts";
+import { GridIndex2D } from "./mod.ts";
 
 describe("GridIndex2D - JSDoc @example", () => {
     it("new GridIndex2D() [1-indexedの場合]", () => {

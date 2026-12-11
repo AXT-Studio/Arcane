@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LazyReversibleRBST } from "../src/LazyReversibleRBST.ts";
+import { LazyReversibleRBST } from "./mod.ts";
 
 describe("LazyReversibleRBST - JSDoc @example", () => {
     it("new LazyReversibleRBST()", () => {

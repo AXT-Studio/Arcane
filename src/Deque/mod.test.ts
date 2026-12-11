@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Deque } from "../src/Deque.ts";
+import { Deque } from "./mod.ts";
 
 describe("Deque - JSDoc @example", () => {
     it("new Deque()", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BinarySearch } from "../src/BinarySearch.ts";
+import { BinarySearch } from "./mod.ts";
 
 describe("BinarySearch - JSDoc @example", () => {
     it("BinarySearch.binary_search()", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SegmentTree } from "../src/SegmentTree.ts";
+import { SegmentTree } from "./mod.ts";
 
 describe("SegmentTree - JSDoc @example", () => {
     it("new SegmentTree()", () => {

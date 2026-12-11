@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Combination } from "../src/Combination.ts";
+import { Combination } from "./mod.ts";
 
 describe("Combination - JSDoc @example", () => {
     it("new Combination()", () => {

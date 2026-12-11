@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MaxFlow } from "../src/MaxFlow.ts";
+import { MaxFlow } from "./mod.ts";
 
 describe("MaxFlow - JSDoc @example", () => {
     it("new MaxFlow()", () => {

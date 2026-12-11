@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { StringOperations } from "../src/StringOperations.ts";
+import { StringOperations } from "./mod.ts";
 
 describe("StringOperations - JSDoc @example", () => {
     it("StringOperations.runLengthEncoding()", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DisjointSet } from "../src/DisjointSet.ts";
+import { DisjointSet } from "./mod.ts";
 
 describe("DisjointSet - JSDoc @example", () => {
     it("new DisjointSet()", () => {

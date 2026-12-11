@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MinCostFlow } from "../src/MinCostFlow.ts";
+import { MinCostFlow } from "./mod.ts";
 
 describe("MinCostFlow - JSDoc @example", () => {
     it("new MinCostFlow()", () => {

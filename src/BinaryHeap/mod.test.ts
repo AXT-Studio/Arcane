@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BinaryHeap, BinaryHeapLite } from "../src/BinaryHeap.ts";
+import { BinaryHeap, BinaryHeapLite } from "./mod.ts";
 
 describe("BinaryHeap - JSDoc @example", () => {
     it("new BinaryHeap() [初期値なし]", () => {

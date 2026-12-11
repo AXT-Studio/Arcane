@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { IntervalSet } from "../src/IntervalSet.ts";
+import { IntervalSet } from "./mod.ts";
 
 describe("IntervalSet - JSDoc @example", () => {
     it("new IntervalSet()", () => {

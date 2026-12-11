@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RollingHash } from "../src/RollingHash.ts";
+import { RollingHash } from "./mod.ts";
 
 describe("RollingHash - JSDoc @example", () => {
     it("new RollingHash()", () => {

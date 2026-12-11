@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Convolution } from "../src/Convolution.ts";
+import { Convolution } from "./mod.ts";
 
 /**
  * 小さい非負整数向けの素朴な畳み込み。

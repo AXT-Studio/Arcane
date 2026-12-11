@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Treap } from "../src/Treap.ts";
+import { Treap } from "./mod.ts";
 
 describe("Treap - JSDoc @example", () => {
     it("new Treap()", () => {

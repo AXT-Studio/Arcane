@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ExtendedMath } from "../src/ExtendedMath.ts";
+import { ExtendedMath } from "./mod.ts";
 
 describe("ExtendedMath - JSDoc @example", () => {
     it("ExtendedMath.gcd() [number型の場合]", () => {

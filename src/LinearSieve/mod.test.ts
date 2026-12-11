@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LinearSieve } from "../src/LinearSieve.ts";
+import { LinearSieve } from "./mod.ts";
 
 describe("LinearSieve - JSDoc @example", () => {
     it("LinearSieve.getAllMPF()", () => {

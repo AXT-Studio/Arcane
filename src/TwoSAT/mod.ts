@@ -2,7 +2,7 @@
 // Imports
 // ================================================================
 
-import { DirectedGraph } from "./Graphs";
+import { DirectedGraph } from "../Graphs/mod.ts";
 
 // ================================================================
 // Exports

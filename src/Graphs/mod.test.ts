@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DirectedGraph, UndirectedGraph, WeightedDirectedGraph, WeightedUndirectedGraph } from "../src/Graphs.ts";
+import { DirectedGraph, UndirectedGraph, WeightedDirectedGraph, WeightedUndirectedGraph } from "./mod.ts";
 
 describe("DirectedGraph - JSDoc @example", () => {
     it("new DirectedGraph()", () => {
