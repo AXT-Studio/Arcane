@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { BinarySearch } from "./mod.ts";
 
 describe("BinarySearch - JSDoc @example", () => {

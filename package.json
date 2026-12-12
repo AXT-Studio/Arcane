@@ -1,18 +1,17 @@
 {
     "scripts": {
-        "fmt": "oxfmt",
-        "fmt:check": "oxfmt --check",
-        "lint": "oxlint",
-        "lint:fix": "oxlint --fix",
-        "test": "vitest run",
-        "test:watch": "vitest",
+        "fmt": "vp fmt",
+        "fmt:check": "vp fmt --check",
+        "lint": "vp lint",
+        "lint:fix": "vp lint --fix",
+        "test": "vp test run",
+        "test:watch": "vp test",
         "test:jsr": "jsr publish --dry-run",
-        "test:doc": "deno doc --html --name=\"@ayaexptech/arcane\" --output=./.docs-preview/ ./src/mod.ts && deno run -A jsr:@std/http/file-server .docs-preview"
+        "test:doc": "deno doc --html --name=\"@ayaexptech/arcane\" --output=./.docs-preview/ ./src/mod.ts && deno run -A jsr:@std/http/file-server .docs-preview",
+        "prepare": "vp config"
     },
     "devDependencies": {
         "jsr": "^0.14.3",
-        "oxfmt": "^0.59.0",
-        "oxlint": "^1.74.0",
-        "vitest": "^4.1.10"
+        "vite-plus": "catalog:"
     }
 }
