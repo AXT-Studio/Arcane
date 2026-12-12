@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { GridIndex2D } from "./mod.ts";
 
 describe("GridIndex2D - JSDoc @example", () => {

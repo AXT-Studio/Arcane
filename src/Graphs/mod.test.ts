@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { DirectedGraph, UndirectedGraph, WeightedDirectedGraph, WeightedUndirectedGraph } from "./mod.ts";
 
 describe("DirectedGraph - JSDoc @example", () => {

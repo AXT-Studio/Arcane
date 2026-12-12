@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { ModOps } from "../ModOps/mod.ts";
 import { ModOpsFast } from "./mod.ts";
 

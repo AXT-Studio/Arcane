@@ -22,7 +22,7 @@ export class CompareFn {
      * @param b - 比較対象の値2
      * @returns `a`が`b`より小さい場合は負の数、等しい場合は0、大きい場合は正の数
      */
-    static number_asc(a: number, b: number): number {
+    static number_asc(this: void, a: number, b: number): number {
         return a - b;
     }
 
@@ -40,7 +40,7 @@ export class CompareFn {
      * @param b - 比較対象の値2
      * @returns `a`が`b`より大きい場合は負の数、等しい場合は0、小さい場合は正の数
      */
-    static number_desc(a: number, b: number): number {
+    static number_desc(this: void, a: number, b: number): number {
         return b - a;
     }
 
@@ -59,7 +59,7 @@ export class CompareFn {
      * @param b - 比較対象の値2
      * @returns `a`が`b`より"小さい"場合は負の数、等しい場合は0、"大きい"場合は正の数
      */
-    static unicode_forward(a: unknown, b: unknown): number {
+    static unicode_forward(this: void, a: unknown, b: unknown): number {
         const [A, B] = [String(a), String(b)];
         return A < B ? -1 : A > B ? 1 : 0;
     }
@@ -79,7 +79,7 @@ export class CompareFn {
      * @param b - 比較対象の値2
      * @returns `a`が`b`より"大きい"場合は負の数、等しい場合は0、"小さい"場合は正の数
      */
-    static unicode_reverse(a: unknown, b: unknown): number {
+    static unicode_reverse(this: void, a: unknown, b: unknown): number {
         const [A, B] = [String(a), String(b)];
         return A > B ? -1 : A < B ? 1 : 0;
     }

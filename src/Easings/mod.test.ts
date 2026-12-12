@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { CubicBezierEasing } from "./mod.ts";
 
 describe("CubicBezierEasing - JSDoc @example", () => {

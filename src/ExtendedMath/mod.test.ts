@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { ExtendedMath } from "./mod.ts";
 
 describe("ExtendedMath - JSDoc @example", () => {

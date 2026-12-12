@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { MinCostFlow } from "./mod.ts";
 
 describe("MinCostFlow - JSDoc @example", () => {

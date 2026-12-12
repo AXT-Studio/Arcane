@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { SegmentTree } from "./mod.ts";
 
 describe("SegmentTree - JSDoc @example", () => {
