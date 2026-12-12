@@ -294,14 +294,28 @@ export class DirectedGraph {
      * graph.addEdge(0, 1);
      * graph.addEdge(0, 2);
      * graph.addEdge(2, 0);
-     * console.log(graph.outEdges(0)) // [1, 2]
+     * console.log(graph.neighbors(0)) // [1, 2]
      * ```
      *
      * @param v - 行き先(隣接頂点)のリストを取得したい頂点の番号
      * @returns - 頂点`v`から直接つながっている頂点のリスト
      */
-    outEdges(v: number): readonly number[] {
+    neighbors(v: number): readonly number[] {
         return this.#core.neighbors(v);
+    }
+
+    /**
+     * 頂点`v`から出ている辺の行き先をリストで返します。
+     * `neighbors()`のエイリアスです。
+     *
+     * 時間計算量: O(1)
+     *
+     * @deprecated 代わりに`neighbors()`を使用してください。
+     * @param v - 行き先(隣接頂点)のリストを取得したい頂点の番号
+     * @returns - 頂点`v`から直接つながっている頂点のリスト
+     */
+    outEdges(v: number): readonly number[] {
+        return this.neighbors(v);
     }
 
     /**
@@ -358,9 +372,9 @@ export class DirectedGraph {
      * graph.addEdge(0, 2);
      * graph.addEdge(0, 1);
      * graph.addEdge(2, 0);
-     * console.log(graph.outEdges(0)); // [2, 1] (or [1, 2])
+     * console.log(graph.neighbors(0)); // [2, 1] (or [1, 2])
      * graph.sortNeighbors();
-     * console.log(graph.outEdges(0)); // [1, 2]
+     * console.log(graph.neighbors(0)); // [1, 2]
      * ```
      *
      * @param compareFn - 隣接リストに保存されている情報の順番を決めるための比較関数
@@ -381,9 +395,9 @@ export class DirectedGraph {
      * graph.addEdge(0, 2);
      * graph.addEdge(2, 0);
      * const reversed = graph.reversed();
-     * console.log(reversed.outEdges(0)); // [2]
-     * console.log(reversed.outEdges(1)); // [0]
-     * console.log(reversed.outEdges(2)); // [0]
+     * console.log(reversed.neighbors(0)); // [2]
+     * console.log(reversed.neighbors(1)); // [0]
+     * console.log(reversed.neighbors(2)); // [0]
      * ```
      *
      * @returns - すべての辺を反転したグラフの隣接リスト表現
@@ -404,13 +418,13 @@ export class DirectedGraph {
      * graph.addEdge(0, 1);
      * graph.addEdge(0, 2);
      * graph.addEdge(2, 0);
-     * console.log(graph.outEdges(0)); // [1, 2]
-     * console.log(graph.outEdges(1)); // []
-     * console.log(graph.outEdges(2)); // [0]
+     * console.log(graph.neighbors(0)); // [1, 2]
+     * console.log(graph.neighbors(1)); // []
+     * console.log(graph.neighbors(2)); // [0]
      * const cloned = graph.clone();
-     * console.log(cloned.outEdges(0)); // [1, 2]
-     * console.log(cloned.outEdges(1)); // []
-     * console.log(cloned.outEdges(2)); // [0]
+     * console.log(cloned.neighbors(0)); // [1, 2]
+     * console.log(cloned.neighbors(1)); // []
+     * console.log(cloned.neighbors(2)); // [0]
      * ```
      *
      * @returns - 複製された有向グラフ
@@ -458,7 +472,7 @@ export class DirectedGraph {
         let nextToIndex = 0;
         for (let u = 0; u < this.vertexCount; u++) {
             head[u] = nextToIndex;
-            for (const v of this.outEdges(u)) {
+            for (const v of this.neighbors(u)) {
                 to[nextToIndex] = v;
                 nextToIndex++;
             }
@@ -534,7 +548,7 @@ export class DirectedGraph {
         const list: number[][] = [];
         for (let u = 0; u < this.vertexCount; u++) {
             list[u] = [];
-            for (const v of this.outEdges(u)) list[u].push(v);
+            for (const v of this.neighbors(u)) list[u].push(v);
         }
         return list;
     }
@@ -587,9 +601,9 @@ export class DirectedGraph {
      * ```ts
      * const raw = [[1, 2], [], [0]];
      * const graph = DirectedGraph.from(raw);
-     * console.log(graph.outEdges(0)); // [1, 2]
-     * console.log(graph.outEdges(1)); // []
-     * console.log(graph.outEdges(2)); // [0]
+     * console.log(graph.neighbors(0)); // [1, 2]
+     * console.log(graph.neighbors(1)); // []
+     * console.log(graph.neighbors(2)); // [0]
      * ```
      *
      * @param raw - 生の隣接リスト表現。raw[u]は頂点uに隣接する頂点のリスト。
@@ -615,9 +629,9 @@ export class DirectedGraph {
      * ```ts
      * const raw = [[1, 2], [], [0]];
      * const graph = DirectedGraph.wrap(raw);
-     * console.log(graph.outEdges(0)); // [1, 2]
-     * console.log(graph.outEdges(1)); // []
-     * console.log(graph.outEdges(2)); // [0]
+     * console.log(graph.neighbors(0)); // [1, 2]
+     * console.log(graph.neighbors(1)); // []
+     * console.log(graph.neighbors(2)); // [0]
      * ```
      *
      * @param raw - 生の隣接リスト表現。raw[u]は頂点uに隣接する頂点のリスト。
@@ -1134,14 +1148,28 @@ export class WeightedDirectedGraph<W = number> {
      * graph.addEdge(0, 1, 4);
      * graph.addEdge(0, 2, 5);
      * graph.addEdge(2, 0, 6);
-     * console.log(graph.outEdges(0)); // [{ to: 1, weight: 4 }, { to: 2, weight: 5 }]
+     * console.log(graph.neighbors(0)); // [{ to: 1, weight: 4 }, { to: 2, weight: 5 }]
      * ```
      *
      * @param v - 行き先(隣接頂点)のリストを取得したい頂点の番号
      * @returns - 頂点`v`から直接つながっている頂点とその頂点に向かう辺の重みのリスト
      */
-    outEdges(v: number): readonly WeightedEdge<W>[] {
+    neighbors(v: number): readonly WeightedEdge<W>[] {
         return this.#core.neighbors(v);
+    }
+
+    /**
+     * 頂点`v`から出ている辺の行き先と、その辺の重みをリストで返します。
+     * `neighbors()`のエイリアスです。
+     *
+     * 時間計算量: O(1)
+     *
+     * @deprecated 代わりに`neighbors()`を使用してください。
+     * @param v - 行き先(隣接頂点)のリストを取得したい頂点の番号
+     * @returns - 頂点`v`から直接つながっている頂点とその頂点に向かう辺の重みのリスト
+     */
+    outEdges(v: number): readonly WeightedEdge<W>[] {
+        return this.neighbors(v);
     }
 
     /**
@@ -1198,9 +1226,9 @@ export class WeightedDirectedGraph<W = number> {
      * graph.addEdge(0, 2, 5);
      * graph.addEdge(0, 1, 4);
      * graph.addEdge(2, 0, 6);
-     * console.log(graph.outEdges(0)); // [{ to: 2, weight: 5 }, { to: 1, weight: 4 }] (or [{ to: 1, weight: 4 }, { to: 2, weight: 5 }])
+     * console.log(graph.neighbors(0)); // [{ to: 2, weight: 5 }, { to: 1, weight: 4 }] (or [{ to: 1, weight: 4 }, { to: 2, weight: 5 }])
      * graph.sortNeighbors();
-     * console.log(graph.outEdges(0)); // [{ to: 1, weight: 4 }, { to: 2, weight: 5 }]
+     * console.log(graph.neighbors(0)); // [{ to: 1, weight: 4 }, { to: 2, weight: 5 }]
      * ```
      *
      * @param compareFn - 隣接リストに保存されている情報の順番を決めるための比較関数
@@ -1221,9 +1249,9 @@ export class WeightedDirectedGraph<W = number> {
      * graph.addEdge(0, 2, 5);
      * graph.addEdge(2, 0, 6);
      * const reversed = graph.reversed();
-     * console.log(reversed.outEdges(0)); // [{ to: 2, weight: 6 }]
-     * console.log(reversed.outEdges(1)); // [{ to: 0, weight: 4 }]
-     * console.log(reversed.outEdges(2)); // [{ to: 0, weight: 5 }]
+     * console.log(reversed.neighbors(0)); // [{ to: 2, weight: 6 }]
+     * console.log(reversed.neighbors(1)); // [{ to: 0, weight: 4 }]
+     * console.log(reversed.neighbors(2)); // [{ to: 0, weight: 5 }]
      * ```
      *
      * @returns - すべての辺を反転した重み付き有向グラフの隣接リスト表現
@@ -1244,13 +1272,13 @@ export class WeightedDirectedGraph<W = number> {
      * graph.addEdge(0, 1, 4);
      * graph.addEdge(0, 2, 5);
      * graph.addEdge(2, 0, 6);
-     * console.log(graph.outEdges(0)); // [{ to: 1, weight: 4 }, { to: 2, weight: 5 }]
-     * console.log(graph.outEdges(1)); // []
-     * console.log(graph.outEdges(2)); // [{ to: 0, weight: 6 }]
+     * console.log(graph.neighbors(0)); // [{ to: 1, weight: 4 }, { to: 2, weight: 5 }]
+     * console.log(graph.neighbors(1)); // []
+     * console.log(graph.neighbors(2)); // [{ to: 0, weight: 6 }]
      * const cloned = graph.clone();
-     * console.log(cloned.outEdges(0)); // [{ to: 1, weight: 4 }, { to: 2, weight: 5 }]
-     * console.log(cloned.outEdges(1)); // []
-     * console.log(cloned.outEdges(2)); // [{ to: 0, weight: 6 }]
+     * console.log(cloned.neighbors(0)); // [{ to: 1, weight: 4 }, { to: 2, weight: 5 }]
+     * console.log(cloned.neighbors(1)); // []
+     * console.log(cloned.neighbors(2)); // [{ to: 0, weight: 6 }]
      * ```
      *
      * @returns - 複製された重み付き有向グラフ
@@ -1302,7 +1330,7 @@ export class WeightedDirectedGraph<W = number> {
         let nextToIndex = 0;
         for (let u = 0; u < this.vertexCount; u++) {
             head[u] = nextToIndex;
-            for (const v of this.outEdges(u)) {
+            for (const v of this.neighbors(u)) {
                 to[nextToIndex] = v.to;
                 weight[nextToIndex] = v.weight;
                 nextToIndex++;
@@ -1385,7 +1413,7 @@ export class WeightedDirectedGraph<W = number> {
         const list: WeightedEdge<W>[][] = [];
         for (let u = 0; u < this.vertexCount; u++) {
             list[u] = [];
-            for (const v of this.outEdges(u)) list[u].push(v);
+            for (const v of this.neighbors(u)) list[u].push(v);
         }
         return list;
     }
@@ -1438,9 +1466,9 @@ export class WeightedDirectedGraph<W = number> {
      * ```ts
      * const raw = [[{ to: 1, weight: 4 }, { to: 2, weight: 5 }], [], [{ to: 0, weight: 6 }]];
      * const graph = WeightedDirectedGraph.from(raw);
-     * console.log(graph.outEdges(0)); // [{ to: 1, weight: 4 }, { to: 2, weight: 5 }]
-     * console.log(graph.outEdges(1)); // []
-     * console.log(graph.outEdges(2)); // [{ to: 0, weight: 6 }]
+     * console.log(graph.neighbors(0)); // [{ to: 1, weight: 4 }, { to: 2, weight: 5 }]
+     * console.log(graph.neighbors(1)); // []
+     * console.log(graph.neighbors(2)); // [{ to: 0, weight: 6 }]
      * ```
      *
      * @param raw - 生の隣接リスト表現。raw[u]は頂点uに隣接する頂点とその辺の重みのリスト。
@@ -1466,9 +1494,9 @@ export class WeightedDirectedGraph<W = number> {
      * ```ts
      * const raw = [[{ to: 1, weight: 4 }, { to: 2, weight: 5 }], [], [{ to: 0, weight: 6 }]];
      * const graph = WeightedDirectedGraph.wrap(raw);
-     * console.log(graph.outEdges(0)); // [{ to: 1, weight: 4 }, { to: 2, weight: 5 }]
-     * console.log(graph.outEdges(1)); // []
-     * console.log(graph.outEdges(2)); // [{ to: 0, weight: 6 }]
+     * console.log(graph.neighbors(0)); // [{ to: 1, weight: 4 }, { to: 2, weight: 5 }]
+     * console.log(graph.neighbors(1)); // []
+     * console.log(graph.neighbors(2)); // [{ to: 0, weight: 6 }]
      * ```
      *
      * @param raw - 生の隣接リスト表現。raw[u]は頂点uに隣接する頂点のリスト。
