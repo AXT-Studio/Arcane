@@ -13,12 +13,12 @@ describe("DirectedGraph - JSDoc @example", () => {
             graph.addEdge(0, 1);
         }).not.toThrow();
     });
-    it("outEdges()", () => {
+    it("neighbors()", () => {
         const graph = new DirectedGraph(3);
         graph.addEdge(0, 1);
         graph.addEdge(0, 2);
         graph.addEdge(2, 0);
-        expect(graph.outEdges(0)).toEqual([1, 2]);
+        expect(graph.neighbors(0)).toEqual([1, 2]);
     });
     it("outDegree()", () => {
         const graph = new DirectedGraph(3);
@@ -43,9 +43,9 @@ describe("DirectedGraph - JSDoc @example", () => {
         expect([
             [2, 1],
             [1, 2],
-        ]).toContainEqual([...graph.outEdges(0)]);
+        ]).toContainEqual([...graph.neighbors(0)]);
         graph.sortNeighbors();
-        expect(graph.outEdges(0)).toEqual([1, 2]);
+        expect(graph.neighbors(0)).toEqual([1, 2]);
     });
     it("reversed()", () => {
         const graph = new DirectedGraph(3);
@@ -53,22 +53,22 @@ describe("DirectedGraph - JSDoc @example", () => {
         graph.addEdge(0, 2);
         graph.addEdge(2, 0);
         const reversed = graph.reversed();
-        expect(reversed.outEdges(0)).toEqual([2]);
-        expect(reversed.outEdges(1)).toEqual([0]);
-        expect(reversed.outEdges(2)).toEqual([0]);
+        expect(reversed.neighbors(0)).toEqual([2]);
+        expect(reversed.neighbors(1)).toEqual([0]);
+        expect(reversed.neighbors(2)).toEqual([0]);
     });
     it("clone()", () => {
         const graph = new DirectedGraph(3);
         graph.addEdge(0, 1);
         graph.addEdge(0, 2);
         graph.addEdge(2, 0);
-        expect(graph.outEdges(0)).toEqual([1, 2]);
-        expect(graph.outEdges(1)).toEqual([]);
-        expect(graph.outEdges(2)).toEqual([0]);
+        expect(graph.neighbors(0)).toEqual([1, 2]);
+        expect(graph.neighbors(1)).toEqual([]);
+        expect(graph.neighbors(2)).toEqual([0]);
         const cloned = graph.clone();
-        expect(cloned.outEdges(0)).toEqual([1, 2]);
-        expect(cloned.outEdges(1)).toEqual([]);
-        expect(cloned.outEdges(2)).toEqual([0]);
+        expect(cloned.neighbors(0)).toEqual([1, 2]);
+        expect(cloned.neighbors(1)).toEqual([]);
+        expect(cloned.neighbors(2)).toEqual([0]);
     });
     it("toCSR()", () => {
         const graph = new DirectedGraph(3);
@@ -110,16 +110,16 @@ describe("DirectedGraph - JSDoc @example", () => {
     it("DirectedGraph.from()", () => {
         const raw = [[1, 2], [], [0]];
         const graph = DirectedGraph.from(raw);
-        expect(graph.outEdges(0)).toEqual([1, 2]);
-        expect(graph.outEdges(1)).toEqual([]);
-        expect(graph.outEdges(2)).toEqual([0]);
+        expect(graph.neighbors(0)).toEqual([1, 2]);
+        expect(graph.neighbors(1)).toEqual([]);
+        expect(graph.neighbors(2)).toEqual([0]);
     });
     it("DirectedGraph.wrap()", () => {
         const raw = [[1, 2], [], [0]];
         const graph = DirectedGraph.wrap(raw);
-        expect(graph.outEdges(0)).toEqual([1, 2]);
-        expect(graph.outEdges(1)).toEqual([]);
-        expect(graph.outEdges(2)).toEqual([0]);
+        expect(graph.neighbors(0)).toEqual([1, 2]);
+        expect(graph.neighbors(1)).toEqual([]);
+        expect(graph.neighbors(2)).toEqual([0]);
     });
     it("DirectedGraph.getSCC()", () => {
         const graph = new DirectedGraph(3);
@@ -232,12 +232,12 @@ describe("WeightedDirectedGraph - JSDoc @example", () => {
             graph.addEdge(0, 1, 4);
         }).not.toThrow();
     });
-    it("outEdges()", () => {
+    it("neighbors()", () => {
         const graph = new WeightedDirectedGraph(3);
         graph.addEdge(0, 1, 4);
         graph.addEdge(0, 2, 5);
         graph.addEdge(2, 0, 6);
-        expect(graph.outEdges(0)).toEqual([
+        expect(graph.neighbors(0)).toEqual([
             { to: 1, weight: 4 },
             { to: 2, weight: 5 },
         ]);
@@ -271,9 +271,9 @@ describe("WeightedDirectedGraph - JSDoc @example", () => {
                 { to: 1, weight: 4 },
                 { to: 2, weight: 5 },
             ],
-        ]).toContainEqual([...graph.outEdges(0)]);
+        ]).toContainEqual([...graph.neighbors(0)]);
         graph.sortNeighbors();
-        expect(graph.outEdges(0)).toEqual([
+        expect(graph.neighbors(0)).toEqual([
             { to: 1, weight: 4 },
             { to: 2, weight: 5 },
         ]);
@@ -284,28 +284,28 @@ describe("WeightedDirectedGraph - JSDoc @example", () => {
         graph.addEdge(0, 2, 5);
         graph.addEdge(2, 0, 6);
         const reversed = graph.reversed();
-        expect(reversed.outEdges(0)).toEqual([{ to: 2, weight: 6 }]);
-        expect(reversed.outEdges(1)).toEqual([{ to: 0, weight: 4 }]);
-        expect(reversed.outEdges(2)).toEqual([{ to: 0, weight: 5 }]);
+        expect(reversed.neighbors(0)).toEqual([{ to: 2, weight: 6 }]);
+        expect(reversed.neighbors(1)).toEqual([{ to: 0, weight: 4 }]);
+        expect(reversed.neighbors(2)).toEqual([{ to: 0, weight: 5 }]);
     });
     it("clone()", () => {
         const graph = new WeightedDirectedGraph(3);
         graph.addEdge(0, 1, 4);
         graph.addEdge(0, 2, 5);
         graph.addEdge(2, 0, 6);
-        expect(graph.outEdges(0)).toEqual([
+        expect(graph.neighbors(0)).toEqual([
             { to: 1, weight: 4 },
             { to: 2, weight: 5 },
         ]);
-        expect(graph.outEdges(1)).toEqual([]);
-        expect(graph.outEdges(2)).toEqual([{ to: 0, weight: 6 }]);
+        expect(graph.neighbors(1)).toEqual([]);
+        expect(graph.neighbors(2)).toEqual([{ to: 0, weight: 6 }]);
         const cloned = graph.clone();
-        expect(cloned.outEdges(0)).toEqual([
+        expect(cloned.neighbors(0)).toEqual([
             { to: 1, weight: 4 },
             { to: 2, weight: 5 },
         ]);
-        expect(cloned.outEdges(1)).toEqual([]);
-        expect(cloned.outEdges(2)).toEqual([{ to: 0, weight: 6 }]);
+        expect(cloned.neighbors(1)).toEqual([]);
+        expect(cloned.neighbors(2)).toEqual([{ to: 0, weight: 6 }]);
     });
     it("toCSR()", () => {
         const graph = new WeightedDirectedGraph(3);
@@ -363,12 +363,12 @@ describe("WeightedDirectedGraph - JSDoc @example", () => {
             [{ to: 0, weight: 6 }],
         ];
         const graph = WeightedDirectedGraph.from(raw);
-        expect(graph.outEdges(0)).toEqual([
+        expect(graph.neighbors(0)).toEqual([
             { to: 1, weight: 4 },
             { to: 2, weight: 5 },
         ]);
-        expect(graph.outEdges(1)).toEqual([]);
-        expect(graph.outEdges(2)).toEqual([{ to: 0, weight: 6 }]);
+        expect(graph.neighbors(1)).toEqual([]);
+        expect(graph.neighbors(2)).toEqual([{ to: 0, weight: 6 }]);
     });
     it("WeightedDirectedGraph.wrap()", () => {
         const raw = [
@@ -380,12 +380,12 @@ describe("WeightedDirectedGraph - JSDoc @example", () => {
             [{ to: 0, weight: 6 }],
         ];
         const graph = WeightedDirectedGraph.wrap(raw);
-        expect(graph.outEdges(0)).toEqual([
+        expect(graph.neighbors(0)).toEqual([
             { to: 1, weight: 4 },
             { to: 2, weight: 5 },
         ]);
-        expect(graph.outEdges(1)).toEqual([]);
-        expect(graph.outEdges(2)).toEqual([{ to: 0, weight: 6 }]);
+        expect(graph.neighbors(1)).toEqual([]);
+        expect(graph.neighbors(2)).toEqual([{ to: 0, weight: 6 }]);
     });
 });
 
@@ -538,6 +538,12 @@ describe("DirectedGraph - Edge Cases", () => {
         const sccs = DirectedGraph.getSCC(g);
         expect(sccs.length).toBe(n);
     });
+    it("outEdges()はneighbors()と同じ参照を返すエイリアス", () => {
+        const g = new DirectedGraph(3);
+        g.addEdge(0, 1);
+        g.addEdge(0, 2);
+        expect(g.outEdges(0)).toBe(g.neighbors(0));
+    });
 });
 
 describe("UndirectedGraph - Edge Cases", () => {
@@ -584,6 +590,12 @@ describe("WeightedDirectedGraph - Edge Cases", () => {
     });
     it("new WeightedDirectedGraph()はvertexCountが非整数のときRangeError", () => {
         expect(() => new WeightedDirectedGraph(2.5)).toThrow(RangeError);
+    });
+    it("outEdges()はneighbors()と同じ参照を返すエイリアス", () => {
+        const g = new WeightedDirectedGraph(3);
+        g.addEdge(0, 1, 4);
+        g.addEdge(0, 2, 5);
+        expect(g.outEdges(0)).toBe(g.neighbors(0));
     });
 });
 
