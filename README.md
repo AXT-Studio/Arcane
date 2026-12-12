@@ -67,8 +67,6 @@ Released under the [Zero-Clause BSD License](LICENSE).
 
 以下は開発者(Ayasaka-Koto)向けのメモです。
 
-- Format: `pnpm run fmt` (`pnpm run fmt:check`)
-- Lint: `pnpm run lint:fix` (`pnpm run lint`)
-- Test: `pnpm run test`
-    - Check slow-types: `pnpm run test:jsr`
-- Preview JSR Doc: `pnpm run test:doc`
+- Vite+入れてるので`vp fmt`, `vp lint`, `vp test`とそれら全てをやる`vp check`が使えます
+- Slow-typeの確認: `vp run test:jsr`
+- JSR Doc Preview: `vp run test:doc`
