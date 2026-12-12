@@ -34,7 +34,7 @@ export class ExtendedMath {
      * @param b - 2つ目の整数。
      * @returns aとbの最大公約数。引数と同じ型で返されます。
      */
-    static gcd<T extends number | bigint>(a: T, b: T): T {
+    static gcd<T extends number | bigint>(this: void, a: T, b: T): T {
         while (b) {
             const r = (a % b) as T;
             a = b;
@@ -64,7 +64,7 @@ export class ExtendedMath {
      * @param b - 2つ目の整数。
      * @returns aとbの最小公倍数。引数と同じ型で返されます。
      */
-    static lcm<T extends number | bigint>(a: T, b: T): T {
+    static lcm<T extends number | bigint>(this: void, a: T, b: T): T {
         if (a === 0 || b === 0 || a === 0n || b === 0n) {
             return (typeof a === "bigint" ? 0n : 0) as T;
         }
@@ -174,7 +174,7 @@ export class ExtendedMath {
      * @returns nの整数平方根
      * @throws {RangeError} nが負の数の場合
      */
-    static isqrt(n: bigint): bigint {
+    static isqrt(this: void, n: bigint): bigint {
         // nが負の数の場合はエラー
         if (n < 0n) {
             throw new RangeError("n must be non-negative");
@@ -225,7 +225,7 @@ export class ExtendedMath {
      *
      * @since 1.9.0
      */
-    static icbrt(n: bigint): bigint {
+    static icbrt(this: void, n: bigint): bigint {
         // nが負の数の場合はエラー
         if (n < 0n) {
             throw new RangeError("n must be non-negative");
@@ -421,7 +421,7 @@ export class ExtendedMath {
      * @param n - 対象の整数 (`0`以上`2**32`未満)
      * @returns nにおける立っているビットの数
      */
-    static popcount32(n: number): number {
+    static popcount32(this: void, n: number): number {
         n = n - ((n >>> 1) & 0x55555555);
         n = (n & 0x33333333) + ((n >>> 2) & 0x33333333);
         return (((n + (n >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
@@ -487,7 +487,7 @@ export class ExtendedMath {
      * @param n - 対象のbigint
      * @returns nの絶対値
      */
-    static absBigint(n: bigint): bigint {
+    static absBigint(this: void, n: bigint): bigint {
         return n < 0n ? -n : n;
     }
 
@@ -504,7 +504,7 @@ export class ExtendedMath {
      * @param n - 対象のbigint
      * @returns nの符号
      */
-    static signBigint(n: bigint): 0n | 1n | -1n {
+    static signBigint(this: void, n: bigint): 0n | 1n | -1n {
         return n === 0n ? 0n : n < 0n ? -1n : 1n;
     }
 

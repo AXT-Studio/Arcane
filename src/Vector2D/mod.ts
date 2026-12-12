@@ -262,7 +262,7 @@ export class Vector2DFloat {
      *
      * @since 2.2.0
      */
-    static compareArgument(a: Vector2DFloat, b: Vector2DFloat): number {
+    static compareArgument(this: void, a: Vector2DFloat, b: Vector2DFloat): number {
         // 参考: https://atcoder.jp/contests/abc442/editorial/15136
         // まずは上半分(y>0 または y=0かつx>0)かどうかを見る
         const isAInUpperSide = a.y > 0 || (a.y === 0 && a.x > 0);
@@ -525,7 +525,7 @@ export class Vector2DInt {
      *
      * @since 2.2.0
      */
-    static compareArgument(a: Vector2DInt, b: Vector2DInt): number {
+    static compareArgument(this: void, a: Vector2DInt, b: Vector2DInt): number {
         // 参考: https://atcoder.jp/contests/abc442/editorial/15136
         // まずは上半分(y>0 または y=0かつx>0)かどうかを見る
         const isAInUpperSide = a.y > 0n || (a.y === 0n && a.x > 0n);
