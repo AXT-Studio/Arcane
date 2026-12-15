@@ -94,3 +94,10 @@ The correspondence between O() and terms is shown below.
     - e.g. `O(√N)`, `O(log N)`
 - **劣二次時間** (Subquadratic time): `o(N^2)`
     - e.g. `O(N √N)`, `O(N log N)`
+
+---
+
+## Tips
+
+- Scope of application of the rules
+    - These rules apply only to JSDoc that describes public APIs. They do not apply to JSDoc for non-public methods or similar elements.

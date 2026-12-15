@@ -3,13 +3,16 @@
 // ================================================================
 
 /**
- * 二分ヒープ (Binary Heap) です。
- * push, pop, peek, size, remove, update, clear をサポートします。
- * Priority Queueの実装などに利用できます。
+ * 要素の削除・更新に対応した二分ヒープです。値の挿入、最優先要素の取り出しを対数時間で行うことができます。
+ * Priority Queueとして利用することができます。
  *
- * @template T - ヒープに格納する要素の型
+ * @summary - Binary Heap
+ * @since - Introduced in v1.0.0
  *
- * @since 1.0.0
+ * @remarks
+ * - 値の削除・更新が不要である場合は、{@link BinaryHeapLite}を使用したほうが定数倍軽いことに留意してください。
+ *
+ * @template T - 二分ヒープに格納する要素の型
  */
 export class BinaryHeap<T> {
     /** ヒープの要素を格納する配列 0番目は現在の要素数 */
@@ -20,10 +23,15 @@ export class BinaryHeap<T> {
     #indexMap: Map<T, Set<number>>;
 
     /**
-     * 新しいBinaryHeapインスタンスを生成します。
-     * 初期値を与えた場合は、その配列の要素をヒープに追加します。
+     * 新しい`BinaryHeap`インスタンスを作成します。初期値として配列を与えた場合、その配列の要素をヒープに追加します。
      *
-     * 時間計算量: 初期値を与えない場合O(1)、初期値を与える場合初期値の長さをNとしてO(N)
+     * @summary - Create new `BinaryHeap` instance.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - 初期値を与えた場合: worst O(N), ただしNは初期値の要素数
+     *     - 初期値を与えない場合: worst O(1)
      *
      * @example 数値の昇順でソートする二分ヒープを作る場合
      * ```ts
@@ -37,8 +45,8 @@ export class BinaryHeap<T> {
      * console.log(minHeap.pop()); // => 3
      * ```
      *
-     * @param compareFn - 比較関数 (aの優先度が高いなら負、bの優先度が高いなら正、等しいなら0を返す関数)
-     * @param [initialValues] - 初期値の配列 (省略可)
+     * @params compareFn - 比較関数 (aの優先度が高いなら負、bの優先度が高いなら正、等しいなら0を返す関数)
+     * @params [initialValues] - 初期値の配列 (省略可)
      */
     constructor(compareFn: (a: T, b: T) => number, initialValues: T[] = []) {
         this.#compareFn = compareFn;
@@ -61,9 +69,14 @@ export class BinaryHeap<T> {
     }
 
     /**
-     * ヒープの要素数を取得します。
+     * 現在このヒープが持っている要素の数を取得します。
      *
-     * 時間計算量: O(1)
+     * @summary - Get the number of elements in the heap.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -77,7 +90,7 @@ export class BinaryHeap<T> {
      * console.log(heap.size); // => 1
      * ```
      *
-     * @returns ヒープの要素数
+     * @returns - ヒープの要素数
      */
     get size(): number {
         return this.#elements[0];
