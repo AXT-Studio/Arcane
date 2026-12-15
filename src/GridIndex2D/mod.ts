@@ -6,31 +6,54 @@
  * 2次元グリッド上の座標と1次元のインデックスを相互変換するためのクラスです。
  * 0-indexedと1-indexedの両方に対応するため、コンストラクタ引数`i`でどちらの形式を使用するかを指定します。
  *
- * @since 1.0.0
- * @deprecated ver2.3.0以降では3次元以上も扱える`GridIndex`が追加されています。今後はこちらを使用してください。
+ * @summary - 2D grid coordinate and flat index converter.
+ * @since - Introduced in v1.0.0
+ * @deprecated - Since v2.3.0, Use {@link GridIndex} Instead.
  */
 export class GridIndex2D {
-    /** グリッドの高さ */
+    /**
+     * グリッドの高さ
+     *
+     * @summary - Height of the grid.
+     * @since - Introduced in v1.0.0
+     */
     readonly H: number;
-    /** グリッドの幅 */
+    /**
+     * グリッドの幅
+     *
+     * @summary - Width of the grid.
+     * @since - Introduced in v1.0.0
+     */
     readonly W: number;
-    /** 座標の開始値。(0-indexedか1-indexedかを指定する。) */
+    /**
+     * 座標の開始値。(0-indexedか1-indexedかを指定する。)
+     *
+     * @summary - Base coordinate index (`0` or `1`).
+     * @since - Introduced in v1.0.0
+     */
     readonly base: 0 | 1;
 
     /**
      * 新しいGridIndex2Dインスタンスを生成します。
      *
-     * 時間計算量: O(1)
+     * @summary - Create a new `GridIndex2D` instance.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
+     * - 注意点
+     *     - 1-indexedの例では、左上が`(1, 1)`、右下が(5, 3)であるような、5行3列のグリッドについて考えることを宣言します。
      *
      * @example 1-indexedの場合
      * ```ts
      * const gridIndex = new GridIndex2D(5, 3, 1);
      * ```
-     * 左上が`(1, 1)`、右下が(5, 3)であるような、5行3列のグリッドについて考えることを宣言します。
      *
      * @param H - グリッドの高さ
      * @param W - グリッドの幅
      * @param I - 端の座標が何であるかを指定する。AtCoderでは専ら左上が`1`なものが多い。
+     * @throws {Error} - `H`, `W`, または`H * W`が正の安全な整数でない場合
      */
     constructor(H: number, W: number, I: 0 | 1) {
         if (H <= 0 || W <= 0 || !Number.isSafeInteger(H) || !Number.isSafeInteger(W) || !Number.isSafeInteger(H * W)) {
@@ -55,7 +78,12 @@ export class GridIndex2D {
      * 2次元座標から1次元のインデックスを取得します。
      * 返されるインデックスは0以上HW未満の整数です。
      *
-     * 時間計算量: O(1)
+     * @summary - Convert 2D coordinates `(r, c)` to a 1D index.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -73,7 +101,7 @@ export class GridIndex2D {
      *
      * @param r - 行 (上から何行目か)
      * @param c - 列 (左から何列目か)
-     * @returns 1次元のインデックス(0以上HW未満の整数)
+     * @returns - 1次元のインデックス(0以上HW未満の整数)
      */
     indexOf(r: number, c: number): number {
         return (r - this.base) * this.W + (c - this.base);
@@ -82,7 +110,12 @@ export class GridIndex2D {
     /**
      * 1次元のインデックスから2次元座標を取得します。
      *
-     * 時間計算量: O(1)
+     * @summary - Convert a 1D index to 2D coordinates `[r, c]`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -97,6 +130,9 @@ export class GridIndex2D {
      * console.log(gridIndex.positionOf(4)); // [2, 2]
      * console.log(gridIndex.positionOf(14)); // [5, 3]
      * ```
+     *
+     * @param index - 1次元のインデックス
+     * @returns - 2次元座標`[r, c]`
      */
     positionOf(index: number): [r: number, c: number] {
         return [this.#rowOf(index), this.#colOf(index)];
@@ -106,7 +142,12 @@ export class GridIndex2D {
      * 指定されたインデックスによって表されるセルに隣接する、グリッド内のセルのインデックスを列挙します。
      * 隣接の条件に、4近傍(上下左右)と8近傍(斜めも含む)のどちらかを指定することができます。
      *
-     * 時間計算量: O(1)
+     * @summary - Return 1D indexes of cells adjacent to the specified cell within the grid.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -123,6 +164,7 @@ export class GridIndex2D {
      *
      * @param index - 1次元のインデックス
      * @param mode - 方向を指定 (4近傍 or 斜めを含む8近傍)
+     * @returns - 隣接するセルの1次元インデックスの配列
      */
     getAdjacentCellIndexes(index: number, mode: 4 | 8): number[] {
         const r = this.#rowOf(index);
@@ -151,7 +193,12 @@ export class GridIndex2D {
     /**
      * (r, c)がこのグリッド内にあるかどうかを判定します。
      *
-     * 時間計算量: O(1)
+     * @summary - Check whether coordinates `(r, c)` are inside the grid.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -164,7 +211,7 @@ export class GridIndex2D {
      *
      * @param r - 行 (上から何行目か)
      * @param c - 列 (左から何列目か)
-     * @returns グリッド内にあるかどうか
+     * @returns - グリッド内にあるかどうか
      */
     isInGrid(r: number, c: number): boolean {
         return this.base <= r && r < this.H + this.base && this.base <= c && c < this.W + this.base;

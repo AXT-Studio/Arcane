@@ -18,7 +18,10 @@ type GridIndexBases<T extends readonly number[]> = {
 /**
  * 主に多次元配列を扱うための、添字の平坦化・復元を行うためのユーティリティとなるクラスです。
  *
- * @since 2.3.0
+ * @summary - Multi-dimensional grid coordinate and flat index converter.
+ * @since - Introduced in v2.3.0
+ *
+ * @template T - 各次元の長さを表すタプル型
  */
 export class GridIndex<T extends readonly number[]> {
     /** 各次元の長さ (0-indexedなら[0, n)、1-indexedなら[1, n]) */
@@ -33,7 +36,12 @@ export class GridIndex<T extends readonly number[]> {
     /**
      * 新しいGridIndexインスタンスを生成します。
      *
-     * 時間計算量: O(d) (※dは次元数)
+     * @summary - Create a new `GridIndex` instance.
+     * @since - Introduced in v2.3.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(d), ただしdは次元数
      *
      * @example 2次元, 1-indexedの場合
      * ```ts
@@ -72,7 +80,12 @@ export class GridIndex<T extends readonly number[]> {
      * 各次元の座標から、平坦化後の添字を取得します。
      * 返される添字は、0以上shapeの総積未満の整数です。
      *
-     * 時間計算量: O(d) (※dは次元数)
+     * @summary - Convert multi-dimensional coordinates to a flat index.
+     * @since - Introduced in v2.3.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(d), ただしdは次元数
      *
      * @example
      * ```ts
@@ -94,7 +107,12 @@ export class GridIndex<T extends readonly number[]> {
     /**
      * 平坦化された添字から、各次元の座標を取得します。
      *
-     * 時間計算量: O(d) (※dは次元数)
+     * @summary - Convert a flat index to multi-dimensional coordinates.
+     * @since - Introduced in v2.3.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(d), ただしdは次元数
      *
      * @example
      * ```ts
@@ -122,7 +140,12 @@ export class GridIndex<T extends readonly number[]> {
     /**
      * 指定された座標が、このグリッドの範囲内にあるかどうかを判定します。
      *
-     * 時間計算量: O(d) (※dは次元数)
+     * @summary - Check whether the given coordinates lie within the grid bounds.
+     * @since - Introduced in v2.3.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(d), ただしdは次元数
      *
      * @example
      * ```ts
@@ -133,7 +156,7 @@ export class GridIndex<T extends readonly number[]> {
      * console.log(grid.includes(9, 9, 10)); // false
      * ```
      *
-     * @param coords - 各次元の座標。i番目(0-indexed)の引数はbases[i]以上shape[i]+bases[i]未満の整数 (そうでない場合の動作は未定義)
+     * @param coords - 各次元の座標
      * @returns - 指定された座標がグリッドの範囲内ならtrue、そうでなければfalse
      */
     includes(...coords: GridIndexPosition<T>): boolean {
@@ -149,8 +172,13 @@ export class GridIndex<T extends readonly number[]> {
      * 指定された(平坦化後の)添字によって表されるマスに隣接する、グリッド内のマスの(平坦化後の)添字を列挙します。
      * 隣接の判定条件として、最大で何次元を動いてよいかを指定することができます。
      *
-     * 時間計算量: O(c × Σ_{m=1..c} (2^m × dCm)) (※dは次元数、cはconnectivity)
-     * とくに全方向を列挙する場合(c=d)はO(d × 3^d)。
+     * @summary - Return flat indexes of cells adjacent to the specified cell within the grid.
+     * @since - Introduced in v2.3.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - 一般に: worst O(Σ_{m=1..c} (2^m × dCm)), ただしdは次元数、cは引数`connectivity`
+     *     - 全方向を列挙する場合(c=d): worst O(3^d)
      *
      * @example
      * ```ts
@@ -260,13 +288,20 @@ export class GridIndex<T extends readonly number[]> {
     /**
      * インスタンス作成時に指定した各次元の長さを配列で返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Get the length of each dimension.
+     * @since - Introduced in v2.3.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
      * const grid = new GridIndex([10, 10, 10], [0, 0, 0]);
      * console.log(grid.shape); // [10, 10, 10]
      * ```
+     *
+     * @returns - 各次元の長さを表す読み取り専用配列
      */
     get shape(): Readonly<T> {
         return this.#shape;
@@ -275,13 +310,20 @@ export class GridIndex<T extends readonly number[]> {
     /**
      * インスタンス作成時に指定した各次元の先頭の座標を配列で返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Get the starting index (origin) of each dimension.
+     * @since - Introduced in v2.3.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
      * const grid = new GridIndex([10, 10, 10], [0, 1, 0]);
-     * console.log(grid.shape); // [0, 1, 0]
+     * console.log(grid.bases); // [0, 1, 0]
      * ```
+     *
+     * @returns - 各次元の先頭の座標を表す読み取り専用配列
      */
     get bases(): Readonly<GridIndexBases<T>> {
         return this.#bases;
@@ -290,13 +332,20 @@ export class GridIndex<T extends readonly number[]> {
     /**
      * このインスタンスが扱うグリッドが持つマスの数を返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Get the total number of cells in the grid.
+     * @since - Introduced in v2.3.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
      * const grid = new GridIndex([10, 10, 10], [0, 0, 0]);
      * console.log(grid.size); // 1000
      * ```
+     *
+     * @returns - グリッドが持つマスの総数
      */
     get size(): number {
         return this.#strides[this.#strides.length - 1];
