@@ -10,10 +10,13 @@ import { Treap } from "../Treap/mod.ts";
 
 /**
  * 俗に「区間をSetで管理するやつ」と呼ばれる、半開区間を重複のないよう管理するデータ構造です。
- * 原則として区間の端点が(安全な)整数となるような区間を管理することを想定しています。
- * いくつかのメソッドは区間の端点が安全な整数でない場合でも動作しますが、動作の保証はされません。
  *
- * @since 1.8.0
+ * @summary - Set data structure managing disjoint half-open intervals.
+ * @since - Introduced in v1.8.0
+ *
+ * @remarks
+ * - 原則として区間の端点が(安全な)整数となるような区間を管理することを想定しています。
+ * - いくつかのメソッドは区間の端点が安全な整数でない場合でも動作しますが、動作の保証はされません。
  */
 export class IntervalSet {
     /** 現在の区間を保持する平衡二分探索木。[key, value)の形で半開区間を表し、重複・隣接のないよう管理される。 */
@@ -22,7 +25,12 @@ export class IntervalSet {
     /**
      * 新しいIntervalSetインスタンスを作成します。
      *
-     * 時間計算量: O(1)
+     * @summary - Create a new `IntervalSet` instance.
+     * @since - Introduced in v1.8.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -41,11 +49,16 @@ export class IntervalSet {
     }
 
     /**
-     * 区間[l, r)を管理対象に追加します。
+     * 半開区間[l, r)を管理対象に追加します。
      * すでに追加されている区間と重複・隣接する場合は、それらと結合する形で管理されます。
      *
-     * 時間計算量: 期待 O((k+1) log(m+1)) (kは統合のために取り除かれる区間数、mは現在管理対象の区間数)
-     * ただし、空の状態からq回の更新(insert or erase)を行う場合、1回あたりは償却期待 O(log(q+1))。
+     * @summary - Insert a half-open interval `[l, r)` into the set, merging overlaps.
+     * @since - Introduced in v1.8.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(k log m), ただしkは統合のために取り除かれる区間数、mは現在管理対象の区間数
+     *     - 空の状態からq回の更新(insert or erase)を行う場合、1回あたり amortized expected O(log q)
      *
      * @example
      * ```ts
@@ -84,11 +97,16 @@ export class IntervalSet {
     }
 
     /**
-     * 区間[l, r)を管理対象から削除します。
+     * 半開区間[l, r)を管理対象から削除します。
      * すでに追加されている区間は適切に分割されることがあります。
      *
-     * 時間計算量: 期待 O((k+1) log(m+1)) (kは削除・分割のために取り除かれる区間数、mは現在管理対象の区間数)
-     * ただし、空の状態からq回の更新(insert or erase)を行う場合、1回あたりは償却期待 O(log(q+1))。
+     * @summary - Remove a half-open interval `[l, r)` from the set.
+     * @since - Introduced in v1.8.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(k log m), ただしkは削除・分割のために取り除かれる区間数、mは現在管理対象の区間数
+     *     - 空の状態からq回の更新(insert or erase)を行う場合、1回あたり amortized expected O(log q)
      *
      * @example
      * ```ts
@@ -120,9 +138,14 @@ export class IntervalSet {
     }
 
     /**
-     * 現在管理対象の区間の中にxが含まれているかを返します。
+     * 半開現在管理対象の区間の中にxが含まれているかを返します。
      *
-     * 時間計算量: 期待 O(log (m+1)) (mは現在管理対象の区間数)
+     * @summary - Check whether `x` is contained in any managed interval.
+     * @since - Introduced in v1.8.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log m), ただしmは現在管理対象の区間数
      *
      * @example
      * ```ts
@@ -133,6 +156,7 @@ export class IntervalSet {
      * ```
      *
      * @param x - 現在管理されている区間に含まれているかを確認したい値(整数推奨)
+     * @returns - xが管理対象の区間に含まれていれば`true`、そうでなければ`false`
      */
     contains(x: number): boolean {
         const floor = this.#floor(x);
@@ -144,7 +168,12 @@ export class IntervalSet {
      * (自分が含まれる区間いっぱいに拡げた結果を返すと考えるとよいです。)
      * xが現在管理対象の区間に含まれない場合は[x, x)を返します。
      *
-     * 時間計算量: 期待 O(log (m+1)) (mは現在管理対象の区間数)
+     * @summary - Return the managed interval containing `x`, or `[x, x]` if not contained.
+     * @since - Introduced in v1.8.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log m), ただしmは現在管理対象の区間数
      *
      * @example
      * ```ts
@@ -155,6 +184,7 @@ export class IntervalSet {
      * ```
      *
      * @param x - 自身を含む現在管理されている連続した区間を得たい値(整数推奨)
+     * @returns - xを含む管理対象の半開区間`[l, r]`、含まれない場合は`[x, x]`
      */
     expand(x: number): [l: number, r: number] {
         const floor = this.#floor(x);
@@ -168,9 +198,15 @@ export class IntervalSet {
     /**
      * x以上で現在の管理対象区間に含まれない最小の整数を返します。
      * xが現在管理対象の区間に含まれない場合は`x`を返します。
-     * (区間の両端として非整数を用いた場合、このメソッドは正しく動作しません。)
      *
-     * 時間計算量: 期待 O(log (m+1)) (mは現在管理対象の区間数)
+     * @summary - Return the smallest integer greater than or equal to `x` not in the set.
+     * @since - Introduced in v1.8.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log m), ただしmは現在管理対象の区間数
+     * - 注意点
+     *     - 区間の両端として非整数を用いた場合、このメソッドは正しく動作しません。
      *
      * @example
      * ```ts
@@ -189,9 +225,15 @@ export class IntervalSet {
 
     /**
      * 管理対象となっている区間の数を取得します。
-     * 別々に追加された区間でも結合されることがあり、結合された区間は1つとカウントされることに注意してください。
      *
-     * 時間計算量: O(1)
+     * @summary - Get the number of managed disjoint intervals.
+     * @since - Introduced in v1.8.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
+     * - 注意点
+     *     - 別々に追加された区間でも結合されることがあり、結合された区間は1つとカウントされることに注意してください。
      *
      * @example
      * ```ts
@@ -203,6 +245,8 @@ export class IntervalSet {
      * intervalSet.insert(2, 6); // [2, 6)を追加 (前後とマージされて[0, 9)として管理される)
      * console.log(intervalSet.size); // => 1
      * ```
+     *
+     * @returns - 管理対象となっている区間の数
      */
     get size(): number {
         return this.#intervals.size;
@@ -211,9 +255,15 @@ export class IntervalSet {
     /**
      * 現在の管理対象である区間を左から順に列挙するイテレーターを返します。
      * このイテレーターは、管理対象の区間を`[l, r]`([l, r)を表す)の形でyieldします。
-     * ただし、列挙の途中で管理区間の更新を行った場合の動作は未定義です。
      *
-     * 時間計算量: 全要素の反復がO(m) (mは管理対象となっている区間数)
+     * @summary - Iterate over all managed intervals from left to right.
+     * @since - Introduced in v1.8.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - 全要素の反復: expedted O(m log m), worst O(m^2), ただしmは管理対象となっている区間数 (※yieldの再帰呼び出しのコスト)
+     * - 注意点
+     *     - 列挙の途中で管理区間の更新を行った場合の動作は未定義です。
      *
      * @example for...of ループを用いた反復処理
      * このメソッドにより、`for...of`ループを使用して区間で反復処理を行うことができます。
@@ -240,7 +290,7 @@ export class IntervalSet {
      * console.log(iterator.next().value); // Expected Log Output : undefined
      * ```
      *
-     * @yields 管理対象の区間を左から順に`[l, r]`([l, r)を表す)の形でyieldします。
+     * @yields - 管理対象の区間を左から順に`[l, r]`([l, r)を表す)の形でyieldします。
      */
     *[Symbol.iterator](): Generator<readonly [l: number, r: number], void, undefined> {
         for (const { key, value } of this.#intervals) {

@@ -5,9 +5,12 @@
 /**
  * 素集合データ構造 (Disjoint Set Union: DSU) です。
  * 要素0から要素N-1までのN個の要素を管理し、2要素が所属する素集合の結合や同一判定などを高速に行うことができます。
- * 要素にデータを持たせたい場合は、このクラスの外部で`Map<number, T>`などを用いて管理することができます。
  *
- * @since 1.0.0
+ * @summary - Disjoint Set Union (Union-Find) data structure.
+ * @since - Introduced in v1.0.0
+ *
+ * @remarks
+ * - 要素にデータを持たせたい場合は、このクラスの外部で`Map<number, T>`などを用いて管理することができます。
  */
 export class DisjointSet {
     /** #parents[i]は要素iの親のインデックス */
@@ -20,7 +23,12 @@ export class DisjointSet {
     /**
      * 要素`0`から要素`size - 1`までの`size`個の要素を持つ素集合データ構造を作成・初期化します。
      *
-     * 時間計算量: 要素数`size`に対してO(size)
+     * @summary - Create a new `DisjointSet` instance.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(size), ただしsizeは要素数
      *
      * @example
      * ```ts
@@ -44,8 +52,12 @@ export class DisjointSet {
     /**
      * 要素`x`が属する集合の代表元(根)である要素のインデックスを返します。
      *
-     * 時間計算量: 要素数をNとして、償却O(α(N))
-     * ここで、α(N)はアッカーマン関数の逆関数で、N <= 10^80に対してα(N) <= 4であることが知られています。
+     * @summary - Find the representative (root) of the set containing `x`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - amortized O(α(N)), worst O(N), ただしNは要素数、αはアッカーマン関数の逆関数 (※n <= 10^80に対してα(n) <= 4)
      *
      * @example
      * ```ts
@@ -56,7 +68,6 @@ export class DisjointSet {
      * console.log(ds.find(0) === ds.find(1)); // true (要素0と要素1を結合したため、要素0と要素1は代表元が同じになる)
      * ```
      *
-     * 要素`x`の属する木の根を返す
      * @param x - 要素 (0以上size-1以下の整数)
      * @returns - 代表元(根)である要素 (0以上size-1以下の整数)
      */
@@ -75,8 +86,12 @@ export class DisjointSet {
      * すでに同じ集合に属している場合は何もせず、`false`を返します。
      * 異なる集合に属している場合は結合を行い、`true`を返します。
      *
-     * 時間計算量: 要素数をNとして、償却O(α(N))
-     * ここで、α(N)はアッカーマン関数の逆関数で、N <= 10^80に対してα(N) <= 4であることが知られています。
+     * @summary - Merge the sets containing `x` and `y`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - amortized O(α(N)), worst O(N), ただしNは要素数、αはアッカーマン関数の逆関数 (※n <= 10^80に対してα(n) <= 4)
      *
      * @example
      * ```ts
@@ -112,8 +127,12 @@ export class DisjointSet {
     /**
      * 要素`x`と要素`y`が同じ集合に属しているかを判定します。
      *
-     * 時間計算量: 要素数をNとして、償却O(α(N))
-     * ここで、α(N)はアッカーマン関数の逆関数で、N <= 10^80に対してα(N) <= 4であることが知られています。
+     * @summary - Check whether `x` and `y` belong to the same set.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - amortized O(α(N)), worst O(N), ただしNは要素数、αはアッカーマン関数の逆関数 (※n <= 10^80に対してα(n) <= 4)
      *
      * @example
      * ```ts
@@ -134,8 +153,12 @@ export class DisjointSet {
     /**
      * 要素`x`が属する集合のサイズを返します。
      *
-     * 時間計算量: 要素数をNとして、償却O(α(N))
-     * ここで、α(N)はアッカーマン関数の逆関数で、N <= 10^80に対してα(N) <= 4であることが知られています。
+     * @summary - Get the size of the set containing `x`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - amortized O(α(N)), worst O(N), ただしNは要素数、αはアッカーマン関数の逆関数 (※n <= 10^80に対してα(n) <= 4)
      *
      * @example
      * ```ts
@@ -156,7 +179,12 @@ export class DisjointSet {
     /**
      * 現在の連結成分の数を返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Get the current number of connected components.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts

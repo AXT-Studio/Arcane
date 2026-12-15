@@ -10,18 +10,26 @@
 
 /**
  * 文字列や数列に対する操作メソッド群を提供するユーティリティクラスです。
+ *
+ * @summary - Utility class for string and sequence algorithms.
+ * @since - Introduced in v1.0.0
+ *
+ * @remarks
  * - 連長圧縮 (Run-Length Encoding)
  * - Z Array (Z Algorithm)
  * - Suffix Array
  * - LCP Array
- *
- * @since 1.0.0
  */
 export class StringOperations {
     /**
      * 文字列・数列を連長圧縮(Run-Length Encoding)します。
      *
-     * 時間計算量: O(N) (Nは文字列・数列の長さ)
+     * @summary - Perform run-length encoding on a string or sequence.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(N), ただしNは文字列・数列の長さ
      *
      * @example
      * ```ts
@@ -30,8 +38,9 @@ export class StringOperations {
      * console.log(StringOperations.runLengthEncoding([])); // []
      * ```
      *
+     * @template T - 列の各要素の型
      * @param sequence - 連長圧縮する文字列や数列。ArrayLikeで各要素が比較可能であれば、文字列や数列以外の型も扱えます。
-     * @returns 連長圧縮された配列。各要素は `{ value: 値, count: 連続する個数 }` の形式のオブジェクト。
+     * @returns - 連長圧縮された配列。各要素は `{ value: 値, count: 連続する個数 }` の形式のオブジェクト。
      */
     static runLengthEncoding<T>(sequence: ArrayLike<T>): { value: T; count: number }[] {
         const result: { value: T; count: number }[] = [];
@@ -56,7 +65,12 @@ export class StringOperations {
      * Z Arrayは、文字列・数列の各位置から始まる接尾辞と、文字列・数列そのものとの最長共通接頭辞の長さを格納する配列です。
      * 長さ0の列が渡された場合は、空の配列を返します。
      *
-     * 時間計算量: O(N) (Nは文字列・数列の長さ)
+     * @summary - Construct the Z-array of a string or sequence.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(N), ただしNは文字列・数列の長さ
      *
      * @example
      * ```ts
@@ -65,8 +79,9 @@ export class StringOperations {
      * console.log(StringOperations.zArray("abcde")); // [5, 0, 0, 0, 0]
      * ```
      *
+     * @template T - 列の各要素の型
      * @param s - Z Arrayを構築する文字列や数列。ArrayLikeで各要素が比較可能であれば、文字列や数列以外の型も扱えます。
-     * @returns Z Array。戻り値を`z`として、`z[i]`は`s`の位置`i`から始まる接尾辞と、`s`そのものとの最長共通接頭辞の長さを表す。
+     * @returns - Z Array。戻り値を`z`として、`z[i]`は`s`の位置`i`から始まる接尾辞と、`s`そのものとの最長共通接頭辞の長さを表す。
      */
     static zArray<T>(s: ArrayLike<T>): number[] {
         if (s.length === 0) return [];
@@ -95,12 +110,17 @@ export class StringOperations {
      * 文字列・数列のSuffix Arrayを構築します。
      * Suffix Arrayは、文字列・数列の接尾辞を辞書順に並べたときの、元の文字列・数列における開始位置を格納する配列です。
      * 長さ0の列が渡された場合は、空の配列を返します。
-     * (サロゲートペアやEmoji ZWJ Sequenceを含む文字列はUTF-16コードポイント単位で分解されることに注意してください。)
      *
-     * 時間計算量: 以下の通り
-     * - s: ArrayLike<number>で、sの最大値と最小値の差が255以下の場合: O(N) (Nは数列の長さ)
-     * - s: ArrayLike<string>で、すべての文字がASCII範囲(U+0000からU+007F)に収まる場合: O(N) (Nは文字列の長さ)
-     * - 上記以外の場合: O(N log N) (Nは文字列・数列の長さ。座標圧縮にO(N log N)かかるため)
+     * @summary - Construct the suffix array of a string or number sequence.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - `s`が`ArrayLike<number>`で、`s`の最大値と最小値の差が255以下の場合: worst O(N), ただしNは数列の長さ
+     *     - `s`が`ArrayLike<string>`で、`s`に含まれる文字のコードポイントの最大値と最小値の差が255以下の場合: worst O(N), ただしNは文字列の長さ
+     *     - 上記以外の場合: worst O(N log N), ただしNは文字列・数列の長さ (※座標圧縮に O(N log N) かかるため)
+     * - 注意点
+     *     - サロゲートペアやEmoji ZWJ Sequenceを含む文字列はUTF-16コードポイント単位で分解されることに注意してください。
      *
      * @example
      * ```ts
@@ -108,8 +128,9 @@ export class StringOperations {
      * console.log(StringOperations.getSuffixArray([-1000, 0, 1000, -1000, 0, -1000])); // [5, 3, 0, 4, 1, 2]
      * ```
      *
+     * @template T - 列の各要素の型 (`string`または`number`)
      * @param s - Suffix Arrayを構築する文字列か数列。ArrayLikeでも各要素が文字列か数列であれば渡せます。
-     * @returns Suffix Array。すなわち、「文字列sの接尾辞を辞書順に並べたときの、各接尾辞の開始位置」をまとめた配列。
+     * @returns - Suffix Array。すなわち、「文字列sの接尾辞を辞書順に並べたときの、各接尾辞の開始位置」をまとめた配列。
      */
     static getSuffixArray<T extends string | number>(s: ArrayLike<T>): number[] {
         if (s.length === 0) return [];
@@ -157,7 +178,12 @@ export class StringOperations {
      * LCP Arrayは、Suffix Arrayの隣接する要素が指す接尾辞同士の最長共通接頭辞の長さを格納する配列です。
      * 長さ0の列・Suffix Arrayが渡された場合は、空の配列を返します。
      *
-     * 時間計算量: O(N) (Nは文字列・数列の長さ)
+     * @summary - Construct the LCP array from a sequence and its suffix array.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(N), ただしNは文字列・数列の長さ
      *
      * @example
      * ```ts
@@ -166,9 +192,10 @@ export class StringOperations {
      * console.log(StringOperations.getLCPArray(s, sa)); // [1, 2, 0, 1, 0]
      * ```
      *
+     * @template T - 列の各要素の型 (`string`または`number`)
      * @param s - LCP Arrayを構築する文字列か数列。ArrayLikeでも各要素が文字列か数列であれば渡せます。
      * @param sa - 文字列sのSuffix Array。`getSuffixArray(s)`で取得できます。
-     * @returns LCP Array。すなわち、「文字列sの接尾辞を辞書順に並べたときの、隣り合う接尾辞同士の最長共通接頭辞の長さ」をまとめた配列。
+     * @returns - LCP Array。すなわち、「文字列sの接尾辞を辞書順に並べたときの、隣り合う接尾辞同士の最長共通接頭辞の長さ」をまとめた配列。
      * @throws {Error} - 列sの長さとSuffix Arrayの長さが等しくない場合。
      */
     static getLCPArray<T extends string | number>(s: ArrayLike<T>, sa: number[]): number[] {

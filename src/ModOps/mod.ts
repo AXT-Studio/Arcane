@@ -10,10 +10,13 @@ import { ExtendedMath } from "../ExtendedMath/mod.ts";
 
 /**
  * 指定された法の中で整数の演算を行うための演算器クラスです。
+ *
+ * @summary - Modular arithmetic operator using `bigint`.
+ * @since - Introduced in v1.0.0
+ *
+ * @remarks
  * - 加算、減算、乗算、累乗、逆元、除算などの演算を提供します。
  * - 内部でbigintを使用しているため、大きな整数の演算も正確に行うことができます。
- *
- * @since 1.0.0
  */
 export class ModOps {
     /** 演算の法 */
@@ -22,16 +25,20 @@ export class ModOps {
     /**
      * 新しいModOpsインスタンス(演算器)を生成します。
      *
-     * 時間計算量: O(1)
+     * @summary - Create a new `ModOps` instance with the given modulus.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
      * const mod7 = new ModOps(7n);
      * ```
      *
-     * @throws {Error} - `mod`が正の整数でない(0以下の)場合
-     *
      * @param mod - 演算の法 (1以上の整数)
+     * @throws {Error} - `mod`が正の整数でない(0以下の)場合
      */
     constructor(mod: bigint) {
         if (mod <= 0n) {
@@ -42,7 +49,12 @@ export class ModOps {
     /**
      * 引数`value`を、この演算器の法で割った余りを返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Normalize `value` into `[0, mod)`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -52,7 +64,7 @@ export class ModOps {
      * ```
      *
      * @param value - 余りを計算するためのbigint
-     * @returns valueをこの演算器の法で割った余り
+     * @returns - valueをこの演算器の法で割った余り
      */
     normalize(value: bigint): bigint {
         const r = value % this.#mod;
@@ -62,7 +74,12 @@ export class ModOps {
     /**
      * a + bを、この演算器の法で割った余りを返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Compute `(a + b) mod m`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -73,7 +90,7 @@ export class ModOps {
      *
      * @param a - 加算されるbigint
      * @param b - 加算されるbigint
-     * @returns a + bをこの演算器の法で割った余り
+     * @returns - a + bをこの演算器の法で割った余り
      */
     add(a: bigint, b: bigint): bigint {
         return this.normalize(a + b);
@@ -82,7 +99,12 @@ export class ModOps {
     /**
      * 引数として与えられたbigintの総和を、この演算器の法で割った余りを返します。
      *
-     * 時間計算量: O(n) (nは引数の数)
+     * @summary - Compute the sum of all arguments modulo `m`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(n), ただしnは引数の数で、bigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -92,7 +114,7 @@ export class ModOps {
      * ```
      *
      * @param values - 足し合わせるbigint (可変長引数)
-     * @returns valuesの総和をこの演算器の法で割った余り
+     * @returns - valuesの総和をこの演算器の法で割った余り
      */
     sum(...values: bigint[]): bigint {
         let total = 0n;
@@ -105,7 +127,12 @@ export class ModOps {
     /**
      * a - bを、この演算器の法で割った余りを返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Compute `(a - b) mod m`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -114,9 +141,9 @@ export class ModOps {
      * console.log(mod10.sub(-3n, 4n)); // => 3n
      * ```
      *
-     * @param a - 減算するbigint
-     * @param b - 減算されるbigint
-     * @returns a - bをこの演算器の法で割った余り
+     * @param a - 減算されるbigint
+     * @param b - 減算するbigint
+     * @returns - a - bをこの演算器の法で割った余り
      */
     sub(a: bigint, b: bigint): bigint {
         return this.normalize(a - b);
@@ -125,7 +152,12 @@ export class ModOps {
     /**
      * a * bを、この演算器の法で割った余りを返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Compute `(a * b) mod m`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -136,7 +168,7 @@ export class ModOps {
      *
      * @param a - 乗算されるbigint
      * @param b - 乗算されるbigint
-     * @returns a * bをこの演算器の法で割った余り
+     * @returns - a * bをこの演算器の法で割った余り
      */
     mul(a: bigint, b: bigint): bigint {
         return this.normalize(a * b);
@@ -145,7 +177,12 @@ export class ModOps {
     /**
      * 引数として与えられたbigintの総積を、この演算器の法で割った余りを返します。
      *
-     * 時間計算量: O(n) (nは引数の数)
+     * @summary - Compute the product of all arguments modulo `m`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(n), ただしnは引数の数で、bigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -155,7 +192,7 @@ export class ModOps {
      * ```
      *
      * @param values - 掛け合わせるbigint (可変長引数)
-     * @returns valuesの総積をこの演算器の法で割った余り
+     * @returns - valuesの総積をこの演算器の法で割った余り
      */
     prod(...values: bigint[]): bigint {
         let total = this.normalize(1n);
@@ -168,7 +205,12 @@ export class ModOps {
     /**
      * aのb乗を、この演算器の法で割った余りを返します。
      *
-     * 時間計算量: O(log b) (bは指数)
+     * @summary - Compute `(a ** b) mod m`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log b), ただしbは指数で、bigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -178,7 +220,7 @@ export class ModOps {
      *
      * @param a - 累乗されるbigint
      * @param b - 累乗するbigint (非負整数でなければならない)
-     * @returns aのb乗をこの演算器の法で割った余り
+     * @returns - aのb乗をこの演算器の法で割った余り
      * @throws {RangeError} - `b`が負の整数である場合
      */
     pow(a: bigint, b: bigint): bigint {
@@ -206,7 +248,12 @@ export class ModOps {
      * なお、法pにおけるaの逆元とは、 av≡1 (mod p) を満たす0以上p未満の唯一の整数vのことです。
      * 1÷a≡v(mod p)と考えることもできます。
      *
-     * 時間計算量: O(log m) (mはこの演算器の法)
+     * @summary - Compute the modular multiplicative inverse of `a`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log m), ただしmはこの演算器の法で、bigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -215,8 +262,8 @@ export class ModOps {
      * ```
      *
      * @param a - 逆元を求めるbigint
-     * @returns aのこの演算器の法における逆元
-     * @throws Error - aとこの演算器の法が互いに素でない場合 (つまり、逆元が存在しない場合)
+     * @returns - aのこの演算器の法における逆元
+     * @throws {Error} - aとこの演算器の法が互いに素でない場合 (つまり、逆元が存在しない場合)
      */
     inv(a: bigint): bigint {
         return ExtendedMath.modInv(a, this.#mod);
@@ -226,7 +273,12 @@ export class ModOps {
      * a / bを、この演算器の法で割った余りを返します。
      * すなわち、aにbの逆元を掛けた値をこの演算器の法で割った余りを返します。
      *
-     * 時間計算量: O(log m) (mはこの演算器の法)
+     * @summary - Compute `(a / b) mod m`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log m), ただしmはこの演算器の法で、bigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -236,8 +288,8 @@ export class ModOps {
      *
      * @param a - 除算されるbigint
      * @param b - 除算するbigint (逆元が存在することが前提)
-     * @returns a / bをこの演算器の法で割った余り
-     * @throws Error - bの逆元が存在しない場合 (つまり、bとこの演算器の法が互いに素でない場合)
+     * @returns - a / bをこの演算器の法で割った余り
+     * @throws {Error} - bの逆元が存在しない場合 (つまり、bとこの演算器の法が互いに素でない場合)
      */
     div(a: bigint, b: bigint): bigint {
         return this.mul(a, this.inv(b));

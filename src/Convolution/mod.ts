@@ -27,7 +27,8 @@ const nttConfigs = new Map<ConvolutionMod, { a: bigint; b: bigint; g: bigint }>(
 /**
  * 畳み込みを計算するためのユーティリティクラスです。
  *
- * @since 2.0.0
+ * @summary - Utility class for computing convolution.
+ * @since - Introduced in v2.0.0
  */
 export class Convolution {
     /**
@@ -96,17 +97,20 @@ export class Convolution {
      * 長さNの数列a(a_0, a_1, ..., a_{N-1})と長さMの数列b(b_0, b_1, ..., b_{M-1})から、以下を満たす長さN+M-1の数列cの各要素の値を、指定された法のもとで求めます。
      * c_i = ∑[j = 0..i](a_j × b_{i-j}) (ただし、配列の範囲外の要素は0とみなします。)
      *
-     * - a, bの少なくとも一方が空配列のときは、空配列を返します
-     * - 法`p`に指定できる値は制限されています (NTT-Friendlyな素数である必要があるため)
-     * - 指定した法`p`によって、N+M-1の上限が変わります
-     *
-     * 時間計算量: O(n log n + log p) (n=N+M, 各種BigInt演算はO(1)と仮定)
+     * @summary - Compute the convolution of two sequences modulo an NTT-friendly prime.
+     * @since - Introduced in v2.0.0
      *
      * @remarks
-     * 以下に、法`p`として指定可能な値と、それらの値におけるN+M-1の上限を列挙します
-     * - p = 998244353n  ... N + M - 1 <= 2 ** 23
-     * - p = 167772161n  ... N + M - 1 <= 2 ** 25
-     * - p = 3221225473n ... N + M - 1 <= 2 ** 30
+     * - 時間計算量
+     *     - worst O(n log n + log p), ただしn = N + M (各種BigInt演算は O(1) と仮定)
+     * - 注意点
+     *     - a, bの少なくとも一方が空配列のときは、空配列を返します
+     *     - 法`p`に指定できる値は制限されています (NTT-Friendlyな素数である必要があるため)
+     *     - 指定した法`p`によって、N+M-1の上限が変わります
+     *     - 以下に、法`p`として指定可能な値と、それらの値におけるN+M-1の上限を列挙します
+     *         - p = 998244353n  ... N + M - 1 <= 2 ** 23
+     *         - p = 167772161n  ... N + M - 1 <= 2 ** 25
+     *         - p = 3221225473n ... N + M - 1 <= 2 ** 30
      *
      * @example
      * ```ts
@@ -116,7 +120,7 @@ export class Convolution {
      * @param a - 畳み込みを行う一方の数列
      * @param b - 畳み込みを行うもう一方の数列
      * @param p - 戻り値の法
-     * @returns - result[i] = c_i = ∑[j = 0..i](a_j × b_{i-j}) mod p
+     * @returns - result[i] := c_i = ∑[j = 0..i](a_j × b_{i-j}) mod p
      * @throws {RangeError} - 法`p`として指定した値の特徴に対して、aの長さ+bの長さ-1が大きすぎる場合
      */
     static calc(a: readonly bigint[], b: readonly bigint[], p: ConvolutionMod): bigint[] {

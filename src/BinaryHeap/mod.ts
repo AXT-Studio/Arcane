@@ -3,13 +3,16 @@
 // ================================================================
 
 /**
- * 二分ヒープ (Binary Heap) です。
- * push, pop, peek, size, remove, update, clear をサポートします。
- * Priority Queueの実装などに利用できます。
+ * 要素の削除・更新に対応した二分ヒープです。値の挿入、最優先要素の取り出しを対数時間で行うことができます。
+ * Priority Queueとして利用することができます。
  *
- * @template T - ヒープに格納する要素の型
+ * @summary - Binary Heap
+ * @since - Introduced in v1.0.0
  *
- * @since 1.0.0
+ * @remarks
+ * - 値の削除・更新が不要である場合は、{@link BinaryHeapLite}を使用したほうが定数倍軽いことに留意してください。
+ *
+ * @template T - 二分ヒープに格納する要素の型
  */
 export class BinaryHeap<T> {
     /** ヒープの要素を格納する配列 0番目は現在の要素数 */
@@ -20,10 +23,15 @@ export class BinaryHeap<T> {
     #indexMap: Map<T, Set<number>>;
 
     /**
-     * 新しいBinaryHeapインスタンスを生成します。
-     * 初期値を与えた場合は、その配列の要素をヒープに追加します。
+     * 新しい`BinaryHeap`インスタンスを作成します。初期値として配列を与えた場合、その配列の要素をヒープに追加します。
      *
-     * 時間計算量: 初期値を与えない場合O(1)、初期値を与える場合初期値の長さをNとしてO(N)
+     * @summary - Create new `BinaryHeap` instance.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - 初期値を与えた場合: worst O(N), ただしNは初期値の要素数
+     *     - 初期値を与えない場合: worst O(1)
      *
      * @example 数値の昇順でソートする二分ヒープを作る場合
      * ```ts
@@ -61,9 +69,14 @@ export class BinaryHeap<T> {
     }
 
     /**
-     * ヒープの要素数を取得します。
+     * 現在このヒープが持っている要素の数を取得します。
      *
-     * 時間計算量: O(1)
+     * @summary - Get the number of elements in the heap.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -77,7 +90,7 @@ export class BinaryHeap<T> {
      * console.log(heap.size); // => 1
      * ```
      *
-     * @returns ヒープの要素数
+     * @returns - ヒープの要素数
      */
     get size(): number {
         return this.#elements[0];
@@ -188,8 +201,14 @@ export class BinaryHeap<T> {
      * このBinaryHeapに要素を追加します。
      * 追加された要素はヒープの条件を満たす位置に配置されます。
      *
-     * 時間計算量: Map・Setの操作をO(1)と仮定したとき、要素数をNとして、最悪O(log N)
-     * (Map・Setの操作の計算量は実行エンジンに依存しますが、一般的には期待O(1)、最悪O(N)となります)
+     * @summary - Add an element to the heap.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log N), ただしNはヒープの要素数 (Map・Setの操作を O(1) と仮定)
+     * - 注意点
+     *     - Map・Setの操作の計算量は実行エンジンに依存します。一般的には「expected O(1), worst O(N)」です
      *
      * @example
      * ```ts
@@ -222,8 +241,14 @@ export class BinaryHeap<T> {
      * 削除せず参照だけしたい場合は`peek()`を使用してください。
      * ヒープが空の場合は`undefined`を返します。
      *
-     * 時間計算量: Map・Setの操作をO(1)と仮定したとき、要素数をNとして、最悪O(log N)
-     * (Map・Setの操作の計算量は実行エンジンに依存しますが、一般的には期待O(1)、最悪O(N)となります)
+     * @summary - Remove and return the highest-priority element.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log N), ただしNはヒープの要素数 (Map・Setの操作を O(1) と仮定)
+     * - 注意点
+     *     - Map・Setの操作の計算量は実行エンジンに依存します。一般的には「expected O(1), worst O(N)」です
      *
      * @example
      * ```ts
@@ -234,7 +259,7 @@ export class BinaryHeap<T> {
      * console.log(heap.pop()); // => undefined (ヒープが空の場合)
      * ```
      *
-     * @returns 最優先(ルート)の要素。ヒープが空の場合は`undefined`
+     * @returns - 最優先(ルート)の要素。ヒープが空の場合は`undefined`
      */
     pop(): T | undefined {
         if (this.#elements[0] === 0) {
@@ -272,7 +297,12 @@ export class BinaryHeap<T> {
      * 参照だけでなく削除もしたい場合は`pop()`を使用してください。
      * ヒープが空の場合は`undefined`を返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Return the highest-priority element without removing it.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -282,7 +312,7 @@ export class BinaryHeap<T> {
      * console.log(heap.peek()); // => 5 (次の最小値がルートに来るため)
      * ```
      *
-     * @returns 最優先(ルート)の要素。ヒープが空の場合は`undefined`
+     * @returns - 最優先(ルート)の要素。ヒープが空の場合は`undefined`
      */
     peek(): T | undefined {
         if (this.#elements[0] === 0) {
@@ -297,8 +327,14 @@ export class BinaryHeap<T> {
      * 指定した要素がヒープ内に存在しない場合は何も削除されません。
      * 戻り値は、指定要素が存在し削除されたかどうかを示す真偽値です。
      *
-     * 時間計算量: Map・Setの操作をO(1)と仮定したとき、要素数をNとして、最悪O(log N)
-     * (Map・Setの操作の計算量は実行エンジンに依存しますが、一般的には期待O(1)、最悪O(N)となります)
+     * @summary - Remove the specified element from the heap.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log N), ただしNはヒープの要素数 (Map・Setの操作を O(1) と仮定)
+     * - 注意点
+     *     - Map・Setの操作の計算量は実行エンジンに依存します。一般的には「expected O(1), worst O(N)」です
      *
      * @example
      * ```ts
@@ -309,7 +345,7 @@ export class BinaryHeap<T> {
      * ```
      *
      * @param value - 削除する要素
-     * @returns 指定要素が存在して削除された場合は`true`、存在しなかった場合は`false`
+     * @returns - 指定要素が存在して削除された場合は`true`、存在しなかった場合は`false`
      */
     remove(value: T): boolean {
         const indexSet = this.#indexMap.get(value);
@@ -355,12 +391,18 @@ export class BinaryHeap<T> {
 
     /**
      * ヒープ内に指定した要素があるか確認し、もし見つかればその値を新しい値に更新します。
-     * 同じ値の要素が複数ある場合は、そのうちの1つだけが更新されます (どれが更新されるかは保証されません)。
-     * 指定した要素がヒープ内に存在しない場合は何も更新されません。
-     * 戻り値は、指定要素が存在して更新されたかどうかを示す真偽値です。
      *
-     * 時間計算量: Map・Setの操作をO(1)と仮定したとき、要素数をNとして、最悪O(log N)
-     * (Map・Setの操作の計算量は実行エンジンに依存しますが、一般的には期待O(1)、最悪O(N)となります)
+     * @summary - Update the specified element to a new value.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log N), ただしNはヒープの要素数 (Map・Setの操作を O(1) と仮定)
+     * - 注意点
+     *     - Map・Setの操作の計算量は実行エンジンに依存します。一般的には「expected O(1), worst O(N)」です
+     *     - 同じ値の要素が複数ある場合は、そのうちの1つだけが更新されます (どれが更新されるかは保証されません)
+     *     - 指定した要素がヒープ内に存在しない場合は何も更新されません
+     *     - 戻り値は、指定要素が存在して更新されたかどうかを示す真偽値です
      *
      * @example
      * ```ts
@@ -372,7 +414,7 @@ export class BinaryHeap<T> {
      *
      * @param oldValue - 更新前の値
      * @param newValue - 更新後の値
-     * @returns 更新に成功した場合は`true`、`oldValue`が見つからなかった場合は`false`
+     * @returns - 更新に成功した場合は`true`、`oldValue`が見つからなかった場合は`false`
      */
     update(oldValue: T, newValue: T): boolean {
         // remove→pushで実現できるが、個別に実装したほうが早い！
@@ -409,7 +451,12 @@ export class BinaryHeap<T> {
     /**
      * このBinaryHeapを空にします。
      *
-     * 時間計算量: O(1)
+     * @summary - Remove all elements from the heap.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -430,9 +477,10 @@ export class BinaryHeap<T> {
  * 二分ヒープ(Binary Heap)の軽量版実装です。
  * 定数倍高速化のために、push, pop, peek, size, clear のみをサポートします。
  *
- * @template T - ヒープに格納する要素の型
+ * @summary - Lightweight Binary Heap
+ * @since - Introduced in v1.0.0
  *
- * @since 1.0.0
+ * @template T - ヒープに格納する要素の型
  */
 export class BinaryHeapLite<T> {
     /** ヒープの要素を格納する配列 0番目は現在の要素数 */
@@ -444,7 +492,13 @@ export class BinaryHeapLite<T> {
      * 新しいBinaryHeapLiteインスタンスを生成します。
      * 初期値を与えた場合は、その配列の要素をヒープに追加します。
      *
-     * 時間計算量: 初期値を与えない場合O(1)、初期値を与える場合初期値の長さをNとしてO(N)
+     * @summary - Create new `BinaryHeapLite` instance.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - 初期値を与えた場合: worst O(N), ただしNは初期値の要素数
+     *     - 初期値を与えない場合: worst O(1)
      *
      * @example 数値の昇順でソートする二分ヒープを作る場合
      * ```ts
@@ -473,7 +527,12 @@ export class BinaryHeapLite<T> {
     /**
      * ヒープの要素数を取得します。
      *
-     * 時間計算量: O(1)
+     * @summary - Get the number of elements in the heap.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -487,7 +546,7 @@ export class BinaryHeapLite<T> {
      * console.log(heap.size); // => 1
      * ```
      *
-     * @returns ヒープの要素数
+     * @returns - ヒープの要素数
      */
     get size(): number {
         return this.#elements[0];
@@ -569,7 +628,12 @@ export class BinaryHeapLite<T> {
      * このBinaryHeapLiteに要素を追加します。
      * 追加された要素はヒープの条件を満たす位置に配置されます。
      *
-     * 時間計算量: 要素数をNとして、最悪O(log N)
+     * @summary - Add an element to the heap.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log N), ただしNはヒープの要素数
      *
      * @example
      * ```ts
@@ -595,7 +659,12 @@ export class BinaryHeapLite<T> {
      * 削除せず参照だけしたい場合は`peek()`を使用してください。
      * ヒープが空の場合は`undefined`を返します。
      *
-     * 時間計算量: 要素数をNとして、最悪O(log N)
+     * @summary - Remove and return the highest-priority element.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log N), ただしNはヒープの要素数
      *
      * @example
      * ```ts
@@ -606,7 +675,7 @@ export class BinaryHeapLite<T> {
      * console.log(heap.pop()); // => undefined (ヒープが空の場合)
      * ```
      *
-     * @returns 最優先(ルート)の要素。ヒープが空の場合は`undefined`
+     * @returns - 最優先(ルート)の要素。ヒープが空の場合は`undefined`
      */
     pop(): T | undefined {
         if (this.#elements[0] === 0) {
@@ -630,7 +699,12 @@ export class BinaryHeapLite<T> {
      * 参照だけでなく削除もしたい場合は`pop()`を使用してください。
      * ヒープが空の場合は`undefined`を返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Return the highest-priority element without removing it.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -640,7 +714,7 @@ export class BinaryHeapLite<T> {
      * console.log(heap.peek()); // => 5 (次の最小値がルートに来るため)
      * ```
      *
-     * @returns 最優先(ルート)の要素。ヒープが空の場合は`undefined`
+     * @returns - 最優先(ルート)の要素。ヒープが空の場合は`undefined`
      */
     peek(): T | undefined {
         if (this.#elements[0] === 0) {
@@ -652,7 +726,12 @@ export class BinaryHeapLite<T> {
     /**
      * このBinaryHeapLiteを空にします。
      *
-     * 時間計算量: O(1)
+     * @summary - Remove all elements from the heap.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts

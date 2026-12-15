@@ -4,11 +4,12 @@
 
 /**
  * 双方向キュー (Deque: Double-Ended Queue) です。
- * 両端に対する要素の追加・削除、添字アクセス(参照・置換)、要素数の取得を 償却O(1) で行うことができます。
+ * 両端に対する要素の追加・削除、添字アクセス(参照・置換)、要素数の取得を定数時間で行うことができます。
+ *
+ * @summary - Double-Ended Queue (Deque).
+ * @since - Introduced in v1.0.0
  *
  * @template T - Dequeに格納する要素の型
- *
- * @since 1.0.0
  */
 export class Deque<T> {
     /**
@@ -26,7 +27,13 @@ export class Deque<T> {
      * 新しいDequeインスタンスを生成します。
      * 初期値を与えた場合は、その要素を先頭から順にDeque(の末尾)に追加します。
      *
-     * 時間計算量: NをinitialValuesの要素数とすると、O(N) (初期値を与えた場合)
+     * @summary - Create a new `Deque` instance.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - 初期値を与えた場合: worst O(N), ただしNはinitialValuesの要素数
+     *     - 初期値を与えない場合: worst O(1)
      *
      * @example
      * ```ts
@@ -62,7 +69,12 @@ export class Deque<T> {
     /**
      * Dequeの先頭に値を挿入します。
      *
-     * 時間計算量: NをDequeの要素数として、償却O(1)・最悪O(N)
+     * @summary - Insert an element at the front of the deque.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -85,7 +97,12 @@ export class Deque<T> {
     /**
      * Dequeの末尾に値を挿入します。
      *
-     * 時間計算量: NをDequeの要素数として、償却O(1)・最悪O(N)
+     * @summary - Insert an element at the back of the deque.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -110,7 +127,12 @@ export class Deque<T> {
      * 参照のみしたい場合は、`first()`を使用してください。
      * Dequeが空の場合は`undefined`を返します。
      *
-     * 時間計算量: NをDequeの要素数として、償却O(1)・最悪O(N)
+     * @summary - Remove and return the first element of the deque.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - amortized O(1), worst O(N), ただしNはDequeの要素数
      *
      * @example
      * ```ts
@@ -122,7 +144,7 @@ export class Deque<T> {
      * console.log(deque.toArray()); // [2, 3, 4]
      * ```
      *
-     * @returns Dequeの先頭の値 またはDequeが空の場合は`undefined`
+     * @returns - Dequeの先頭の値 またはDequeが空の場合は`undefined`
      */
     shift(): T | undefined {
         // #frontが空なら、#backから#frontに要素を移動する
@@ -137,7 +159,12 @@ export class Deque<T> {
      * 参照のみしたい場合は、`last()`を使用してください。
      * Dequeが空の場合は`undefined`を返します。
      *
-     * 時間計算量: NをDequeの要素数として、償却O(1)・最悪O(N)
+     * @summary - Remove and return the last element of the deque.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - amortized O(1), worst O(N), ただしNはDequeの要素数
      *
      * @example
      * ```ts
@@ -149,7 +176,7 @@ export class Deque<T> {
      * console.log(deque.toArray()); // [2, 3, 4]
      * ```
      *
-     * @returns Dequeの末尾の値 またはDequeが空の場合は`undefined`
+     * @returns - Dequeの末尾の値 またはDequeが空の場合は`undefined`
      */
     pop(): T | undefined {
         // #backが空なら、#frontから#backに要素を移動する
@@ -164,7 +191,12 @@ export class Deque<T> {
      * 参照だけでなく削除も行いたい場合は、`shift()`を使用してください。
      * Dequeが空の場合は`undefined`を返します。
      *
-     * 時間計算量: NをDequeの要素数として、償却O(1)・最悪O(N)
+     * @summary - Return the first element of the deque without removing it.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -174,7 +206,7 @@ export class Deque<T> {
      * console.log(deque.toArray()); // [1, 2, 3]
      * ```
      *
-     * @returns Dequeの先頭の値 またはDequeが空の場合は`undefined`
+     * @returns - Dequeの先頭の値 またはDequeが空の場合は`undefined`
      */
     first(): T | undefined {
         // #frontが空なら、#back[0]を返す
@@ -189,7 +221,12 @@ export class Deque<T> {
      * 参照だけでなく削除も行いたい場合は、`pop()`を使用してください。
      * Dequeが空の場合は`undefined`を返します。
      *
-     * 時間計算量: NをDequeの要素数として、償却O(1)・最悪O(N)
+     * @summary - Return the last element of the deque without removing it.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -199,7 +236,7 @@ export class Deque<T> {
      * console.log(deque.toArray()); // [1, 2, 3]
      * ```
      *
-     * @returns Dequeの末尾の値 またはDequeが空の場合は`undefined`
+     * @returns - Dequeの末尾の値 またはDequeが空の場合は`undefined`
      */
     last(): T | undefined {
         // #backが空なら、#front[0]を返す
@@ -213,7 +250,12 @@ export class Deque<T> {
      * Dequeの先頭から`i`番目の値を取得します。(`i`は0-indexed)
      * ただし、`i`が0未満、あるいはDeque全体の長さ以上であった場合、`undefined`を返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Get the element at the specified index.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -226,7 +268,7 @@ export class Deque<T> {
      * ```
      *
      * @param i - 取得する要素のインデックス (0-indexed)
-     * @returns Dequeの先頭から`i`番目の値 または`i`が0未満、あるいはDeque全体の長さ以上の場合は`undefined`
+     * @returns - Dequeの先頭から`i`番目の値 または`i`が0未満、あるいはDeque全体の長さ以上の場合は`undefined`
      */
     get(i: number): T | undefined {
         if (i < 0 || i >= this.size) {
@@ -241,7 +283,12 @@ export class Deque<T> {
      * Dequeの`i`番目の要素を`value`に置換します。(`i`は0-indexed)
      * ただし、`i`が0未満、あるいはDeque全体の長さ以上であった場合、RangeErrorをthrowします。
      *
-     * 時間計算量: O(1)
+     * @summary - Replace the element at the specified index.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -255,10 +302,9 @@ export class Deque<T> {
      * deque.set(3, 7); // RangeError: Index out of range
      * ```
      *
-     * @throws {RangeError} - `i`が0未満、あるいはDeque全体の長さ以上の場合
-     *
      * @param i - 置換する要素のインデックス (0-indexed)
      * @param value - 新しい値
+     * @throws {RangeError} - `i`が0未満、あるいはDeque全体の長さ以上の場合
      */
     set(i: number, value: T): void {
         if (i < 0 || i >= this.size) {
@@ -273,7 +319,12 @@ export class Deque<T> {
     /**
      * Dequeが空かどうかを判定します。
      *
-     * 時間計算量: O(1)
+     * @summary - Check whether the deque is empty.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -285,7 +336,7 @@ export class Deque<T> {
      * console.log(deque.isEmpty()); // true
      * ```
      *
-     * @returns Dequeが空の場合は`true`、そうでない場合は`false`
+     * @returns - Dequeが空の場合は`true`、そうでない場合は`false`
      */
     isEmpty(): boolean {
         // #frontと#backの両方が空ならtrue
@@ -294,7 +345,12 @@ export class Deque<T> {
     /**
      * Dequeの要素を配列として返します。
      *
-     * 時間計算量: O(N) (NはDequeの要素数)
+     * @summary - Return all elements in the deque as an array.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(N), ただしNはDequeの要素数
      *
      * @example
      * ```ts
@@ -305,7 +361,7 @@ export class Deque<T> {
      * console.log(deque.toArray()); // [0, 1, 2, 3, 4]
      * ```
      *
-     * @returns Dequeの要素を配列として返します。
+     * @returns - Dequeの要素を配列として返します。
      */
     toArray(): T[] {
         // #frontを逆順にして#backと結合した配列を返す
@@ -314,7 +370,12 @@ export class Deque<T> {
     /**
      * Dequeの要素数を返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Get the number of elements in the deque.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -325,7 +386,7 @@ export class Deque<T> {
      * console.log(deque.size); // 5
      * ```
      *
-     * @returns Dequeの要素数
+     * @returns - Dequeの要素数
      */
     get size(): number {
         // #frontと#backの長さを合計して返す

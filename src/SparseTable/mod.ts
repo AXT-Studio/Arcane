@@ -3,15 +3,19 @@
 // ================================================================
 
 /**
- * Sparse Tableです。長さNの静的な配列に対して、O(N log N)の前計算を行うことで、一定条件を満たす区間クエリをO(1)で解答できます。
+ * Sparse Tableです。長さNの静的な配列に対して、 O(N log N) の前計算を行うことで、一定条件を満たす区間クエリを O(1) で解答できます。
  *
- * ただし、以下のとおり「冪等な半群」が定義できる必要があります。
- * - `S`: 配列上の要素の型(集合)
- * - `op`: 集合`S`上の二項演算(op: S ･ S → S)
- *     - 任意の`x ∈ S`に対して、`x ･ x = x`を満たす (冪等性)
- *     - 任意の`{a, b, c} ⊂ S`に対して、`(a ･ b) ･ c = a ･ (b ･ c)`を満たす(結合律)
+ * @summary - Sparse Table for static idempotent range queries in constant time.
+ * @since - Introduced in v1.9.0
  *
- * @since 1.9.0
+ * @remarks
+ * - 以下のとおり「冪等な半群」が定義できる必要があります。
+ *     - `S`: 配列上の要素の型(集合)
+ *     - `op`: 集合`S`上の二項演算(op: S ･ S → S)
+ *         - 任意の`x ∈ S`に対して、`x ･ x = x`を満たす (冪等性)
+ *         - 任意の`{a, b, c} ⊂ S`に対して、`(a ･ b) ･ c = a ･ (b ･ c)`を満たす(結合律)
+ *
+ * @template S - 配列上の要素の型
  */
 export class SparseTable<S> {
     /** Sparse Table本体。#table[k][i] := arrayの[i, i + 2**k)の区間総積 */
@@ -23,10 +27,16 @@ export class SparseTable<S> {
 
     /**
      * 新しいSparseTableインスタンスを作成します。
-     * Sparse Tableは現時点の`array`の状態に対して生成されます。そのため、`array`を変更した場合は新しくSparse Tableを作り直す必要があります。
-     * (配列自体の編集も処理したい場合は、LazySegmentTreeなどを検討してください。)
      *
-     * 時間計算量: 最悪O(N log N) (`op`がO(1)である場合)
+     * @summary - Create a new `SparseTable` instance for a static array.
+     * @since - Introduced in v1.9.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(N log N), ただしNは配列の長さ (`op`が O(1) である場合)
+     * - 注意点
+     *     - Sparse Tableは現時点の`array`の状態に対して生成されます。そのため、`array`を変更した場合は新しくSparse Tableを作り直す必要があります。
+     *     - 配列自体の編集も処理したい場合は、{@link LazySegmentTree}などを使用することを検討してください。
      *
      * @example
      * ```ts
@@ -64,13 +74,18 @@ export class SparseTable<S> {
      * 配列の区間[l, r)に対して事前に与えた演算`op`を左から順に適用した最終的な値を返します。
      * 空区間・不正な区間・範囲外を含む区間を指定した場合、RangeErrorを返します。
      *
-     * 時間計算量: 最悪O(1) (`op`がO(1)である場合)
+     * @summary - Query the range `[l, r)` in constant time.
+     * @since - Introduced in v1.9.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1) (`op`が O(1) である場合)
      *
      * @example
      * ```ts
      * const arr = [1, 5, 3, 8, 2, 7, 4, 6];
      * const sparseTable = new SparseTable<number>(arr, (a, b) => Math.max(a, b));
-     * console.log(sparseTable.query(0, 2)); // => 5 ([1, 5, 3]のmaxなので)
+     * console.log(sparseTable.query(0, 2)); // => 5 ([1, 5]のmaxなので)
      * console.log(sparseTable.query(4, 8)); // => 7 ([2, 7, 4, 6]のmaxなので)
      * console.log(sparseTable.query(7, 8)); // => 6 (長さ1の場合はそのまま返ってくる)
      * sparseTable.query(5, 5); // RangeError (半開区間[5, 5)は空の区間なので)
@@ -81,7 +96,7 @@ export class SparseTable<S> {
      * @param l - 区間の左端(l自身を含む, 0-indexed)
      * @param r - 区間の右端(r自身を含まない, 0-indexed)
      * @returns - `op(op(op(array[l], array[l + 1]), ...), array[r - 1])`
-     * @throws {RangeError} 空区間・不正な区間・範囲外を含む区間を指定した場合
+     * @throws {RangeError} - 空区間・不正な区間・範囲外を含む区間を指定した場合
      */
     query(l: number, r: number): S {
         if (!Number.isInteger(l) || !Number.isInteger(r) || l < 0 || l >= r || r > this.#table[0].length)

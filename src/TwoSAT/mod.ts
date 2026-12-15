@@ -10,12 +10,15 @@ import { DirectedGraph } from "../Graphs/mod.ts";
 
 /**
  * 2-SATを解くためのクラスです。
+ *
+ * @summary - 2-SAT solver using strongly connected components.
+ * @since - Introduced in v1.6.0
+ *
+ * @remarks
  * - 長さ`n`の`x: boolean[]`について考えます
  * - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」という条件をM個与えます
  *     - つまり、各条件は`[a: number, f: boolean, b: number, g: boolean]`で表されます
  * - このとき、M個の条件すべてを満たすような`x`が作れるかを判定し、また可能な場合はそのような`x`を一つ与えます
- *
- * @since 1.6.0
  */
 export class TwoSAT {
     /** 変数の数 (xの長さ, x[0]〜x[n-1]のn変数について考えることとする) */
@@ -28,7 +31,12 @@ export class TwoSAT {
     /**
      * `n`変数の2-SATを解くためのインスタンスを作成します。
      *
-     * 時間計算量: O(n)
+     * @summary - Create a new `TwoSAT` instance for `n` boolean variables.
+     * @since - Introduced in v1.6.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(n), ただしnは変数の数
      *
      * @example
      * ```ts
@@ -51,7 +59,12 @@ export class TwoSAT {
     /**
      * 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」という条件を追加します。
      *
-     * 時間計算量: O(1)
+     * @summary - Add a clause `(x[a] === f) || (x[b] === g)`.
+     * @since - Introduced in v1.6.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - amortized O(1), worse O(N) (※{@link DirectedGraph.addEdge}が内部で動的配列`Array`を使用していて、その`push`の計算量が左記の通りのため)
      *
      * @example
      * ```ts
@@ -60,10 +73,10 @@ export class TwoSAT {
      * twoSat.addClause(0, false, 1, true);
      * ```
      *
-     * @param a 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「a」。0以上n未満の整数
-     * @param f 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「f」。trueかfalse
-     * @param b 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「b」。0以上n未満の整数
-     * @param g 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「g」。trueかfalse
+     * @param a - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「a」。0以上n未満の整数
+     * @param f - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「f」。trueかfalse
+     * @param b - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「b」。0以上n未満の整数
+     * @param g - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「g」。trueかfalse
      * @throws {RangeError} - a, bのいずれかが0未満・n以上・非整数であるとき
      */
     addClause(a: number, f: boolean, b: number, g: boolean): void {
@@ -98,7 +111,12 @@ export class TwoSAT {
     /**
      * これまでに追加された条件をすべて満たすような`x`の割り当て方が存在するかどうかを返します。
      *
-     * 時間計算量: O(n + m) (※nは割り当て対象の変数の数、mはこれまでに加えた条件の数)
+     * @summary - Determine whether a satisfying assignment exists for all added clauses.
+     * @since - Introduced in v1.6.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(n + m), ただしnは割り当て対象の変数の数、mはこれまでに加えた条件の数
      *
      * @example 割り当てが存在する例
      * ```ts
@@ -115,6 +133,8 @@ export class TwoSAT {
      * twoSat.addClause(0, false, 0, false);
      * twoSat.isSatisfiable(); // => false
      * ```
+     *
+     * @returns - すべての条件を満たす割り当てが存在する場合は`true`、存在しない場合は`false`
      */
     isSatisfiable(): boolean {
         // 強連結成分分解をして各頂点の強連結成分idxを用意する
@@ -129,10 +149,16 @@ export class TwoSAT {
 
     /**
      * これまでに追加された条件をすべて満たすような`x`の割り当てが存在すればそれを1つ構築します。
-     * 先に`isSatisfiable()`で割り当てが存在することを必ず確認する必要があります。それを行わなかった場合、Errorをthrowします。
-     * 直前の`isSatisfiable()`の戻り値が`false`であった場合、Errorにはならないものの、このメソッドは無意味な配列を返します。
      *
-     * 時間計算量: O(n)
+     * @summary - Construct one satisfying assignment for all added clauses.
+     * @since - Introduced in v1.6.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(n), ただしnは割り当て対象の変数の数
+     * - 注意点
+     *     - 先に`isSatisfiable()`で割り当てが存在することを必ず確認する必要があります。それを行わなかった場合、Errorをthrowします。
+     *     - 直前の`isSatisfiable()`の戻り値が`false`であった場合、Errorにはならないものの、このメソッドは無意味な配列を返します。
      *
      * @example
      * ```ts
@@ -143,6 +169,7 @@ export class TwoSAT {
      * console.log(twoSat.getAnswer()); // (長さ2のboolean[]で、先に追加した2条件をともに満たすもの)
      * ```
      *
+     * @returns - 条件を満たす各変数の真偽値割り当ての配列
      * @throws {Error} - 先に現在の条件で割り当てが存在するかを(isSatisfiable()を用いて)確認しなかった場合
      */
     getAnswer(): boolean[] {
