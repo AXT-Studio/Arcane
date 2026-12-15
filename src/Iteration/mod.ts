@@ -5,14 +5,21 @@
 /**
  * 反復処理に関するメソッド群を提供するユーティリティクラスです。
  *
- * @since 1.0.0
+ * @summary - Utility class for iteration and enumeration helpers.
+ * @since - Introduced in v1.0.0
  */
 export class Iteration {
     /**
      * 呼び出されるたびに配列の(昇順で)次の順列を返すジェネレーター関数です。
      * この関数は、与えられた配列の要素を昇順に並べ替えた状態から開始し、次の順列を生成していきます。
      *
-     * 時間計算量: 呼び出しごとに O(N) (Nは配列の要素数)、全列挙全体で O(N! * N)
+     * @summary - Generate permutations of an array in lexicographical order.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - 呼び出しごと: worst O(N), ただしNは配列の要素数
+     *     - 全列挙全体: worst O(N! * N)
      *
      * @example 順列を配列に展開する
      * ```ts
@@ -36,9 +43,10 @@ export class Iteration {
      * // [3, 2, 1]
      * ```
      *
+     * @template T - 配列の要素の型
      * @param array - 順列を生成するための配列。要素はcompareFnで比較可能で、かつ現時点で昇順ソートされている必要があります。
      * @param compareFn - 要素の比較関数。Array.sortの引数と同じです。
-     * @yields 配列の各要素を並び替えたもの。呼び出されるたびに辞書順で次の順列を返し、最後の順列を返したらreturn(ジェネレーター終了)します。
+     * @yields - 配列の各要素を並び替えたもの。呼び出されるたびに辞書順で次の順列を返し、最後の順列を返したらreturn(ジェネレーター終了)します。
      */
     static *next_permutation<T>(array: T[], compareFn: (a: T, b: T) => number): Generator<T[], void, unknown> {
         // 入力配列のコピーを作成する。
@@ -85,7 +93,13 @@ export class Iteration {
      * 呼び出されるたびに、各位置`i`について`0`以上`max[i]`未満の整数からなる組の次の要素を返すジェネレーター関数です。
      * bit全探索(`[2, 2, ..., 2]`)などに使うことができます。
      *
-     * 時間計算量: max.lengthをNとして、呼び出しごとに O(N)、全列挙全体で O(N × Π(max[i]))
+     * @summary - Generate tuples in the Cartesian product of `[0, max[i])` in lexicographical order.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - 呼び出しごと: worst O(N), ただしNはmax.length
+     *     - 全列挙全体: worst O(N × Π(max[i]))
      *
      * @example bit全探索
      * ```ts
@@ -109,7 +123,7 @@ export class Iteration {
      * ```
      *
      * @param max - 各位置の上限を表す正の整数の配列。0以下を含む場合何も返さずreturnされます。
-     * @yields 直積の各要素。末尾側から繰り上がる辞書順で返し、最後の組を返したらreturn(ジェネレーター終了)します。
+     * @yields - 直積の各要素。末尾側から繰り上がる辞書順で返し、最後の組を返したらreturn(ジェネレーター終了)します。
      */
     static *next_product(max: number[]): Generator<number[], void, unknown> {
         if (max.some((n) => n <= 0)) return;
@@ -133,7 +147,12 @@ export class Iteration {
      * 配列の隣り合う2要素のペアに対して処理を行います。
      * (配列の長さが2未満の場合は何もしません)
      *
-     * 時間計算量: O(|array|) (|array|は配列長。実際はcallbackFnの計算量が掛かる)
+     * @summary - Execute a callback for each adjacent pair of elements in an array.
+     * @since - Introduced in v1.4.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(|array|), ただし|array|は配列長で、`callbackFn`1回の計算量がO(1)であると仮定した場合
      *
      * @example
      * ```ts
@@ -146,10 +165,9 @@ export class Iteration {
      * });
      * ```
      *
+     * @template T - 配列の要素の型
      * @param array - 対象とする配列
      * @param callbackFn - arrayの隣り合う各ペア(a, b)ごとに行いたい処理 (第3引数はaのidx)
-     *
-     * @since 1.4.0
      */
     static forEachPair<T>(array: ArrayLike<T>, callbackFn: (a: T, b: T, idx: number) => void): void {
         for (let i = 0; i < array.length - 1; i++) {
@@ -159,11 +177,16 @@ export class Iteration {
 
     /**
      * 数値配列の累積和を計算します。
-     * - 関数を指定することで、和以外の累積を行うこともできます。
-     * - 単位元を指定することで、戻り値の配列を半開区間[0, i)の累積にできます。
-     *     - 指定がない場合は閉区間[0, i]とします。
      *
-     * 時間計算量: 最悪O(|array|) (※|array|はarrayの長さ、実際はoperatorの計算量が掛かる)
+     * @summary - Compute prefix sums (or general prefix accumulations) of a numeric array.
+     * @since - Introduced in v1.4.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(|array|), ただし|array|はarrayの長さで、`operator`1回の計算量がO(1)であると仮定した場合
+     * - 注意点
+     *     - 関数を指定することで、和以外の累積を行うこともできます。
+     *     - 単位元を指定することで、戻り値の配列を半開区間[0, i)の累積にできます。指定がない場合は閉区間[0, i]とします。
      *
      * @example
      * ```ts
@@ -173,23 +196,26 @@ export class Iteration {
      * console.log(Iteration.accumulate(nums, (a, b) => a + b, 0)); // [0, 2, 5, 10, 17]
      * ```
      *
-     * @param array 対象とする数値配列
-     * @param operator 累積する演算 (指定がない場合加算)
-     * @param e operatorの単位元 (returnValue[i]を半開区間[0, i)の累積とする場合に指定)
-     * @returns 先頭からの累積結果の配列。eを指定した場合半開区間、指定がない場合閉区間
+     * @param array - 対象とする数値配列
+     * @param [op] - 累積する演算 (指定がない場合加算)
+     * @param [e] - operatorの単位元 (returnValue[i]を半開区間[0, i)の累積とする場合に指定)
+     * @returns - 先頭からの累積結果の配列。eを指定した場合半開区間、指定がない場合閉区間
      * @ignore - (このJSDocはJSR docs(deno doc)では非表示にします)
-     *
-     * @since 1.4.0
      */
     static accumulate(array: ArrayLike<number>, op?: (a: number, b: number) => number, e?: number): number[];
 
     /**
      * 数値配列の累積和を計算します。
-     * - 関数を指定することで、和以外の累積を行うこともできます。
-     * - 単位元を指定することで、戻り値の配列を半開区間[0, i)の累積にできます。
-     *     - 指定がない場合は閉区間[0, i]とします。
      *
-     * 時間計算量: 最悪O(|array|) (※|array|はarrayの長さ、実際はoperatorの計算量が掛かる)
+     * @summary - Compute prefix sums (or general prefix accumulations) of a bigint array.
+     * @since - Introduced in v1.4.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(|array|), ただし|array|はarrayの長さで、`operator`1回の計算量がO(1)であると仮定した場合
+     * - 注意点
+     *     - 関数を指定することで、和以外の累積を行うこともできます。
+     *     - 単位元を指定することで、戻り値の配列を半開区間[0, i)の累積にできます。指定がない場合は閉区間[0, i]とします。
      *
      * @example
      * ```ts
@@ -199,22 +225,25 @@ export class Iteration {
      * console.log(Iteration.accumulate(ints, (a, b) => a + b, 0n)); // [0n, 2n, 5n, 10n, 17n]
      * ```
      *
-     * @param array 対象とする数値配列
-     * @param operator 累積する演算 (指定がない場合加算)
-     * @param e operatorの単位元 (returnValue[i]を半開区間[0, i)の累積とする場合に指定)
-     * @returns 先頭からの累積結果の配列。eを指定した場合半開区間、指定がない場合閉区間
+     * @param array - 対象とする数値配列
+     * @param [op] - 累積する演算 (指定がない場合加算)
+     * @param [e] - operatorの単位元 (returnValue[i]を半開区間[0, i)の累積とする場合に指定)
+     * @returns - 先頭からの累積結果の配列。eを指定した場合半開区間、指定がない場合閉区間
      * @ignore - (このJSDocはJSR docs(deno doc)では非表示にします)
-     *
-     * @since 1.4.0
      */
     static accumulate(array: ArrayLike<bigint>, op?: (a: bigint, b: bigint) => bigint, e?: bigint): bigint[];
     /**
      * 数値配列の累積和を計算します。
-     * - 関数を指定することで、和以外の累積を行うこともできます。
-     * - 単位元を指定することで、戻り値の配列を半開区間[0, i)の累積にできます。
-     *     - 指定がない場合は閉区間[0, i]とします。
      *
-     * 時間計算量: 最悪O(|array|) (※|array|はarrayの長さ、実際はoperatorの計算量が掛かる)
+     * @summary - Compute prefix sums (or general prefix accumulations) of a numeric array.
+     * @since - Introduced in v1.4.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(|array|), ただし|array|はarrayの長さで、`operator`1回の計算量がO(1)であると仮定した場合
+     * - 注意点
+     *     - 関数を指定することで、和以外の累積を行うこともできます。
+     *     - 単位元を指定することで、戻り値の配列を半開区間[0, i)の累積にできます。指定がない場合は閉区間[0, i]とします。
      *
      * @example
      * ```ts
@@ -228,12 +257,11 @@ export class Iteration {
      * console.log(Iteration.accumulate(ints, (a, b) => a + b, 0n)); // [0n, 2n, 5n, 10n, 17n]
      * ```
      *
-     * @param array 対象とする数値配列
-     * @param operator 累積する演算 (指定がない場合加算)
-     * @param e operatorの単位元 (returnValue[i]を半開区間[0, i)の累積とする場合に指定)
-     * @returns 先頭からの累積結果の配列。eを指定した場合半開区間、指定がない場合閉区間
-     *
-     * @since 1.4.0
+     * @template T - 配列の要素の型 (`number`または`bigint`)
+     * @param array - 対象とする数値配列
+     * @param [operator] - 累積する演算 (指定がない場合加算)
+     * @param [e] - operatorの単位元 (returnValue[i]を半開区間[0, i)の累積とする場合に指定)
+     * @returns - 先頭からの累積結果の配列。eを指定した場合半開区間、指定がない場合閉区間
      */
     static accumulate<T extends number | bigint>(array: ArrayLike<T>, operator?: (a: T, b: T) => T, e?: T): T[] {
         const res: T[] = [];
@@ -260,7 +288,12 @@ export class Iteration {
      * 与えられた(非負)整数の「立っているビット」を列挙するジェネレーター関数です。
      * ダブリングの統合フェーズにおける統合対象の列挙などに用いることができます。
      *
-     * 時間計算量: O(log n)
+     * @summary - Generate the bit positions of all set bits in a non-negative integer.
+     * @since - Introduced in v2.4.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log n), ただしbigintのビットシフト演算がO(1)と仮定した場合
      *
      * @example for-of文における使用
      * ```ts
@@ -275,7 +308,7 @@ export class Iteration {
      * ```
      *
      * @param n - bit列挙を行いたい(非負)整数。numberでもbigintでも可。
-     * @yields 与えられた整数の立っているビットを下位から列挙。iが返されたとき、2^iの位が立っている(1である)ことを示す。
+     * @yields - 与えられた整数の立っているビットを下位から列挙。iが返されたとき、2^iの位が立っている(1である)ことを示す。
      * @throws {RangeError} - 引数`n`が`number`で安全な整数でない場合、あるいは引数`n`が非負整数でない場合
      */
     static *setBits(n: number | bigint): Generator<number, void, unknown> {
