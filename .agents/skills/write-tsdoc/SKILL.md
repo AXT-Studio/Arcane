@@ -37,7 +37,7 @@ Not all items are necessarily mandatory.
  * ```
  *
  * @template T - blahblah
- * @params paramName - blahblah
+ * @param paramName - blahblah
  * @returns - blahblah
  * @yields - blahblah
  * @throws {Error} - blahblah
@@ -57,7 +57,7 @@ Not all items are necessarily mandatory.
 - `@example`: Write an example of its use. You may provide more than one.
 - `@template`: Write a brief explanation of this type parameter in Japanese.
     - Include this only for entities that have type parameters.
-- `@params`: Write a brief explanation of this parameter in Japanese.
+- `@param`: Write a brief explanation of this parameter in Japanese.
     - Include this only for entities that have parameters.
 - `@returns`: Write a concise explanation of the return value in Japanese.
     - Include this only for entities that have a return value.
