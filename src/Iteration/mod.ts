@@ -6,7 +6,7 @@
  * 反復処理に関するメソッド群を提供するユーティリティクラスです。
  *
  * @summary - Utility class for iteration and enumeration helpers.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  */
 export class Iteration {
     /**
@@ -14,7 +14,7 @@ export class Iteration {
      * この関数は、与えられた配列の要素を昇順に並べ替えた状態から開始し、次の順列を生成していきます。
      *
      * @summary - Generate permutations of an array in lexicographical order.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -94,7 +94,7 @@ export class Iteration {
      * bit全探索(`[2, 2, ..., 2]`)などに使うことができます。
      *
      * @summary - Generate tuples in the Cartesian product of `[0, max[i])` in lexicographical order.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -148,7 +148,7 @@ export class Iteration {
      * (配列の長さが2未満の場合は何もしません)
      *
      * @summary - Execute a callback for each adjacent pair of elements in an array.
-     * @since - Introduced in v1.4.0
+     * @since Introduced in v1.4.0
      *
      * @remarks
      * - 時間計算量
@@ -179,7 +179,7 @@ export class Iteration {
      * 数値配列の累積和を計算します。
      *
      * @summary - Compute prefix sums (or general prefix accumulations) of a numeric array.
-     * @since - Introduced in v1.4.0
+     * @since Introduced in v1.4.0
      *
      * @remarks
      * - 時間計算量
@@ -208,7 +208,7 @@ export class Iteration {
      * 数値配列の累積和を計算します。
      *
      * @summary - Compute prefix sums (or general prefix accumulations) of a bigint array.
-     * @since - Introduced in v1.4.0
+     * @since Introduced in v1.4.0
      *
      * @remarks
      * - 時間計算量
@@ -236,7 +236,7 @@ export class Iteration {
      * 数値配列の累積和を計算します。
      *
      * @summary - Compute prefix sums (or general prefix accumulations) of a numeric array.
-     * @since - Introduced in v1.4.0
+     * @since Introduced in v1.4.0
      *
      * @remarks
      * - 時間計算量
@@ -289,7 +289,7 @@ export class Iteration {
      * ダブリングの統合フェーズにおける統合対象の列挙などに用いることができます。
      *
      * @summary - Generate the bit positions of all set bits in a non-negative integer.
-     * @since - Introduced in v2.4.0
+     * @since Introduced in v2.4.0
      *
      * @remarks
      * - 時間計算量

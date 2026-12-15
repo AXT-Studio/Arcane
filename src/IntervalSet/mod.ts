@@ -12,7 +12,7 @@ import { Treap } from "../Treap/mod.ts";
  * 俗に「区間をSetで管理するやつ」と呼ばれる、半開区間を重複のないよう管理するデータ構造です。
  *
  * @summary - Set data structure managing disjoint half-open intervals.
- * @since - Introduced in v1.8.0
+ * @since Introduced in v1.8.0
  *
  * @remarks
  * - 原則として区間の端点が(安全な)整数となるような区間を管理することを想定しています。
@@ -26,7 +26,7 @@ export class IntervalSet {
      * 新しいIntervalSetインスタンスを作成します。
      *
      * @summary - Create a new `IntervalSet` instance.
-     * @since - Introduced in v1.8.0
+     * @since Introduced in v1.8.0
      *
      * @remarks
      * - 時間計算量
@@ -53,7 +53,7 @@ export class IntervalSet {
      * すでに追加されている区間と重複・隣接する場合は、それらと結合する形で管理されます。
      *
      * @summary - Insert a half-open interval `[l, r)` into the set, merging overlaps.
-     * @since - Introduced in v1.8.0
+     * @since Introduced in v1.8.0
      *
      * @remarks
      * - 時間計算量
@@ -101,7 +101,7 @@ export class IntervalSet {
      * すでに追加されている区間は適切に分割されることがあります。
      *
      * @summary - Remove a half-open interval `[l, r)` from the set.
-     * @since - Introduced in v1.8.0
+     * @since Introduced in v1.8.0
      *
      * @remarks
      * - 時間計算量
@@ -141,7 +141,7 @@ export class IntervalSet {
      * 半開現在管理対象の区間の中にxが含まれているかを返します。
      *
      * @summary - Check whether `x` is contained in any managed interval.
-     * @since - Introduced in v1.8.0
+     * @since Introduced in v1.8.0
      *
      * @remarks
      * - 時間計算量
@@ -169,7 +169,7 @@ export class IntervalSet {
      * xが現在管理対象の区間に含まれない場合は[x, x)を返します。
      *
      * @summary - Return the managed interval containing `x`, or `[x, x]` if not contained.
-     * @since - Introduced in v1.8.0
+     * @since Introduced in v1.8.0
      *
      * @remarks
      * - 時間計算量
@@ -200,7 +200,7 @@ export class IntervalSet {
      * xが現在管理対象の区間に含まれない場合は`x`を返します。
      *
      * @summary - Return the smallest integer greater than or equal to `x` not in the set.
-     * @since - Introduced in v1.8.0
+     * @since Introduced in v1.8.0
      *
      * @remarks
      * - 時間計算量
@@ -227,7 +227,7 @@ export class IntervalSet {
      * 管理対象となっている区間の数を取得します。
      *
      * @summary - Get the number of managed disjoint intervals.
-     * @since - Introduced in v1.8.0
+     * @since Introduced in v1.8.0
      *
      * @remarks
      * - 時間計算量
@@ -257,7 +257,7 @@ export class IntervalSet {
      * このイテレーターは、管理対象の区間を`[l, r]`([l, r)を表す)の形でyieldします。
      *
      * @summary - Iterate over all managed intervals from left to right.
-     * @since - Introduced in v1.8.0
+     * @since Introduced in v1.8.0
      *
      * @remarks
      * - 時間計算量

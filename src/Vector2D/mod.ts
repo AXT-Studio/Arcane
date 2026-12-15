@@ -8,7 +8,7 @@
  * また、3点の位置関係や線分の交差判定を行うためのStatic Methodも提供します。
  *
  * @summary - 2D vector using `number` (floating-point) coordinates.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @remarks
  * - このクラスでは座標を`number`で表現します。
@@ -20,14 +20,14 @@ export class Vector2DFloat {
      * ベクトルのx座標
      *
      * @summary - The x-coordinate of the vector.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      */
     x: number;
     /**
      * ベクトルのy座標
      *
      * @summary - The y-coordinate of the vector.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      */
     y: number;
 
@@ -35,7 +35,7 @@ export class Vector2DFloat {
      * 新しいVector2DFloatインスタンスを生成します。
      *
      * @summary - Create a new `Vector2DFloat` instance.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -58,7 +58,7 @@ export class Vector2DFloat {
      * 自身と`other`のベクトル同士の加算を行い、新しいVector2DFloatインスタンスを返します。
      *
      * @summary - Return the sum of this vector and `other`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -82,7 +82,7 @@ export class Vector2DFloat {
      * 自身から`other`を減算したベクトルを計算し、新しいVector2DFloatインスタンスを返します。
      *
      * @summary - Return the difference of this vector minus `other`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -107,7 +107,7 @@ export class Vector2DFloat {
      * 純粋なベクトルの大きさが欲しい場合は、戻り値の平方根を取る必要があります。
      *
      * @summary - Return the squared magnitude of this vector.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -131,7 +131,7 @@ export class Vector2DFloat {
      * 自身のベクトルをスカラー値`scalar`倍したベクトルを計算し、新しいVector2DFloatインスタンスを返します。
      *
      * @summary - Return this vector scaled by `scalar`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -154,7 +154,7 @@ export class Vector2DFloat {
      * 自身と`other`のベクトル同士の内積を計算し、スカラー値を返します。
      *
      * @summary - Compute the dot product of this vector and `other`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -180,7 +180,7 @@ export class Vector2DFloat {
      * また、ベクトルの回転方向や位置関係を判断するのに使用されます。
      *
      * @summary - Compute the 2D cross product (signed area) of this vector and `other`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -205,7 +205,7 @@ export class Vector2DFloat {
      * 3点が反時計回りに配置されている場合は`1`、時計回りに配置されている場合は`-1`、一直線上にある場合は`0`を返します。
      *
      * @summary - Determine the orientation of three points `p0`, `p1`, `p2`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -243,7 +243,7 @@ export class Vector2DFloat {
      * 交差している場合(接している場合も含む)は`true`、そうでない場合は`false`を返します。
      *
      * @summary - Check whether two line segments `a1-a2` and `b1-b2` intersect or touch.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -301,7 +301,7 @@ export class Vector2DFloat {
      * 右向き(0°)を先頭とし、反時計回りの順でソートされます。
      *
      * @summary - Compare two vectors by their polar angle in `[0, 2π)` for argument sorting.
-     * @since - Introduced in v2.2.0
+     * @since Introduced in v2.2.0
      *
      * @remarks
      * - 時間計算量
@@ -345,7 +345,7 @@ export class Vector2DFloat {
  * また、3点の位置関係や線分の交差判定を行うためのStatic Methodも提供します。
  *
  * @summary - 2D vector using `bigint` (exact integer) coordinates.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @remarks
  * - このクラスでは座標を`bigint`で表現します。
@@ -357,14 +357,14 @@ export class Vector2DInt {
      * ベクトルのx座標
      *
      * @summary - The x-coordinate of the vector.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      */
     x: bigint;
     /**
      * ベクトルのy座標
      *
      * @summary - The y-coordinate of the vector.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      */
     y: bigint;
 
@@ -372,7 +372,7 @@ export class Vector2DInt {
      * 新しいVector2DIntインスタンスを生成します。
      *
      * @summary - Create a new `Vector2DInt` instance.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -395,7 +395,7 @@ export class Vector2DInt {
      * 自身と`other`のベクトル同士の加算を行い、新しいVector2DIntインスタンスを返します。
      *
      * @summary - Return the sum of this vector and `other`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -419,7 +419,7 @@ export class Vector2DInt {
      * 自身から`other`を減算したベクトルを計算し、新しいVector2DIntインスタンスを返します。
      *
      * @summary - Return the difference of this vector minus `other`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -444,7 +444,7 @@ export class Vector2DInt {
      * 純粋なベクトルの大きさが欲しい場合は、戻り値の平方根を取る必要があります。
      *
      * @summary - Return the squared magnitude of this vector.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -466,7 +466,7 @@ export class Vector2DInt {
      * 自身のベクトルをスカラー値`scalar`倍したベクトルを計算し、新しいVector2DIntインスタンスを返します。
      *
      * @summary - Return this vector scaled by `scalar`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -489,7 +489,7 @@ export class Vector2DInt {
      * 自身と`other`のベクトル同士の内積を計算し、スカラー値を返します。
      *
      * @summary - Compute the dot product of this vector and `other`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -515,7 +515,7 @@ export class Vector2DInt {
      * また、ベクトルの回転方向や位置関係を判断するのに使用されます。
      *
      * @summary - Compute the 2D cross product (signed area) of this vector and `other`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -540,7 +540,7 @@ export class Vector2DInt {
      * 3点が反時計回りに配置されている場合は`1`、時計回りに配置されている場合は`-1`、一直線上にある場合は`0`を返します。
      *
      * @summary - Determine the orientation of three points `p0`, `p1`, `p2`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -577,7 +577,7 @@ export class Vector2DInt {
      * 交差している場合(接している場合も含む)は`true`、そうでない場合は`false`を返します。
      *
      * @summary - Check whether two line segments `a1-a2` and `b1-b2` intersect or touch.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -628,7 +628,7 @@ export class Vector2DInt {
      * 右向き(0°)を先頭とし、反時計回りの順でソートされます。
      *
      * @summary - Compare two vectors by their polar angle in `[0, 2π)` for argument sorting.
-     * @since - Introduced in v2.2.0
+     * @since Introduced in v2.2.0
      *
      * @remarks
      * - 時間計算量

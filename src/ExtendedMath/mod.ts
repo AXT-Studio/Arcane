@@ -6,7 +6,7 @@
  * 数学的な関数のうち、JavaScript標準の`Math`にないものを提供するユーティリティクラスです。
  *
  * @summary - Extended mathematical utility functions.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @remarks
  * - 収録内容を以下にまとめます
@@ -20,7 +20,7 @@ export class ExtendedMath {
      * 2つの整数の最大公約数を求めます。
      *
      * @summary - Compute the greatest common divisor (GCD) of two integers.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -57,7 +57,7 @@ export class ExtendedMath {
      * 2つの整数の最小公倍数を求めます。
      *
      * @summary - Compute the least common multiple (LCM) of two integers.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -92,7 +92,7 @@ export class ExtendedMath {
      * 非負整数a, bについて、ax + by = gcd(a, b) を満たす整数x, yを求めます。
      *
      * @summary - Compute `g = gcd(a, b)` and integers `x, y` satisfying `ax + by = g`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -144,7 +144,7 @@ export class ExtendedMath {
      * 整数`n`の正の約数を列挙します。
      *
      * @summary - List all positive divisors of an integer in ascending order.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -190,7 +190,7 @@ export class ExtendedMath {
      * 整数`n`の整数平方根を求めます。すなわち、`x ** 2 <= n < (x + 1) ** 2`を満たす唯一の整数`x`を返します。
      *
      * @summary - Compute the integer square root of a non-negative `bigint`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -242,7 +242,7 @@ export class ExtendedMath {
      * 整数`n`の整数立方根を求めます。すなわち、`x ** 3 <= n < (x + 1) ** 3`を満たす唯一の整数`x`を返します。
      *
      * @summary - Compute the integer cube root of a non-negative `bigint`.
-     * @since - Introduced in v1.9.0
+     * @since Introduced in v1.9.0
      *
      * @remarks
      * - 時間計算量
@@ -295,7 +295,7 @@ export class ExtendedMath {
      * 整数`a`, 非負整数`n`, 正整数`m`について、`a`の`n`乗を`m`で割った余り(`(a ** n) % m`)を求めます。
      *
      * @summary - Compute `(a ** n) % m` using binary exponentiation.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -341,7 +341,7 @@ export class ExtendedMath {
      * すなわち、av ≡ 1 (mod m)となる0以上m未満の唯一の整数vを返します。
      *
      * @summary - Compute the modular multiplicative inverse of `a` modulo `m`.
-     * @since - Introduced in v1.6.0
+     * @since Introduced in v1.6.0
      *
      * @remarks
      * - 時間計算量
@@ -381,7 +381,7 @@ export class ExtendedMath {
      * `n`が素数であるかを、ミラー・ラビン素数判定法により判定します。
      *
      * @summary - Test whether `n` is probably prime using the Miller-Rabin primality test.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -458,7 +458,7 @@ export class ExtendedMath {
      * 符号なし32bit整数`n`における立っているビットの数(popcount)を返します。
      *
      * @summary - Count the number of set bits in an unsigned 32-bit integer.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -485,7 +485,7 @@ export class ExtendedMath {
      * 1つ以上のbigintを受け取り、そのうち最大のものを返します。
      *
      * @summary - Return the maximum value among one or more `bigint` values.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -514,7 +514,7 @@ export class ExtendedMath {
      * 1つ以上のbigintを受け取り、そのうち最小のものを返します。
      *
      * @summary - Return the minimum value among one or more `bigint` values.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -543,7 +543,7 @@ export class ExtendedMath {
      * bigintを受け取り、その絶対値を返します。
      *
      * @summary - Return the absolute value of a `bigint`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -566,7 +566,7 @@ export class ExtendedMath {
      * bigintを受け取り、その符号を返します。
      *
      * @summary - Return the sign of a `bigint` (`-1n`, `0n`, or `1n`).
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -589,7 +589,7 @@ export class ExtendedMath {
      * 整数aと正整数mについて、a = qm + r (0 ≦ r < m)を満たす整数q(商)を求めます。この値は除法の原理により一意に定まります。
      *
      * @summary - Compute the floored quotient of dividing `bigint` `a` by positive `m`.
-     * @since - Introduced in v1.6.0
+     * @since Introduced in v1.6.0
      *
      * @remarks
      * - 時間計算量
@@ -626,7 +626,7 @@ export class ExtendedMath {
      * 空配列に対してはNaNを返します。
      *
      * @summary - Return the median of a sorted sequence of numbers.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -661,7 +661,7 @@ export class ExtendedMath {
      * 幾何学的には「直線 y=(ax+b)/m の下にある格子点の数え上げ」に相当します。
      *
      * @summary - Compute `∑[i = 0..n-1]floor((ai + b) / m)`.
-     * @since - Introduced in v1.6.0
+     * @since Introduced in v1.6.0
      *
      * @remarks
      * - 時間計算量
@@ -703,7 +703,7 @@ export class ExtendedMath {
      * それを踏まえて、k元連立合同式のaとmをすべて受け取り、xとlcm(n_0, n_1, ...)を返します。
      *
      * @summary - Solve a system of congruences using the Chinese Remainder Theorem.
-     * @since - Introduced in v1.6.0
+     * @since Introduced in v1.6.0
      *
      * @remarks
      * - 時間計算量

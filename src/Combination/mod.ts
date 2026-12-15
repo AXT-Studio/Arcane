@@ -12,7 +12,7 @@ import { ModOps } from "../ModOps/mod.ts";
  * 組み合わせ(二項係数)を計算するためのクラスです。
  *
  * @summary - Binomial coefficient (nCk mod p) calculator.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  */
 export class Combination {
     #modOps: ModOps;
@@ -25,7 +25,7 @@ export class Combination {
      * nCk mod p (ただし、1 <= k <= n <= max, n < p, pは素数)を計算するためのクラスを生成します。
      *
      * @summary - Create a new `Combination` instance (nCk mod p calculator).
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -63,7 +63,7 @@ export class Combination {
      * nCk mod pを計算します。
      *
      * @summary - Compute nCk mod p.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量

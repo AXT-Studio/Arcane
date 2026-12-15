@@ -62,7 +62,7 @@ class RBSTNode<S, F> {
  * 長さNの配列に対して、思いつく限り大体の操作を期待 O(log N) で行うことができます。
  *
  * @summary - Lazy reversible Randomized Binary Search Tree (RBST).
- * @since - Introduced in v2.5.0
+ * @since Introduced in v2.5.0
  *
  * @remarks
  * - ただし、以下を定義できる必要があります。
@@ -131,7 +131,7 @@ export class LazyReversibleRBST<S, F> {
      * 初期値として配列を与えることができます。
      *
      * @summary - Create a new `LazyReversibleRBST` instance.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -276,7 +276,7 @@ export class LazyReversibleRBST<S, F> {
      * 現在の木が持つ要素数を返します。
      *
      * @summary - Get the number of elements in the tree.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -301,7 +301,7 @@ export class LazyReversibleRBST<S, F> {
      * (副作用と戻り値として返されていることを無視すると「先頭`k`個とそれ以降の分割」とみなすことができます。)
      *
      * @summary - Split the tree after the first `k` elements and return the right part.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -334,7 +334,7 @@ export class LazyReversibleRBST<S, F> {
      * 操作後、`other`は要素を持たない(空の)木になります。
      *
      * @summary - Append another tree `other` to the end of this tree.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -364,7 +364,7 @@ export class LazyReversibleRBST<S, F> {
      * そのような要素が存在しない場合は`undefined`を返します。
      *
      * @summary - Return the element at index `k` (supports negative indexes).
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -409,7 +409,7 @@ export class LazyReversibleRBST<S, F> {
      * 配列の`k`番目の要素の値を`val`に変更します。
      *
      * @summary - Update the element at index `k` to `val`.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -462,7 +462,7 @@ export class LazyReversibleRBST<S, F> {
      * `k = this.size`のとき、末尾への要素挿入を行います。
      *
      * @summary - Insert `val` right before index `k`.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -495,7 +495,7 @@ export class LazyReversibleRBST<S, F> {
      * 現在の配列の`k`番目の要素を削除します。
      *
      * @summary - Remove the element at index `k`.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -519,7 +519,7 @@ export class LazyReversibleRBST<S, F> {
      * 配列の区間[l, r)の区間モノイド積を計算します。
      *
      * @summary - Compute the monoid product over the range `[l, r)`.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -554,7 +554,7 @@ export class LazyReversibleRBST<S, F> {
      * 配列の全体の総モノイド積を得ます。
      *
      * @summary - Return the monoid product of all elements in the sequence.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -576,7 +576,7 @@ export class LazyReversibleRBST<S, F> {
      * 配列の区間[l, r)すべての要素に、パラメーター`f`で表される作用を適用します。
      *
      * @summary - Apply action `f` to all elements in `[l, r)`.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -612,7 +612,7 @@ export class LazyReversibleRBST<S, F> {
      * 配列の区間[l, r)を前後反転します。
      *
      * @summary - Reverse the order of elements in `[l, r)`.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -646,7 +646,7 @@ export class LazyReversibleRBST<S, F> {
      * 配列の`k`番目の要素に、パラメーター`f`で表される作用を適用します。
      *
      * @summary - Apply action `f` to the element at index `k`.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -672,7 +672,7 @@ export class LazyReversibleRBST<S, F> {
      * 具体的には、[l, m)と[m, r)の入れ替えを行います。
      *
      * @summary - Rotate the range `[l, r)` so that index `m` becomes the new first element.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -713,7 +713,7 @@ export class LazyReversibleRBST<S, F> {
      * 配列の区間[l, r)を削除します。
      *
      * @summary - Remove all elements in the range `[l, r)`.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -746,7 +746,7 @@ export class LazyReversibleRBST<S, F> {
      * 操作後、`other`は要素を持たない(空の)木になります。
      *
      * @summary - Insert another tree `other` right before index `k`.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -797,7 +797,7 @@ export class LazyReversibleRBST<S, F> {
      * 現在持っている要素を配列に書き出します。
      *
      * @summary - Return all elements in order as a new array.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -821,7 +821,7 @@ export class LazyReversibleRBST<S, F> {
      * このイテレーターは、配列(木)内の全要素を順にyieldします。
      *
      * @summary - Iterate over all elements in the sequence in order.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -862,7 +862,7 @@ export class LazyReversibleRBST<S, F> {
      * 区間の左端`l`を固定して、区間の総モノイド積が条件`fn`を満たせる最大の右端`r`を返します。
      *
      * @summary - Find the largest `r` such that `fn(query(l, r))` holds.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -925,7 +925,7 @@ export class LazyReversibleRBST<S, F> {
      * 区間の右端`r`を固定して、区間の総モノイド積が条件`fn`を満たせる最小の左端`l`を返します。
      *
      * @summary - Find the smallest `l` such that `fn(query(l, r))` holds.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -989,7 +989,7 @@ export class LazyReversibleRBST<S, F> {
      * そのような要素が存在しない場合はundefinedを返します。
      *
      * @summary - Find the first element greater than or equal to `val` in a sorted sequence.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
@@ -1049,7 +1049,7 @@ export class LazyReversibleRBST<S, F> {
      * そのような要素が存在しない場合はundefinedを返します。
      *
      * @summary - Find the first element strictly greater than `val` in a sorted sequence.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量

@@ -10,7 +10,7 @@
  * 指定された法の中で整数の演算を行うための演算器クラスです。
  *
  * @summary - Fast modular arithmetic operator using `number` and WebAssembly.
- * @since - Introduced in v2.1.0
+ * @since Introduced in v2.1.0
  *
  * @remarks
  * - 加算、減算、乗算、累乗、逆元、除算などの演算を提供します。
@@ -24,7 +24,7 @@ export class ModOpsFast {
      * 新しいModOpsFastインスタンス(演算器)を生成します。
      *
      * @summary - Create a new `ModOpsFast` instance with the given modulus.
-     * @since - Introduced in v2.1.0
+     * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
@@ -49,7 +49,7 @@ export class ModOpsFast {
      * 引数`value`を、この演算器の法で割った余りを返します。
      *
      * @summary - Normalize `value` into `[0, mod)`.
-     * @since - Introduced in v2.1.0
+     * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
@@ -75,7 +75,7 @@ export class ModOpsFast {
      * a + bを、この演算器の法で割った余りを返します。
      *
      * @summary - Compute `(a + b) mod m`.
-     * @since - Introduced in v2.1.0
+     * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
@@ -103,7 +103,7 @@ export class ModOpsFast {
      * 引数として与えられたnumberの総和を、この演算器の法で割った余りを返します。
      *
      * @summary - Compute the sum of all arguments modulo `m`.
-     * @since - Introduced in v2.1.0
+     * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
@@ -131,7 +131,7 @@ export class ModOpsFast {
      * a - bを、この演算器の法で割った余りを返します。
      *
      * @summary - Compute `(a - b) mod m`.
-     * @since - Introduced in v2.1.0
+     * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
@@ -159,7 +159,7 @@ export class ModOpsFast {
      * a * bを、この演算器の法で割った余りを返します。
      *
      * @summary - Compute `(a * b) mod m`.
-     * @since - Introduced in v2.1.0
+     * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
@@ -184,7 +184,7 @@ export class ModOpsFast {
      * a * b + c * dを、この演算器の法で割った余りを返します。
      *
      * @summary - Compute `(a * b + c * d) mod m`.
-     * @since - Introduced in v2.1.0
+     * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
@@ -218,7 +218,7 @@ export class ModOpsFast {
      * 引数として与えられたnumberの総積を、この演算器の法で割った余りを返します。
      *
      * @summary - Compute the product of all arguments modulo `m`.
-     * @since - Introduced in v2.1.0
+     * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
@@ -246,7 +246,7 @@ export class ModOpsFast {
      * aのb乗を、この演算器の法で割った余りを返します。
      *
      * @summary - Compute `(a ** b) mod m`.
-     * @since - Introduced in v2.1.0
+     * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
@@ -276,7 +276,7 @@ export class ModOpsFast {
      * 1÷a≡v(mod p)と考えることもできます。
      *
      * @summary - Compute the modular multiplicative inverse of `a`.
-     * @since - Introduced in v2.1.0
+     * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
@@ -306,7 +306,7 @@ export class ModOpsFast {
      * なお、この演算器の法においてbの逆元が存在する(、すなわち、演算器の法とbは互いに素である)ことを前提とします。
      *
      * @summary - Compute `(a / b) mod m`.
-     * @since - Introduced in v2.1.0
+     * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量

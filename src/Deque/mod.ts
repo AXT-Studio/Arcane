@@ -7,7 +7,7 @@
  * 両端に対する要素の追加・削除、添字アクセス(参照・置換)、要素数の取得を定数時間で行うことができます。
  *
  * @summary - Double-Ended Queue (Deque).
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @template T - Dequeに格納する要素の型
  */
@@ -28,7 +28,7 @@ export class Deque<T> {
      * 初期値を与えた場合は、その要素を先頭から順にDeque(の末尾)に追加します。
      *
      * @summary - Create a new `Deque` instance.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -70,7 +70,7 @@ export class Deque<T> {
      * Dequeの先頭に値を挿入します。
      *
      * @summary - Insert an element at the front of the deque.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -98,7 +98,7 @@ export class Deque<T> {
      * Dequeの末尾に値を挿入します。
      *
      * @summary - Insert an element at the back of the deque.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -128,7 +128,7 @@ export class Deque<T> {
      * Dequeが空の場合は`undefined`を返します。
      *
      * @summary - Remove and return the first element of the deque.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -160,7 +160,7 @@ export class Deque<T> {
      * Dequeが空の場合は`undefined`を返します。
      *
      * @summary - Remove and return the last element of the deque.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -192,7 +192,7 @@ export class Deque<T> {
      * Dequeが空の場合は`undefined`を返します。
      *
      * @summary - Return the first element of the deque without removing it.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -222,7 +222,7 @@ export class Deque<T> {
      * Dequeが空の場合は`undefined`を返します。
      *
      * @summary - Return the last element of the deque without removing it.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -251,7 +251,7 @@ export class Deque<T> {
      * ただし、`i`が0未満、あるいはDeque全体の長さ以上であった場合、`undefined`を返します。
      *
      * @summary - Get the element at the specified index.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -284,7 +284,7 @@ export class Deque<T> {
      * ただし、`i`が0未満、あるいはDeque全体の長さ以上であった場合、RangeErrorをthrowします。
      *
      * @summary - Replace the element at the specified index.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -320,7 +320,7 @@ export class Deque<T> {
      * Dequeが空かどうかを判定します。
      *
      * @summary - Check whether the deque is empty.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -346,7 +346,7 @@ export class Deque<T> {
      * Dequeの要素を配列として返します。
      *
      * @summary - Return all elements in the deque as an array.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -371,7 +371,7 @@ export class Deque<T> {
      * Dequeの要素数を返します。
      *
      * @summary - Get the number of elements in the deque.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量

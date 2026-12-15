@@ -27,16 +27,19 @@ This project is licensed under the **Zero-Clause BSD License**. See the [LICENSE
 
 ## Usage
 
+以下のリソースを参照してください。
+
+- [ドキュメントサイト (GitHub Pages)](https://axt-studio.github.io/Arcane/)
+- JSDocコメント
+- [JSRのドキュメントページ](https://jsr.io/@ayaexptech/arcane/doc)
+
+## Usage
+
 [JSRのドキュメントページ](https://jsr.io/@ayaexptech/arcane/doc)及びJSDocコメントを参照してください。
 
 ## Installation
 
 このライブラリはJSRにて公開されています。パッケージ名は[`@ayaexptech/arcane`](https://jsr.io/@ayaexptech/arcane)です。
-
-> [!TIP]
-> コードを直接コピペしないと使えない環境については、[AXT-AyaKoto/axt-arcane-bundler](https://github.com/AXT-AyaKoto/axt-arcane-bundler)を使用することができます。  
-> 自動で出典コメントが付与されるほか、JavaScriptへの変換(Type Stripping)を一緒に行う機能もあります。
-> 詳細は[`AXT-AyaKoto/axt-arcane-bundler`のリポジトリ・README](https://github.com/AXT-AyaKoto/axt-arcane-bundler)などを参照してください。
 
 - Web (via esm.sh CDN)
     ```js
@@ -55,6 +58,11 @@ This project is licensed under the **Zero-Clause BSD License**. See the [LICENSE
     import { BinarySearch } from "@ayaexptech/arcane";
     ```
 
+> [!TIP]
+> コードを直接コピペしないと使えない環境については、[AXT-AyaKoto/axt-arcane-bundler](https://github.com/AXT-AyaKoto/axt-arcane-bundler)を使用することができます。  
+> 自動で出典コメントが付与されるほか、JavaScriptへの変換(Type Stripping)を一緒に行う機能もあります。
+> 詳細は[`AXT-AyaKoto/axt-arcane-bundler`のリポジトリ・README](https://github.com/AXT-AyaKoto/axt-arcane-bundler)などを参照してください。
+
 ## Contributing
 
 - バグ報告: [GitHub Issues](https://github.com/AXT-Studio/Arcane/issues)
@@ -65,5 +73,6 @@ This project is licensed under the **Zero-Clause BSD License**. See the [LICENSE
 以下は開発者(Ayasaka-Koto)向けのメモです。
 
 - Vite+入れてるので`vp fmt`, `vp lint`, `vp test`, `vp check`が使えます
-- Slow-typeの確認: `vp run test:jsr`
-- JSR Doc Preview: `vp run test:doc`
+- Check Slow-type: `vp run test:jsr`
+- Self-documentation Dev Server: `vp -C docs run dev`
+- JSR Docs Preview: `vp run test:doc`

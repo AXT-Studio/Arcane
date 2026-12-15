@@ -6,7 +6,7 @@
  * 3次ベジェ曲線によるイージングに関する計算を行うためのユーティリティクラスです。
  *
  * @summary - Utility class for cubic Bezier easing calculations.
- * @since - Introduced in v1.2.0
+ * @since Introduced in v1.2.0
  *
  * @remarks
  * - 曲線は4つの実数の組(c1x, c1y, c2x, c2y)によって表されます。
@@ -25,7 +25,7 @@ export class CubicBezierEasing {
      * イージングの名称は概ねpostcss-easingsと同じものがついています。
      *
      * @summary - Preset control points for common easing curves.
-     * @since - Introduced in v1.2.0
+     * @since Introduced in v1.2.0
      *
      * @example
      * ```ts
@@ -102,7 +102,7 @@ export class CubicBezierEasing {
      * xが0以下である場合は0を、1以上である場合は1を返します。
      *
      * @summary - Apply a cubic Bezier easing function to `x`.
-     * @since - Introduced in v1.2.0
+     * @since Introduced in v1.2.0
      *
      * @remarks
      * - 時間計算量
@@ -133,7 +133,7 @@ export class CubicBezierEasing {
      * yが0以下である場合は0を、1以上である場合は1を返します。
      *
      * @summary - Invert a cubic Bezier easing function for `y`.
-     * @since - Introduced in v1.2.0
+     * @since Introduced in v1.2.0
      *
      * @remarks
      * - 時間計算量

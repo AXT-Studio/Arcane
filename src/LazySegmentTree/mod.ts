@@ -7,7 +7,7 @@
  * 長さNの配列に対して、「区間全要素への作用」と「区間の総モノイド積の計算」をいずれも O(log N) で行うことができます。
  *
  * @summary - Lazy propagation segment tree supporting range updates and range queries.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @remarks
  * - ただし、以下を定義できる必要があります。
@@ -72,7 +72,7 @@ export class LazySegmentTree<S, F> {
      * 初期値として配列を与えることができます。初期値の長さが`size`に満たない場合、残りの要素はすべて`e`で初期化されます。
      *
      * @summary - Create a new `LazySegmentTree` instance.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -242,7 +242,7 @@ export class LazySegmentTree<S, F> {
      * 配列の`l`番目から`r - 1`番目までのすべての要素に、`f`で表される作用を作用させます。
      *
      * @summary - Apply action `f` to all elements in `[l, r)`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -289,7 +289,7 @@ export class LazySegmentTree<S, F> {
      * 配列の`l`番目から`r - 1`番目までのすべての要素のモノイド積を計算して返します。
      *
      * @summary - Compute the monoid product over `[l, r)`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -337,7 +337,7 @@ export class LazySegmentTree<S, F> {
      * 半開区間`[l, r)`のモノイド積で、`l`を固定したときに条件`fn`を満たす最大の`r`を返します。
      *
      * @summary - Find the largest `r` such that `fn(query(l, r))` holds.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -416,7 +416,7 @@ export class LazySegmentTree<S, F> {
      * 半開区間`[l, r)`のモノイド積で、`r`を固定したときに条件`fn`を満たす最小の`l`を返します。
      *
      * @summary - Find the smallest `l` such that `fn(query(l, r))` holds.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -497,7 +497,7 @@ export class LazySegmentTree<S, F> {
      * 配列全体のモノイド積を返します。
      *
      * @summary - Return the monoid product of all elements.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -523,7 +523,7 @@ export class LazySegmentTree<S, F> {
      * `apply(index, index + 1, f)`のエイリアスです。
      *
      * @summary - Apply action `f` to the element at `index`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -548,7 +548,7 @@ export class LazySegmentTree<S, F> {
      * `query(index, index + 1)`のエイリアスです。
      *
      * @summary - Get the element at `index`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -577,7 +577,7 @@ export class LazySegmentTree<S, F> {
      * `index`番目の要素を`value`に上書きします。
      *
      * @summary - Overwrite the element at `index` with `value`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -609,7 +609,7 @@ export class LazySegmentTree<S, F> {
      * セグメント木のサイズを返します。
      *
      * @summary - Get the size of the segment tree.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量

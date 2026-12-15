@@ -15,7 +15,7 @@ const modPow = (a: number, n: number, m: number) => {
  * 文字列に対する直接のRolling Hashの計算の他、差分更新(左右の1文字追加・削除)の結果を計算することもできます。
  *
  * @summary - Rolling hash calculator for strings supporting incremental updates and concatenation.
- * @since - Introduced in v1.5.0
+ * @since Introduced in v1.5.0
  *
  * @remarks
  * - 2整数の組(m, h)が必要で、(m, h)の選び方によってはハッシュの衝突耐性が大きく下がります。
@@ -35,7 +35,7 @@ export class RollingHash {
      * Rolling Hashの計算を行うためのインスタンスを作成します。
      *
      * @summary - Create a new `RollingHash` instance.
-     * @since - Introduced in v1.5.0
+     * @since Introduced in v1.5.0
      *
      * @remarks
      * - 時間計算量
@@ -76,7 +76,7 @@ export class RollingHash {
      * なお、空文字列のハッシュ値は(m, h)にかかわらず`0`です。
      *
      * @summary - Compute the rolling hash of a string.
-     * @since - Introduced in v1.5.0
+     * @since Introduced in v1.5.0
      *
      * @remarks
      * - 時間計算量
@@ -103,7 +103,7 @@ export class RollingHash {
      * すでにハッシュ値がわかっている文字列の末尾に指定の1文字を連結した文字列のハッシュを計算します。
      *
      * @summary - Compute the hash after appending one character to the tail.
-     * @since - Introduced in v1.5.0
+     * @since Introduced in v1.5.0
      *
      * @remarks
      * - 時間計算量
@@ -129,7 +129,7 @@ export class RollingHash {
      * すでにハッシュ値がわかっている文字列の先頭に指定の1文字を連結した文字列のハッシュを計算します。
      *
      * @summary - Compute the hash after prepending one character to the head.
-     * @since - Introduced in v1.5.0
+     * @since Introduced in v1.5.0
      *
      * @remarks
      * - 時間計算量
@@ -158,7 +158,7 @@ export class RollingHash {
      * すでにハッシュ値がわかっている文字列の末尾1文字を削除した文字列のハッシュを計算します。
      *
      * @summary - Compute the hash after removing one character from the tail.
-     * @since - Introduced in v1.5.0
+     * @since Introduced in v1.5.0
      *
      * @remarks
      * - 時間計算量
@@ -185,7 +185,7 @@ export class RollingHash {
      * すでにハッシュ値がわかっている文字列の先頭1文字を削除した文字列のハッシュを計算します。
      *
      * @summary - Compute the hash after removing one character from the head.
-     * @since - Introduced in v1.5.0
+     * @since Introduced in v1.5.0
      *
      * @remarks
      * - 時間計算量
@@ -214,7 +214,7 @@ export class RollingHash {
      * ハッシュがわかっている2つの文字列を連結した文字列のハッシュを計算します。
      *
      * @summary - Compute the hash of the concatenation of two hashed strings.
-     * @since - Introduced in v1.5.0
+     * @since Introduced in v1.5.0
      *
      * @remarks
      * - 時間計算量

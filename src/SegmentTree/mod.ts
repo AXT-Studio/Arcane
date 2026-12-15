@@ -7,7 +7,7 @@
  * 長さNの配列に対して、要素の1点更新と区間のモノイド積の計算を O(log N) で行うことができます。
  *
  * @summary - Segment tree supporting point updates and range monoid queries.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @remarks
  * - モノイド積の演算`op`は結合律`op(op(a, b), c) === op(a, op(b, c))`を満たす必要があります。
@@ -32,7 +32,7 @@ export class SegmentTree<T> {
      * 初期値として配列を与えることができます。初期値の長さが`size`に満たない場合、残りの要素は単位元`e`で埋められます。
      *
      * @summary - Create a new `SegmentTree` instance.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -76,7 +76,7 @@ export class SegmentTree<T> {
      * 配列の`index`番目の要素を`value`に更新します。
      *
      * @summary - Update the element at `index` to `value`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -107,7 +107,7 @@ export class SegmentTree<T> {
      * 配列の`index`番目の要素を返します。
      *
      * @summary - Get the element at `index`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -133,7 +133,7 @@ export class SegmentTree<T> {
      * 半開区間[left, right)のモノイド積を計算して返します。
      *
      * @summary - Compute the monoid product over `[left, right)`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -176,7 +176,7 @@ export class SegmentTree<T> {
      * 半開区間[0, n)のモノイド積(すなわち、全要素のモノイド積)を返します。
      *
      * @summary - Return the monoid product of all elements.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -200,7 +200,7 @@ export class SegmentTree<T> {
      * セグメント木のサイズを返します。
      *
      * @summary - Get the size of the segment tree.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -221,7 +221,7 @@ export class SegmentTree<T> {
      * 半開区間[l, r)のモノイド積について、条件fnを満たす最大のrを返します。
      *
      * @summary - Find the largest `r` such that `fn(query(l, r))` holds.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -285,7 +285,7 @@ export class SegmentTree<T> {
      * 半開区間[l, r)のモノイド積について、条件fnを満たす最小のlを返します。
      *
      * @summary - Find the smallest `l` such that `fn(query(l, r))` holds.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量

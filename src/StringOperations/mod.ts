@@ -12,7 +12,7 @@
  * 文字列や数列に対する操作メソッド群を提供するユーティリティクラスです。
  *
  * @summary - Utility class for string and sequence algorithms.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @remarks
  * - 連長圧縮 (Run-Length Encoding)
@@ -25,7 +25,7 @@ export class StringOperations {
      * 文字列・数列を連長圧縮(Run-Length Encoding)します。
      *
      * @summary - Perform run-length encoding on a string or sequence.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -66,7 +66,7 @@ export class StringOperations {
      * 長さ0の列が渡された場合は、空の配列を返します。
      *
      * @summary - Construct the Z-array of a string or sequence.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -112,7 +112,7 @@ export class StringOperations {
      * 長さ0の列が渡された場合は、空の配列を返します。
      *
      * @summary - Construct the suffix array of a string or number sequence.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -179,7 +179,7 @@ export class StringOperations {
      * 長さ0の列・Suffix Arrayが渡された場合は、空の配列を返します。
      *
      * @summary - Construct the LCP array from a sequence and its suffix array.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量

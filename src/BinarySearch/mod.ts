@@ -6,7 +6,7 @@
  * 二分探索を行うためのメソッド群を提供するユーティリティクラスです。
  *
  * @summary - Binary search utility functions.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @remarks
  * - 二分探索を行うためにはその配列がソートされている必要があります。
@@ -17,7 +17,7 @@ export class BinarySearch {
      * 配列`array`に`target`と等しい値が存在するかどうかを、二分探索を用いて判定します。
      *
      * @summary - Check whether `target` exists in a sorted array using binary search.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -54,7 +54,7 @@ export class BinarySearch {
      * `array`内に`target`以上の要素が存在しない場合は`array.length`を返します。
      *
      * @summary - Find the first index whose element is greater than or equal to `target`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -92,7 +92,7 @@ export class BinarySearch {
      * `array`内に`target`より大きい要素が存在しない場合は`array.length`を返します。
      *
      * @summary - Find the first index whose element is strictly greater than `target`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量

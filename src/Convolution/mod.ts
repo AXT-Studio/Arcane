@@ -28,7 +28,7 @@ const nttConfigs = new Map<ConvolutionMod, { a: bigint; b: bigint; g: bigint }>(
  * 畳み込みを計算するためのユーティリティクラスです。
  *
  * @summary - Utility class for computing convolution.
- * @since - Introduced in v2.0.0
+ * @since Introduced in v2.0.0
  */
 export class Convolution {
     /**
@@ -98,7 +98,7 @@ export class Convolution {
      * c_i = ∑[j = 0..i](a_j × b_{i-j}) (ただし、配列の範囲外の要素は0とみなします。)
      *
      * @summary - Compute the convolution of two sequences modulo an NTT-friendly prime.
-     * @since - Introduced in v2.0.0
+     * @since Introduced in v2.0.0
      *
      * @remarks
      * - 時間計算量

@@ -7,7 +7,7 @@
  * Priority Queueとして利用することができます。
  *
  * @summary - Binary Heap
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @remarks
  * - 値の削除・更新が不要である場合は、{@link BinaryHeapLite}を使用したほうが定数倍軽いことに留意してください。
@@ -26,7 +26,7 @@ export class BinaryHeap<T> {
      * 新しい`BinaryHeap`インスタンスを作成します。初期値として配列を与えた場合、その配列の要素をヒープに追加します。
      *
      * @summary - Create new `BinaryHeap` instance.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -72,7 +72,7 @@ export class BinaryHeap<T> {
      * 現在このヒープが持っている要素の数を取得します。
      *
      * @summary - Get the number of elements in the heap.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -202,7 +202,7 @@ export class BinaryHeap<T> {
      * 追加された要素はヒープの条件を満たす位置に配置されます。
      *
      * @summary - Add an element to the heap.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -242,7 +242,7 @@ export class BinaryHeap<T> {
      * ヒープが空の場合は`undefined`を返します。
      *
      * @summary - Remove and return the highest-priority element.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -298,7 +298,7 @@ export class BinaryHeap<T> {
      * ヒープが空の場合は`undefined`を返します。
      *
      * @summary - Return the highest-priority element without removing it.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -328,7 +328,7 @@ export class BinaryHeap<T> {
      * 戻り値は、指定要素が存在し削除されたかどうかを示す真偽値です。
      *
      * @summary - Remove the specified element from the heap.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -393,7 +393,7 @@ export class BinaryHeap<T> {
      * ヒープ内に指定した要素があるか確認し、もし見つかればその値を新しい値に更新します。
      *
      * @summary - Update the specified element to a new value.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -452,7 +452,7 @@ export class BinaryHeap<T> {
      * このBinaryHeapを空にします。
      *
      * @summary - Remove all elements from the heap.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -478,7 +478,7 @@ export class BinaryHeap<T> {
  * 定数倍高速化のために、push, pop, peek, size, clear のみをサポートします。
  *
  * @summary - Lightweight Binary Heap
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @template T - ヒープに格納する要素の型
  */
@@ -493,7 +493,7 @@ export class BinaryHeapLite<T> {
      * 初期値を与えた場合は、その配列の要素をヒープに追加します。
      *
      * @summary - Create new `BinaryHeapLite` instance.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -528,7 +528,7 @@ export class BinaryHeapLite<T> {
      * ヒープの要素数を取得します。
      *
      * @summary - Get the number of elements in the heap.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -629,7 +629,7 @@ export class BinaryHeapLite<T> {
      * 追加された要素はヒープの条件を満たす位置に配置されます。
      *
      * @summary - Add an element to the heap.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -660,7 +660,7 @@ export class BinaryHeapLite<T> {
      * ヒープが空の場合は`undefined`を返します。
      *
      * @summary - Remove and return the highest-priority element.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -700,7 +700,7 @@ export class BinaryHeapLite<T> {
      * ヒープが空の場合は`undefined`を返します。
      *
      * @summary - Return the highest-priority element without removing it.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -727,7 +727,7 @@ export class BinaryHeapLite<T> {
      * このBinaryHeapLiteを空にします。
      *
      * @summary - Remove all elements from the heap.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量

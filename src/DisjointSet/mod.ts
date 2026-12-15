@@ -7,7 +7,7 @@
  * 要素0から要素N-1までのN個の要素を管理し、2要素が所属する素集合の結合や同一判定などを高速に行うことができます。
  *
  * @summary - Disjoint Set Union (Union-Find) data structure.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @remarks
  * - 要素にデータを持たせたい場合は、このクラスの外部で`Map<number, T>`などを用いて管理することができます。
@@ -24,7 +24,7 @@ export class DisjointSet {
      * 要素`0`から要素`size - 1`までの`size`個の要素を持つ素集合データ構造を作成・初期化します。
      *
      * @summary - Create a new `DisjointSet` instance.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -53,7 +53,7 @@ export class DisjointSet {
      * 要素`x`が属する集合の代表元(根)である要素のインデックスを返します。
      *
      * @summary - Find the representative (root) of the set containing `x`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -87,7 +87,7 @@ export class DisjointSet {
      * 異なる集合に属している場合は結合を行い、`true`を返します。
      *
      * @summary - Merge the sets containing `x` and `y`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -128,7 +128,7 @@ export class DisjointSet {
      * 要素`x`と要素`y`が同じ集合に属しているかを判定します。
      *
      * @summary - Check whether `x` and `y` belong to the same set.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -154,7 +154,7 @@ export class DisjointSet {
      * 要素`x`が属する集合のサイズを返します。
      *
      * @summary - Get the size of the set containing `x`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -180,7 +180,7 @@ export class DisjointSet {
      * 現在の連結成分の数を返します。
      *
      * @summary - Get the current number of connected components.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量

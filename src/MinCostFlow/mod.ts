@@ -13,7 +13,7 @@ import { BinaryHeapLite } from "../BinaryHeap/mod.ts";
  * (ポテンシャル付きDijkstra法による)逐次最短路法を用います。
  *
  * @summary - Minimum-cost flow solver using successive shortest paths with potentials.
- * @since - Introduced in v1.7.0
+ * @since Introduced in v1.7.0
  */
 export class MinCostFlow {
     /** v_size := グラフの頂点数 */
@@ -36,7 +36,7 @@ export class MinCostFlow {
      * 頂点`0`〜`n-1`からなる、頂点数`n`のフローネットワークを初期化します。
      *
      * @summary - Create a new `MinCostFlow` instance with `n` vertices.
-     * @since - Introduced in v1.7.0
+     * @since Introduced in v1.7.0
      *
      * @remarks
      * - 時間計算量
@@ -64,7 +64,7 @@ export class MinCostFlow {
      * また、この辺が何番目に追加された辺かを返します。
      *
      * @summary - Add a directed edge with capacity `cap` and unit cost `cost`, returning its edge ID.
-     * @since - Introduced in v1.7.0
+     * @since Introduced in v1.7.0
      *
      * @remarks
      * - 時間計算量
@@ -110,7 +110,7 @@ export class MinCostFlow {
      * 戻り値は、`i`番目の辺が、頂点`from`から`to`を結ぶ容量`cap`・流量1単位あたりコスト`cost`の辺で、現在の流量が`flow`であることを表します。
      *
      * @summary - Get the current state of the `i`-th added edge.
-     * @since - Introduced in v1.7.0
+     * @since Introduced in v1.7.0
      *
      * @remarks
      * - 時間計算量
@@ -149,7 +149,7 @@ export class MinCostFlow {
      * 戻り値の`i`番目の要素は、`i`番目に追加された辺が、頂点`from`から`to`を結ぶ容量`cap`・流量1単位あたりコスト`cost`の辺で、現在の流量が`flow`であることを表します。
      *
      * @summary - Get the current states of all added edges in insertion order.
-     * @since - Introduced in v1.7.0
+     * @since Introduced in v1.7.0
      *
      * @remarks
      * - 時間計算量
@@ -181,7 +181,7 @@ export class MinCostFlow {
      * - その結果わかった「流量と最小コストの関係」を、折れ線グラフが通る点のリストの形で返します
      *
      * @summary - Compute the piecewise-linear relationship between flow and minimum cost from `s` to `t`.
-     * @since - Introduced in v1.7.0
+     * @since Introduced in v1.7.0
      *
      * @remarks
      * - 時間計算量
@@ -321,7 +321,7 @@ export class MinCostFlow {
      * 戻り値は、実際に流せた流量と、その流量を達成する最小コストです。
      *
      * @summary - Push minimum-cost flow (up to `max`) from `s` to `t`.
-     * @since - Introduced in v1.7.0
+     * @since Introduced in v1.7.0
      *
      * @remarks
      * - 時間計算量

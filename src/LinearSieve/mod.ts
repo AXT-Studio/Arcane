@@ -6,7 +6,7 @@
  * 線形篩アルゴリズムとそれに関連したメソッドを提供するユーティリティクラスです。
  *
  * @summary - Utility class for linear sieve and prime factorization.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  */
 export class LinearSieve {
     /**
@@ -14,7 +14,7 @@ export class LinearSieve {
      * 戻り値の`0`番目・`1`番目の要素はNaNになります。
      *
      * @summary - Compute the smallest prime factor for every integer up to `N`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -56,7 +56,7 @@ export class LinearSieve {
      * `N < 2`の場合は空配列を返します。
      *
      * @summary - List all prime numbers up to `N` in ascending order.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -86,7 +86,7 @@ export class LinearSieve {
      * `N < 2`の場合は空配列を返します。
      *
      * @summary - Factorize `N` into prime factors using a precomputed MPF table.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量

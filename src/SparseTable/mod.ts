@@ -6,7 +6,7 @@
  * Sparse Tableです。長さNの静的な配列に対して、 O(N log N) の前計算を行うことで、一定条件を満たす区間クエリを O(1) で解答できます。
  *
  * @summary - Sparse Table for static idempotent range queries in constant time.
- * @since - Introduced in v1.9.0
+ * @since Introduced in v1.9.0
  *
  * @remarks
  * - 以下のとおり「冪等な半群」が定義できる必要があります。
@@ -29,7 +29,7 @@ export class SparseTable<S> {
      * 新しいSparseTableインスタンスを作成します。
      *
      * @summary - Create a new `SparseTable` instance for a static array.
-     * @since - Introduced in v1.9.0
+     * @since Introduced in v1.9.0
      *
      * @remarks
      * - 時間計算量
@@ -75,7 +75,7 @@ export class SparseTable<S> {
      * 空区間・不正な区間・範囲外を含む区間を指定した場合、RangeErrorを返します。
      *
      * @summary - Query the range `[l, r)` in constant time.
-     * @since - Introduced in v1.9.0
+     * @since Introduced in v1.9.0
      *
      * @remarks
      * - 時間計算量

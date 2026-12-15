@@ -19,7 +19,7 @@ type GridIndexBases<T extends readonly number[]> = {
  * 主に多次元配列を扱うための、添字の平坦化・復元を行うためのユーティリティとなるクラスです。
  *
  * @summary - Multi-dimensional grid coordinate and flat index converter.
- * @since - Introduced in v2.3.0
+ * @since Introduced in v2.3.0
  *
  * @template T - 各次元の長さを表すタプル型
  */
@@ -37,7 +37,7 @@ export class GridIndex<T extends readonly number[]> {
      * 新しいGridIndexインスタンスを生成します。
      *
      * @summary - Create a new `GridIndex` instance.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
@@ -81,7 +81,7 @@ export class GridIndex<T extends readonly number[]> {
      * 返される添字は、0以上shapeの総積未満の整数です。
      *
      * @summary - Convert multi-dimensional coordinates to a flat index.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
@@ -108,7 +108,7 @@ export class GridIndex<T extends readonly number[]> {
      * 平坦化された添字から、各次元の座標を取得します。
      *
      * @summary - Convert a flat index to multi-dimensional coordinates.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
@@ -141,7 +141,7 @@ export class GridIndex<T extends readonly number[]> {
      * 指定された座標が、このグリッドの範囲内にあるかどうかを判定します。
      *
      * @summary - Check whether the given coordinates lie within the grid bounds.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
@@ -173,7 +173,7 @@ export class GridIndex<T extends readonly number[]> {
      * 隣接の判定条件として、最大で何次元を動いてよいかを指定することができます。
      *
      * @summary - Return flat indexes of cells adjacent to the specified cell within the grid.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
@@ -289,7 +289,7 @@ export class GridIndex<T extends readonly number[]> {
      * インスタンス作成時に指定した各次元の長さを配列で返します。
      *
      * @summary - Get the length of each dimension.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
@@ -311,7 +311,7 @@ export class GridIndex<T extends readonly number[]> {
      * インスタンス作成時に指定した各次元の先頭の座標を配列で返します。
      *
      * @summary - Get the starting index (origin) of each dimension.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
@@ -333,7 +333,7 @@ export class GridIndex<T extends readonly number[]> {
      * このインスタンスが扱うグリッドが持つマスの数を返します。
      *
      * @summary - Get the total number of cells in the grid.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量

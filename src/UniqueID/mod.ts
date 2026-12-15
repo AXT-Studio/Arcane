@@ -6,7 +6,7 @@
  * ユニークIDを生成するためのメソッド群を提供するユーティリティクラスです。
  *
  * @summary - Utility class for generating unique identifiers.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @remarks
  * 現在はUUIDv7の生成のみが提供されています。
@@ -17,7 +17,7 @@ export class UniqueID {
      * UNIXタイムスタンプを指定した場合、そのタイムスタンプに基づいてUUIDv7を生成します。指定しない場合は現在のタイムスタンプを使用します。
      *
      * @summary - Generate a UUIDv7 string.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量

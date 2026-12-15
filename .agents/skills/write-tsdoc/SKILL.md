@@ -22,8 +22,8 @@ Not all items are necessarily mandatory.
  * <description>
  *
  * @summary - <summary>
- * @since - Introduced in vX.Y.Z
- * @deprecated - Since vX.Y.Z, Use {@link hoge} Instead.
+ * @since Introduced in vX.Y.Z
+ * @deprecated Since vX.Y.Z, Use {@link hoge} Instead.
  *
  * @remarks
  * - 時間計算量

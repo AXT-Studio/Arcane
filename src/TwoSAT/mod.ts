@@ -12,7 +12,7 @@ import { DirectedGraph } from "../Graphs/mod.ts";
  * 2-SATを解くためのクラスです。
  *
  * @summary - 2-SAT solver using strongly connected components.
- * @since - Introduced in v1.6.0
+ * @since Introduced in v1.6.0
  *
  * @remarks
  * - 長さ`n`の`x: boolean[]`について考えます
@@ -32,7 +32,7 @@ export class TwoSAT {
      * `n`変数の2-SATを解くためのインスタンスを作成します。
      *
      * @summary - Create a new `TwoSAT` instance for `n` boolean variables.
-     * @since - Introduced in v1.6.0
+     * @since Introduced in v1.6.0
      *
      * @remarks
      * - 時間計算量
@@ -60,7 +60,7 @@ export class TwoSAT {
      * 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」という条件を追加します。
      *
      * @summary - Add a clause `(x[a] === f) || (x[b] === g)`.
-     * @since - Introduced in v1.6.0
+     * @since Introduced in v1.6.0
      *
      * @remarks
      * - 時間計算量
@@ -112,7 +112,7 @@ export class TwoSAT {
      * これまでに追加された条件をすべて満たすような`x`の割り当て方が存在するかどうかを返します。
      *
      * @summary - Determine whether a satisfying assignment exists for all added clauses.
-     * @since - Introduced in v1.6.0
+     * @since Introduced in v1.6.0
      *
      * @remarks
      * - 時間計算量
@@ -151,7 +151,7 @@ export class TwoSAT {
      * これまでに追加された条件をすべて満たすような`x`の割り当てが存在すればそれを1つ構築します。
      *
      * @summary - Construct one satisfying assignment for all added clauses.
-     * @since - Introduced in v1.6.0
+     * @since Introduced in v1.6.0
      *
      * @remarks
      * - 時間計算量

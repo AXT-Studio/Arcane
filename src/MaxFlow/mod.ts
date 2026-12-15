@@ -13,7 +13,7 @@ import { Deque } from "../Deque/mod.ts";
  * Dinic法を用います。
  *
  * @summary - Maximum flow solver using Dinic's algorithm.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  */
 export class MaxFlow {
     /** v_size := グラフの頂点数 */
@@ -34,7 +34,7 @@ export class MaxFlow {
      * 頂点`0`〜`n-1`からなる、頂点数`n`のフローネットワークを初期化します。
      *
      * @summary - Create a new `MaxFlow` instance with `n` vertices.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -61,7 +61,7 @@ export class MaxFlow {
      * また、この辺が何番目に追加された辺かを返します。
      *
      * @summary - Add a directed edge with capacity `cap` and return its edge ID.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -104,7 +104,7 @@ export class MaxFlow {
      * (ただし、`max`を指定した場合は`s`→`t`の流量が`max`になった時点でフローの編集を終了します。)
      *
      * @summary - Push maximum flow (up to `max`) from `s` to `t`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -213,7 +213,7 @@ export class MaxFlow {
      * すなわち、(残余グラフにおいて)頂点`s`から頂点`i`まで(残余容量が正の辺だけを通って)到達可能かを返す配列を返します。
      *
      * @summary - Return the `s`-side reachability array for the minimum cut.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -258,7 +258,7 @@ export class MaxFlow {
      * 戻り値は、`i`番目の辺が、頂点`from`から`to`を結ぶ容量`cap`の辺で、現在の流量が`flow`であることを表します。
      *
      * @summary - Get the current state of the `i`-th added edge.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -295,7 +295,7 @@ export class MaxFlow {
      * 戻り値の`i`番目の要素は、`i`番目に追加された辺が、頂点`from`から`to`を結ぶ容量`cap`の辺で、現在の流量が`flow`であることを表します。
      *
      * @summary - Get the current states of all added edges in insertion order.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
@@ -324,7 +324,7 @@ export class MaxFlow {
      * `i`番目に追加した辺の容量を`cap`に、流量を`flow`に(強制的に)変更します。
      *
      * @summary - Update the capacity and current flow of the `i`-th added edge.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
