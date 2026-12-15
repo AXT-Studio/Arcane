@@ -41,9 +41,9 @@ export class GridIndex2D {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
-     *     - 1-indexedの例では、左上が`(1, 1)`、右下が(5, 3)であるような、5行3列のグリッドについて考えることを宣言します。
+     *     - 1-indexedの例では、左上が `(1, 1)`、右下が `(5, 3)` であるような、5行3列のグリッドについて考えることを宣言します。
      *
      * @example 1-indexedの場合
      * ```ts
@@ -76,14 +76,14 @@ export class GridIndex2D {
 
     /**
      * 2次元座標から1次元のインデックスを取得します。
-     * 返されるインデックスは0以上HW未満の整数です。
+     * 返されるインデックスは $0$ 以上 $HW$ 未満の整数です。
      *
      * @summary - Convert 2D coordinates `(r, c)` to a 1D index.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -101,7 +101,7 @@ export class GridIndex2D {
      *
      * @param r - 行 (上から何行目か)
      * @param c - 列 (左から何列目か)
-     * @returns - 1次元のインデックス(0以上HW未満の整数)
+     * @returns - 1次元のインデックス($0$ 以上 $HW$ 未満の整数)
      */
     indexOf(r: number, c: number): number {
         return (r - this.base) * this.W + (c - this.base);
@@ -115,7 +115,7 @@ export class GridIndex2D {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -147,7 +147,7 @@ export class GridIndex2D {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -198,7 +198,7 @@ export class GridIndex2D {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts

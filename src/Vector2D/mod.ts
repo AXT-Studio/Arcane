@@ -39,7 +39,7 @@ export class Vector2DFloat {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -62,7 +62,7 @@ export class Vector2DFloat {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -86,7 +86,7 @@ export class Vector2DFloat {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -111,9 +111,9 @@ export class Vector2DFloat {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
-     *     - このメソッドは内部で座標の2乗を計算しています。このため、座標の絶対値が大きい(目安は10^8程度)場合、戻り値が`number`で正確に表せる整数の範囲を超える可能性があることに注意してください。
+     *     - このメソッドは内部で座標の2乗を計算しています。このため、座標の絶対値が大きい(目安は $10^8$ 程度)場合、戻り値が`number`で正確に表せる整数の範囲を超える可能性があることに注意してください。
      *
      * @example
      * ```ts
@@ -135,7 +135,7 @@ export class Vector2DFloat {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -158,7 +158,7 @@ export class Vector2DFloat {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -184,7 +184,7 @@ export class Vector2DFloat {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -209,7 +209,7 @@ export class Vector2DFloat {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
      *     - 数値誤差を考慮して、クロス積の絶対値が`eps`以下の場合は一直線上とみなします。デフォルトでは`eps = 1e-10`を使用しますが、これはオプション引数で変更可能です。
      *
@@ -247,7 +247,7 @@ export class Vector2DFloat {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -296,16 +296,16 @@ export class Vector2DFloat {
     }
 
     /**
-     * (1, 0)とそれが成す角の大きさの昇順となるようにVector2DFloat同士を比較する関数です。
-     * Array.sort()のcompareFnに用いることで、俗に「偏角ソート」と呼ばれるソートを行うことができます。
-     * 右向き(0°)を先頭とし、反時計回りの順でソートされます。
+     * $(1, 0)$ とそれが成す角の大きさの昇順となるように `Vector2DFloat` 同士を比較する関数です。
+     * `Array.sort()` の `compareFn` に用いることで、俗に「偏角ソート」と呼ばれるソートを行うことができます。
+     * 右向き($0^\circ$)を先頭とし、反時計回りの順でソートされます。
      *
-     * @summary - Compare two vectors by their polar angle in `[0, 2π)` for argument sorting.
+     * @summary - Compare two vectors by their polar angle in $[0, 2\pi)$ for argument sorting.
      * @since Introduced in v2.2.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
      *     - 零ベクトルの入力は想定されておらず、零ベクトルが入力された場合の結果は未定義です。
      *
@@ -376,7 +376,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -399,7 +399,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -423,7 +423,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -448,7 +448,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -470,7 +470,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -493,7 +493,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -519,7 +519,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -544,7 +544,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      * - 注意点
      *     - 戻り値がbigint型`0`, `1`, `-1`ではなくnumber型`0`, `1`, `-1`であることに注意してください。
      *
@@ -581,7 +581,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -623,16 +623,16 @@ export class Vector2DInt {
     }
 
     /**
-     * (1, 0)とそれが成す角の大きさの昇順となるようにVector2DInt同士を比較する関数です。
-     * Array.sort()のcompareFnに用いることで、俗に「偏角ソート」と呼ばれるソートを行うことができます。
-     * 右向き(0°)を先頭とし、反時計回りの順でソートされます。
+     * $(1, 0)$ とそれが成す角の大きさの昇順となるように `Vector2DInt` 同士を比較する関数です。
+     * `Array.sort()` の `compareFn` に用いることで、俗に「偏角ソート」と呼ばれるソートを行うことができます。
+     * 右向き($0^\circ$)を先頭とし、反時計回りの順でソートされます。
      *
-     * @summary - Compare two vectors by their polar angle in `[0, 2π)` for argument sorting.
+     * @summary - Compare two vectors by their polar angle in $[0, 2\pi)$ for argument sorting.
      * @since Introduced in v2.2.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      * - 注意点
      *     - 零ベクトルの入力は想定されておらず、零ベクトルが入力された場合の結果は未定義です。
      *

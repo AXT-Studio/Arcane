@@ -16,9 +16,9 @@ import { DirectedGraph } from "../Graphs/mod.ts";
  *
  * @remarks
  * - 長さ`n`の`x: boolean[]`について考えます
- * - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」という条件をM個与えます
+ * - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」という条件を $M$ 個与えます
  *     - つまり、各条件は`[a: number, f: boolean, b: number, g: boolean]`で表されます
- * - このとき、M個の条件すべてを満たすような`x`が作れるかを判定し、また可能な場合はそのような`x`を一つ与えます
+ * - このとき、$M$ 個の条件すべてを満たすような`x`が作れるかを判定し、また可能な場合はそのような`x`を一つ与えます
  */
 export class TwoSAT {
     /** 変数の数 (xの長さ, x[0]〜x[n-1]のn変数について考えることとする) */
@@ -36,7 +36,7 @@ export class TwoSAT {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(n), ただしnは変数の数
+     *     - $\mathrm{worst}\ O(n)$, ただし $n$ は変数の数
      *
      * @example
      * ```ts
@@ -64,7 +64,7 @@ export class TwoSAT {
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worse O(N) (※{@link DirectedGraph.addEdge}が内部で動的配列`Array`を使用していて、その`push`の計算量が左記の通りのため)
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(N)$ (※{@link DirectedGraph.addEdge}が内部で動的配列`Array`を使用していて、その`push`の計算量が左記の通りのため)
      *
      * @example
      * ```ts
@@ -73,11 +73,11 @@ export class TwoSAT {
      * twoSat.addClause(0, false, 1, true);
      * ```
      *
-     * @param a - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「a」。0以上n未満の整数
-     * @param f - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「f」。trueかfalse
-     * @param b - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「b」。0以上n未満の整数
-     * @param g - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「g」。trueかfalse
-     * @throws {RangeError} - a, bのいずれかが0未満・n以上・非整数であるとき
+     * @param a - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「`a`」。$0$ 以上 $n$ 未満の整数
+     * @param f - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「`f`」。`true` か `false`
+     * @param b - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「`b`」。$0$ 以上 $n$ 未満の整数
+     * @param g - 「`x[a] === f`と`x[b] === g`の少なくとも一方は真(両方真でも良い)」の「`g`」。`true` か `false`
+     * @throws {RangeError} - `a`, `b` のいずれかが $0$ 未満・$n$ 以上・非整数であるとき
      */
     addClause(a: number, f: boolean, b: number, g: boolean): void {
         if (a < 0 || this.#n <= a || !Number.isInteger(a)) {
@@ -116,7 +116,7 @@ export class TwoSAT {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(n + m), ただしnは割り当て対象の変数の数、mはこれまでに加えた条件の数
+     *     - $\mathrm{worst}\ O(n + m)$, ただし $n$ は割り当て対象の変数の数、$m$ はこれまでに加えた条件の数
      *
      * @example 割り当てが存在する例
      * ```ts
@@ -155,7 +155,7 @@ export class TwoSAT {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(n), ただしnは割り当て対象の変数の数
+     *     - $\mathrm{worst}\ O(n)$, ただし $n$ は割り当て対象の変数の数
      * - 注意点
      *     - 先に`isSatisfiable()`で割り当てが存在することを必ず確認する必要があります。それを行わなかった場合、Errorをthrowします。
      *     - 直前の`isSatisfiable()`の戻り値が`false`であった場合、Errorにはならないものの、このメソッドは無意味な配列を返します。

@@ -21,7 +21,7 @@ export class UniqueID {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example 現在時刻に基づいてUUIDv7を生成する例
      * ```ts
@@ -37,7 +37,7 @@ export class UniqueID {
      *
      * @param [timestamp] - UUIDv7の生成に使用するUNIXタイムスタンプ (ミリ秒単位)。省略した場合は現在のタイムスタンプが使用されます。
      * @returns - 生成されたUUIDv7
-     * @throws {TypeError} - `timestamp`が非負の整数でない(0未満、もしくは非整数の)場合、もしくは2^48-1を超える場合
+     * @throws {TypeError} - `timestamp` が非負の整数でない($0$ 未満、もしくは非整数の)場合、もしくは $2^{48}-1$ を超える場合
      */
     static generateUUIDv7(timestamp: number = Date.now()): string {
         // Validation: タイムスタンプが整数かつ48bit以内であることを確認

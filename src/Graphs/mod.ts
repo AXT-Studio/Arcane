@@ -251,7 +251,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      *
      * @example
      * ```ts
@@ -290,7 +290,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worst O(V), ただしVは頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
      * - 注意点
      *     - 存在しない頂点を指定した場合のエラーチェックは行われません。
      *
@@ -300,8 +300,8 @@ export class DirectedGraph {
      * graph.addEdge(0, 1);
      * ```
      *
-     * @param from - 有向辺の始点とする頂点の番号 (0 <= from < vertexCount)
-     * @param to - 有向辺の終点とする頂点の番号 (0 <= to < vertexCount)
+     * @param from - 有向辺の始点とする頂点の番号 ($0 \le \mathrm{from} < \mathrm{vertexCount}$)
+     * @param to - 有向辺の終点とする頂点の番号 ($0 \le \mathrm{to} < \mathrm{vertexCount}$)
      */
     addEdge(from: number, to: number): void {
         this.#core.addOneWay(from, to);
@@ -315,7 +315,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
      *     - 処理高速化のため、内部配列の参照を返します。戻り値の配列を操作するとグラフの内部表現が破壊されることに注意してください。
      *
@@ -345,7 +345,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -369,7 +369,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -381,7 +381,7 @@ export class DirectedGraph {
      * console.log(graph.outDegree(1)); // 0
      * ```
      *
-     * @param v - 出次数を取得したい頂点の番号 (0 <= v < vertexCount)
+     * @param v - 出次数を取得したい頂点の番号 ($0 \le v < \mathrm{vertexCount}$)
      * @returns - 頂点`v`の出次数
      */
     outDegree(v: number): number {
@@ -396,7 +396,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -422,7 +422,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)出次数で、`compareFn`1回の計算量を O(1) と仮定した場合
+     *     - $\mathrm{worst}\ O(V + \sum \deg \log \deg)$, ただし $\deg$ は(各頂点の)出次数で、`compareFn` 1回の計算量を $O(1)$ と仮定した場合
      *
      * @example
      * ```ts
@@ -449,7 +449,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -478,7 +478,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -524,7 +524,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -566,7 +566,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -613,7 +613,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -644,7 +644,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -666,7 +666,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -692,7 +692,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      * - 注意点
      *     - 配列はシャローコピーされます。
      *
@@ -725,7 +725,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      * - 注意点
      *     - 配列は内部でそのまま使用されます。配列を操作するとグラフ表現が破壊されるため注意してください。(シャローコピーが発生しない分定数倍高速です。)
      *
@@ -761,7 +761,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -855,7 +855,7 @@ export class UndirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      *
      * @example
      * ```ts
@@ -896,7 +896,7 @@ export class UndirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worst O(V), ただしVは頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
      * - 注意点
      *     - 存在しない頂点を指定した場合のエラーチェックは行われません。
      *     - 自己ループ(u === v)も許可されます。
@@ -907,8 +907,8 @@ export class UndirectedGraph {
      * graph.addEdge(0, 1);
      * ```
      *
-     * @param u - 無向辺の一方の頂点の番号 (0 <= u < vertexCount)
-     * @param v - 無向辺のもう一方の頂点の番号 (0 <= v < vertexCount)
+     * @param u - 無向辺の一方の頂点の番号 ($0 \le u < \mathrm{vertexCount}$)
+     * @param v - 無向辺のもう一方の頂点の番号 ($0 \le v < \mathrm{vertexCount}$)
      */
     addEdge(u: number, v: number): void {
         this.#core.addOneWay(u, v);
@@ -924,7 +924,7 @@ export class UndirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
      *     - 処理高速化のため、内部配列の参照を返します。戻り値の配列を操作するとグラフの内部表現が破壊されることに注意してください。
      *
@@ -951,7 +951,7 @@ export class UndirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
      *     - 自己ループは次数を1としてカウントします。
      *
@@ -964,7 +964,7 @@ export class UndirectedGraph {
      * console.log(graph.degree(1)); // 2
      * ```
      *
-     * @param v - 次数を取得したい頂点の番号 (0 <= v < vertexCount)
+     * @param v - 次数を取得したい頂点の番号 ($0 \le v < \mathrm{vertexCount}$)
      * @returns - 頂点`v`の次数
      */
     degree(v: number): number {
@@ -979,7 +979,7 @@ export class UndirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)次数で、`compareFn`1回の計算量を O(1) と仮定した場合
+     *     - $\mathrm{worst}\ O(V + \sum \deg \log \deg)$, ただし $\deg$ は(各頂点の)次数で、`compareFn` 1回の計算量を $O(1)$ と仮定した場合
      *
      * @example
      * ```ts
@@ -1005,7 +1005,7 @@ export class UndirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1050,7 +1050,7 @@ export class UndirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1090,7 +1090,7 @@ export class UndirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1120,7 +1120,7 @@ export class UndirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1142,7 +1142,7 @@ export class UndirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1167,7 +1167,7 @@ export class UndirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      * - 注意点
      *     - 配列はシャローコピーされます。
      *     - 引数rawに無向グラフとして不適切な隣接リスト表現を渡した場合の動作は未定義です。
@@ -1211,7 +1211,7 @@ export class UndirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      * - 注意点
      *     - 配列は内部でそのまま使用されます。配列を操作するとグラフ表現が破壊されるため注意してください。(シャローコピーが発生しない分定数倍高速です。)
      *     - 引数rawに無向グラフとして不適切な隣接リスト表現を渡した場合の動作は未定義です。
@@ -1267,7 +1267,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      *
      * @example
      * ```ts
@@ -1306,7 +1306,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worst O(V), ただしVは頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
      * - 注意点
      *     - 存在しない頂点を指定した場合のエラーチェックは行われません。
      *
@@ -1316,8 +1316,8 @@ export class WeightedDirectedGraph<W = number> {
      * graph.addEdge(0, 1, 4);
      * ```
      *
-     * @param from - 有向辺の始点とする頂点の番号 (0 <= from < vertexCount)
-     * @param to - 有向辺の終点とする頂点の番号 (0 <= to < vertexCount)
+     * @param from - 有向辺の始点とする頂点の番号 ($0 \le \mathrm{from} < \mathrm{vertexCount}$)
+     * @param to - 有向辺の終点とする頂点の番号 ($0 \le \mathrm{to} < \mathrm{vertexCount}$)
      * @param weight - 辺の重み
      */
     addEdge(from: number, to: number, weight: W): void {
@@ -1332,7 +1332,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
      *     - 処理高速化のため、内部配列の参照を返します。戻り値の配列を操作するとグラフの内部表現が破壊されることに注意してください。
      *
@@ -1362,7 +1362,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1386,7 +1386,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1398,7 +1398,7 @@ export class WeightedDirectedGraph<W = number> {
      * console.log(graph.outDegree(1)); // 0
      * ```
      *
-     * @param v - 出次数を取得したい頂点の番号 (0 <= v < vertexCount)
+     * @param v - 出次数を取得したい頂点の番号 ($0 \le v < \mathrm{vertexCount}$)
      * @returns - 頂点`v`の出次数
      */
     outDegree(v: number): number {
@@ -1413,7 +1413,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1439,7 +1439,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)出次数で、`compareFn`1回の計算量を O(1) と仮定した場合
+     *     - $\mathrm{worst}\ O(V + \sum \deg \log \deg)$, ただし $\deg$ は(各頂点の)出次数で、`compareFn` 1回の計算量を $O(1)$ と仮定した場合
      *
      * @example
      * ```ts
@@ -1466,7 +1466,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1495,7 +1495,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1543,7 +1543,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1589,7 +1589,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1642,7 +1642,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1673,7 +1673,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1695,7 +1695,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1721,7 +1721,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      * - 注意点
      *     - 配列はシャローコピーされます。
      *
@@ -1755,7 +1755,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      * - 注意点
      *     - 配列は内部でそのまま使用されます。配列を操作するとグラフ表現が破壊されるため注意してください。(シャローコピーが発生しない分定数倍高速です。)
      *
@@ -1806,7 +1806,7 @@ export class WeightedUndirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      *
      * @example
      * ```ts
@@ -1847,7 +1847,7 @@ export class WeightedUndirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worst O(V), ただしVは頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
      * - 注意点
      *     - 存在しない頂点を指定した場合のエラーチェックは行われません。
      *     - 自己ループ(u === v)も許可されます。
@@ -1858,8 +1858,8 @@ export class WeightedUndirectedGraph<W = number> {
      * graph.addEdge(0, 1, 4);
      * ```
      *
-     * @param u - 無向辺の一方の頂点の番号 (0 <= u < vertexCount)
-     * @param v - 無向辺のもう一方の頂点の番号 (0 <= v < vertexCount)
+     * @param u - 無向辺の一方の頂点の番号 ($0 \le u < \mathrm{vertexCount}$)
+     * @param v - 無向辺のもう一方の頂点の番号 ($0 \le v < \mathrm{vertexCount}$)
      * @param weight - 辺の重み
      */
     addEdge(u: number, v: number, weight: W): void {
@@ -1876,7 +1876,7 @@ export class WeightedUndirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
      *     - 処理高速化のため、内部配列の参照を返します。戻り値の配列を操作するとグラフの内部表現が破壊されることに注意してください。
      *
@@ -1903,7 +1903,7 @@ export class WeightedUndirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1914,7 +1914,7 @@ export class WeightedUndirectedGraph<W = number> {
      * console.log(graph.degree(1)); // 2
      * ```
      *
-     * @param v - 次数を取得したい頂点の番号 (0 <= v < vertexCount)
+     * @param v - 次数を取得したい頂点の番号 ($0 \le v < \mathrm{vertexCount}$)
      * @returns - 頂点`v`の次数
      */
     degree(v: number): number {
@@ -1929,7 +1929,7 @@ export class WeightedUndirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)次数で、`compareFn`1回の計算量を O(1) と仮定した場合
+     *     - $\mathrm{worst}\ O(V + \sum \deg \log \deg)$, ただし $\deg$ は(各頂点の)次数で、`compareFn` 1回の計算量を $O(1)$ と仮定した場合
      *
      * @example
      * ```ts
@@ -1955,7 +1955,7 @@ export class WeightedUndirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -2002,7 +2002,7 @@ export class WeightedUndirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -2046,7 +2046,7 @@ export class WeightedUndirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -2076,7 +2076,7 @@ export class WeightedUndirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -2098,7 +2098,7 @@ export class WeightedUndirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -2123,7 +2123,7 @@ export class WeightedUndirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      * - 注意点
      *     - 配列はシャローコピーされます。
      *     - 引数rawに無向グラフとして不適切な隣接リスト表現を渡した場合の動作は未定義です。
@@ -2168,7 +2168,7 @@ export class WeightedUndirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      * - 注意点
      *     - 配列は内部でそのまま使用されます。配列を操作するとグラフ表現が破壊されるため注意してください。(シャローコピーが発生しない分定数倍高速です。)
      *

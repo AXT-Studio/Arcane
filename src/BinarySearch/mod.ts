@@ -21,7 +21,7 @@ export class BinarySearch {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNは配列の要素数
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ は配列の要素数
      *
      * @example
      * ```ts
@@ -58,7 +58,7 @@ export class BinarySearch {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNは配列の要素数
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ は配列の要素数
      * - 注意点
      *     - `target`未満と判定される最後の要素のindexは、`lower_bound() - 1`で求めることができます (`target`未満が存在しない場合`-1`となる)
      *
@@ -96,7 +96,7 @@ export class BinarySearch {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNは配列の要素数
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ は配列の要素数
      * - 注意点
      *     - `target`以下と判定される最後の要素のindexは、`upper_bound() - 1`で求めることができます (`target`以下が存在しない場合`-1`となる)
      *

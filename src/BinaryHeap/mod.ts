@@ -30,8 +30,8 @@ export class BinaryHeap<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - 初期値を与えた場合: worst O(N), ただしNは初期値の要素数
-     *     - 初期値を与えない場合: worst O(1)
+     *     - 初期値を与えた場合: $\mathrm{worst}\ O(N)$, ただし $N$ は初期値の要素数
+     *     - 初期値を与えない場合: $\mathrm{worst}\ O(1)$
      *
      * @example 数値の昇順でソートする二分ヒープを作る場合
      * ```ts
@@ -76,7 +76,7 @@ export class BinaryHeap<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -206,9 +206,9 @@ export class BinaryHeap<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはヒープの要素数 (Map・Setの操作を O(1) と仮定)
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はヒープの要素数 (Map・Setの操作を $O(1)$ と仮定)
      * - 注意点
-     *     - Map・Setの操作の計算量は実行エンジンに依存します。一般的には「expected O(1), worst O(N)」です
+     *     - Map・Setの操作の計算量は実行エンジンに依存します。一般的には「$\mathrm{expected}\ O(1)$, $\mathrm{worst}\ O(N)$」です
      *
      * @example
      * ```ts
@@ -246,9 +246,9 @@ export class BinaryHeap<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはヒープの要素数 (Map・Setの操作を O(1) と仮定)
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はヒープの要素数 (Map・Setの操作を $O(1)$ と仮定)
      * - 注意点
-     *     - Map・Setの操作の計算量は実行エンジンに依存します。一般的には「expected O(1), worst O(N)」です
+     *     - Map・Setの操作の計算量は実行エンジンに依存します。一般的には「$\mathrm{expected}\ O(1)$, $\mathrm{worst}\ O(N)$」です
      *
      * @example
      * ```ts
@@ -302,7 +302,7 @@ export class BinaryHeap<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -332,9 +332,9 @@ export class BinaryHeap<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはヒープの要素数 (Map・Setの操作を O(1) と仮定)
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はヒープの要素数 (Map・Setの操作を $O(1)$ と仮定)
      * - 注意点
-     *     - Map・Setの操作の計算量は実行エンジンに依存します。一般的には「expected O(1), worst O(N)」です
+     *     - Map・Setの操作の計算量は実行エンジンに依存します。一般的には「$\mathrm{expected}\ O(1)$, $\mathrm{worst}\ O(N)$」です
      *
      * @example
      * ```ts
@@ -397,9 +397,9 @@ export class BinaryHeap<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはヒープの要素数 (Map・Setの操作を O(1) と仮定)
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はヒープの要素数 (Map・Setの操作を $O(1)$ と仮定)
      * - 注意点
-     *     - Map・Setの操作の計算量は実行エンジンに依存します。一般的には「expected O(1), worst O(N)」です
+     *     - Map・Setの操作の計算量は実行エンジンに依存します。一般的には「$\mathrm{expected}\ O(1)$, $\mathrm{worst}\ O(N)$」です
      *     - 同じ値の要素が複数ある場合は、そのうちの1つだけが更新されます (どれが更新されるかは保証されません)
      *     - 指定した要素がヒープ内に存在しない場合は何も更新されません
      *     - 戻り値は、指定要素が存在して更新されたかどうかを示す真偽値です
@@ -456,7 +456,7 @@ export class BinaryHeap<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -497,8 +497,8 @@ export class BinaryHeapLite<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - 初期値を与えた場合: worst O(N), ただしNは初期値の要素数
-     *     - 初期値を与えない場合: worst O(1)
+     *     - 初期値を与えた場合: $\mathrm{worst}\ O(N)$, ただし $N$ は初期値の要素数
+     *     - 初期値を与えない場合: $\mathrm{worst}\ O(1)$
      *
      * @example 数値の昇順でソートする二分ヒープを作る場合
      * ```ts
@@ -532,7 +532,7 @@ export class BinaryHeapLite<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -633,7 +633,7 @@ export class BinaryHeapLite<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはヒープの要素数
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はヒープの要素数
      *
      * @example
      * ```ts
@@ -664,7 +664,7 @@ export class BinaryHeapLite<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはヒープの要素数
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はヒープの要素数
      *
      * @example
      * ```ts
@@ -704,7 +704,7 @@ export class BinaryHeapLite<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -731,7 +731,7 @@ export class BinaryHeapLite<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts

@@ -29,7 +29,7 @@ export class StringOperations {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(N), ただしNは文字列・数列の長さ
+     *     - $\mathrm{worst}\ O(N)$, ただし $N$ は文字列・数列の長さ
      *
      * @example
      * ```ts
@@ -70,7 +70,7 @@ export class StringOperations {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(N), ただしNは文字列・数列の長さ
+     *     - $\mathrm{worst}\ O(N)$, ただし $N$ は文字列・数列の長さ
      *
      * @example
      * ```ts
@@ -116,9 +116,9 @@ export class StringOperations {
      *
      * @remarks
      * - 時間計算量
-     *     - `s`が`ArrayLike<number>`で、`s`の最大値と最小値の差が255以下の場合: worst O(N), ただしNは数列の長さ
-     *     - `s`が`ArrayLike<string>`で、`s`に含まれる文字のコードポイントの最大値と最小値の差が255以下の場合: worst O(N), ただしNは文字列の長さ
-     *     - 上記以外の場合: worst O(N log N), ただしNは文字列・数列の長さ (※座標圧縮に O(N log N) かかるため)
+     *     - `s` が `ArrayLike<number>` で、`s` の最大値と最小値の差が $255$ 以下の場合: $\mathrm{worst}\ O(N)$, ただし $N$ は数列の長さ
+     *     - `s` が `ArrayLike<string>` で、`s` に含まれる文字のコードポイントの最大値と最小値の差が $255$ 以下の場合: $\mathrm{worst}\ O(N)$, ただし $N$ は文字列の長さ
+     *     - 上記以外の場合: $\mathrm{worst}\ O(N \log N)$, ただし $N$ は文字列・数列の長さ (※座標圧縮に $O(N \log N)$ かかるため)
      * - 注意点
      *     - サロゲートペアやEmoji ZWJ Sequenceを含む文字列はUTF-16コードポイント単位で分解されることに注意してください。
      *
@@ -183,7 +183,7 @@ export class StringOperations {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(N), ただしNは文字列・数列の長さ
+     *     - $\mathrm{worst}\ O(N)$, ただし $N$ は文字列・数列の長さ
      *
      * @example
      * ```ts

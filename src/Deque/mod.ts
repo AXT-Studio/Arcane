@@ -32,8 +32,8 @@ export class Deque<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - 初期値を与えた場合: worst O(N), ただしNはinitialValuesの要素数
-     *     - 初期値を与えない場合: worst O(1)
+     *     - 初期値を与えた場合: $\mathrm{worst}\ O(N)$, ただし $N$ は `initialValues` の要素数
+     *     - 初期値を与えない場合: $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -74,7 +74,7 @@ export class Deque<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -102,7 +102,7 @@ export class Deque<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -132,7 +132,7 @@ export class Deque<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worst O(N), ただしNはDequeの要素数
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(N)$, ただし $N$ は `Deque` の要素数
      *
      * @example
      * ```ts
@@ -164,7 +164,7 @@ export class Deque<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worst O(N), ただしNはDequeの要素数
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(N)$, ただし $N$ は `Deque` の要素数
      *
      * @example
      * ```ts
@@ -196,7 +196,7 @@ export class Deque<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -226,7 +226,7 @@ export class Deque<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -255,7 +255,7 @@ export class Deque<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -288,7 +288,7 @@ export class Deque<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -324,7 +324,7 @@ export class Deque<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -350,7 +350,7 @@ export class Deque<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(N), ただしNはDequeの要素数
+     *     - $\mathrm{worst}\ O(N)$, ただし $N$ は `Deque` の要素数
      *
      * @example
      * ```ts
@@ -375,7 +375,7 @@ export class Deque<T> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts

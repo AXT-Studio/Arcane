@@ -18,8 +18,8 @@ export class Iteration {
      *
      * @remarks
      * - 時間計算量
-     *     - 呼び出しごと: worst O(N), ただしNは配列の要素数
-     *     - 全列挙全体: worst O(N! * N)
+     *     - 呼び出しごと: $\mathrm{worst}\ O(N)$, ただし $N$ は配列の要素数
+     *     - 全列挙全体: $\mathrm{worst}\ O(N! \cdot N)$
      *
      * @example 順列を配列に展開する
      * ```ts
@@ -90,16 +90,16 @@ export class Iteration {
     }
 
     /**
-     * 呼び出されるたびに、各位置`i`について`0`以上`max[i]`未満の整数からなる組の次の要素を返すジェネレーター関数です。
+     * 呼び出されるたびに、各位置 $i$ について $0$ 以上 `max[i]` 未満の整数からなる組の次の要素を返すジェネレーター関数です。
      * bit全探索(`[2, 2, ..., 2]`)などに使うことができます。
      *
-     * @summary - Generate tuples in the Cartesian product of `[0, max[i])` in lexicographical order.
+     * @summary - Generate tuples in the Cartesian product of $[0, \mathrm{max}[i])$ in lexicographical order.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - 呼び出しごと: worst O(N), ただしNはmax.length
-     *     - 全列挙全体: worst O(N × Π(max[i]))
+     *     - 呼び出しごと: $\mathrm{worst}\ O(N)$, ただし $N$ は `max.length`
+     *     - 全列挙全体: $\mathrm{worst}\ O\left(N \times \prod \mathrm{max}[i]\right)$
      *
      * @example bit全探索
      * ```ts
@@ -152,7 +152,7 @@ export class Iteration {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|array|), ただし|array|は配列長で、`callbackFn`1回の計算量が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(|\mathrm{array}|)$, ただし $|\mathrm{array}|$ は配列長で、`callbackFn` 1回の計算量が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -183,10 +183,10 @@ export class Iteration {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|array|), ただし|array|はarrayの長さで、`operator`1回の計算量が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(|\mathrm{array}|)$, ただし $|\mathrm{array}|$ は `array` の長さで、`operator` 1回の計算量が $O(1)$ であると仮定した場合
      * - 注意点
      *     - 関数を指定することで、和以外の累積を行うこともできます。
-     *     - 単位元を指定することで、戻り値の配列を半開区間[0, i)の累積にできます。指定がない場合は閉区間[0, i]とします。
+     *     - 単位元を指定することで、戻り値の配列を半開区間 $[0, i)$ の累積にできます。指定がない場合は閉区間 $[0, i]$ とします。
      *
      * @example
      * ```ts
@@ -198,7 +198,7 @@ export class Iteration {
      *
      * @param array - 対象とする数値配列
      * @param [op] - 累積する演算 (指定がない場合加算)
-     * @param [e] - operatorの単位元 (returnValue[i]を半開区間[0, i)の累積とする場合に指定)
+     * @param [e] - operatorの単位元 (`returnValue[i]` を半開区間 $[0, i)$ の累積とする場合に指定)
      * @returns - 先頭からの累積結果の配列。eを指定した場合半開区間、指定がない場合閉区間
      * @ignore - (このJSDocはJSR docs(deno doc)では非表示にします)
      */
@@ -212,10 +212,10 @@ export class Iteration {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|array|), ただし|array|はarrayの長さで、`operator`1回の計算量が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(|\mathrm{array}|)$, ただし $|\mathrm{array}|$ は `array` の長さで、`operator` 1回の計算量が $O(1)$ であると仮定した場合
      * - 注意点
      *     - 関数を指定することで、和以外の累積を行うこともできます。
-     *     - 単位元を指定することで、戻り値の配列を半開区間[0, i)の累積にできます。指定がない場合は閉区間[0, i]とします。
+     *     - 単位元を指定することで、戻り値の配列を半開区間 $[0, i)$ の累積にできます。指定がない場合は閉区間 $[0, i]$ とします。
      *
      * @example
      * ```ts
@@ -227,7 +227,7 @@ export class Iteration {
      *
      * @param array - 対象とする数値配列
      * @param [op] - 累積する演算 (指定がない場合加算)
-     * @param [e] - operatorの単位元 (returnValue[i]を半開区間[0, i)の累積とする場合に指定)
+     * @param [e] - operatorの単位元 (`returnValue[i]` を半開区間 $[0, i)$ の累積とする場合に指定)
      * @returns - 先頭からの累積結果の配列。eを指定した場合半開区間、指定がない場合閉区間
      * @ignore - (このJSDocはJSR docs(deno doc)では非表示にします)
      */
@@ -240,10 +240,10 @@ export class Iteration {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|array|), ただし|array|はarrayの長さで、`operator`1回の計算量が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(|\mathrm{array}|)$, ただし $|\mathrm{array}|$ は `array` の長さで、`operator` 1回の計算量が $O(1)$ であると仮定した場合
      * - 注意点
      *     - 関数を指定することで、和以外の累積を行うこともできます。
-     *     - 単位元を指定することで、戻り値の配列を半開区間[0, i)の累積にできます。指定がない場合は閉区間[0, i]とします。
+     *     - 単位元を指定することで、戻り値の配列を半開区間 $[0, i)$ の累積にできます。指定がない場合は閉区間 $[0, i]$ とします。
      *
      * @example
      * ```ts
@@ -260,7 +260,7 @@ export class Iteration {
      * @template T - 配列の要素の型 (`number`または`bigint`)
      * @param array - 対象とする数値配列
      * @param [operator] - 累積する演算 (指定がない場合加算)
-     * @param [e] - operatorの単位元 (returnValue[i]を半開区間[0, i)の累積とする場合に指定)
+     * @param [e] - operatorの単位元 (`returnValue[i]` を半開区間 $[0, i)$ の累積とする場合に指定)
      * @returns - 先頭からの累積結果の配列。eを指定した場合半開区間、指定がない場合閉区間
      */
     static accumulate<T extends number | bigint>(array: ArrayLike<T>, operator?: (a: T, b: T) => T, e?: T): T[] {
@@ -293,7 +293,7 @@ export class Iteration {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log n), ただしbigintのビットシフト演算が O(1) と仮定した場合
+     *     - $\mathrm{worst}\ O(\log n)$, ただし `bigint` のビットシフト演算が $O(1)$ と仮定した場合
      *
      * @example for-of文における使用
      * ```ts
@@ -308,7 +308,7 @@ export class Iteration {
      * ```
      *
      * @param n - bit列挙を行いたい(非負)整数。numberでもbigintでも可。
-     * @yields - 与えられた整数の立っているビットを下位から列挙。iが返されたとき、2^iの位が立っている(1である)ことを示す。
+     * @yields - 与えられた整数の立っているビットを下位から列挙。$i$ が返されたとき、$2^i$ の位が立っている($1$ である)ことを示す。
      * @throws {RangeError} - 引数`n`が`number`で安全な整数でない場合、あるいは引数`n`が非負整数でない場合
      */
     static *setBits(n: number | bigint): Generator<number, void, unknown> {

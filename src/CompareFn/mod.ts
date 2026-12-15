@@ -17,7 +17,7 @@ export class CompareFn {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example Array#sort()の比較関数として使用する例
      * ```ts
@@ -42,7 +42,7 @@ export class CompareFn {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example Array#sort()の比較関数として使用する例
      * ```ts
@@ -68,7 +68,7 @@ export class CompareFn {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|A| + |B|), ただし|A|, |B|はそれぞれ`String(a)`, `String(b)`の長さ
+     *     - $\mathrm{worst}\ O(|A| + |B|)$, ただし $|A|, |B|$ はそれぞれ `String(a)`, `String(b)` の長さ
      *
      * @example Array#sort()の比較関数として使用する例
      * ```ts
@@ -95,7 +95,7 @@ export class CompareFn {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|A| + |B|), ただし|A|, |B|はそれぞれ`String(a)`, `String(b)`の長さ
+     *     - $\mathrm{worst}\ O(|A| + |B|)$, ただし $|A|, |B|$ はそれぞれ `String(a)`, `String(b)` の長さ
      *
      * @example Array#sort()の比較関数として使用する例
      * ```ts

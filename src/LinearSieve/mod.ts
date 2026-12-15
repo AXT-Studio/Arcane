@@ -10,15 +10,15 @@
  */
 export class LinearSieve {
     /**
-     * N以下のすべての整数について、その最小素因数を列挙します。
-     * 戻り値の`0`番目・`1`番目の要素はNaNになります。
+     * $N$ 以下のすべての整数について、その最小素因数を列挙します。
+     * 戻り値の `0` 番目・`1` 番目の要素は `NaN` になります。
      *
      * @summary - Compute the smallest prime factor for every integer up to `N`.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(N), ただしNは最大値
+     *     - $\mathrm{worst}\ O(N)$, ただし $N$ は最大値
      *
      * @example
      * ```ts
@@ -27,7 +27,7 @@ export class LinearSieve {
      * ```
      *
      * @param N - 最大値。
-     * @returns - 0からNまでを添字とする長さ`N + 1`の配列。各`i` (2 ≦ `i` ≦ `N`) について`mpf[i]`は`i`の最小素因数を表します。
+     * @returns - $0$ から $N$ までを添字とする長さ $N + 1$ の配列。各 $i\ (2 \le i \le N)$ について `mpf[i]` は $i$ の最小素因数を表します。
      */
     static getAllMPF(N: number): number[] {
         /** 発見した素数のリスト */
@@ -52,15 +52,15 @@ export class LinearSieve {
     }
 
     /**
-     * N以下のすべての素数を列挙します。
-     * `N < 2`の場合は空配列を返します。
+     * $N$ 以下のすべての素数を列挙します。
+     * $N < 2$ の場合は空配列を返します。
      *
      * @summary - List all prime numbers up to `N` in ascending order.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(N), ただしNは最大値
+     *     - $\mathrm{worst}\ O(N)$, ただし $N$ は最大値
      *
      * @example
      * ```ts
@@ -69,7 +69,7 @@ export class LinearSieve {
      * ```
      *
      * @param N - 最大値。
-     * @returns - N以下のすべての素数を昇順で列挙した配列。
+     * @returns - $N$ 以下のすべての素数を昇順で列挙した配列。
      */
     static getAllPrimes(N: number): number[] {
         if (N < 2) return [];
@@ -82,15 +82,15 @@ export class LinearSieve {
     }
 
     /**
-     * Nの素因数分解を行います。
-     * `N < 2`の場合は空配列を返します。
+     * $N$ の素因数分解を行います。
+     * $N < 2$ の場合は空配列を返します。
      *
      * @summary - Factorize `N` into prime factors using a precomputed MPF table.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNは対象の整数
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ は対象の整数
      *
      * @example
      * ```ts
@@ -100,8 +100,8 @@ export class LinearSieve {
      * ```
      *
      * @param N - 対象の整数。
-     * @param MPF - N以下のすべての整数について、その最小素因数を列挙した配列。`MPF[i]`は`i`の最小素因数を表す。
-     * @returns - Nの素因数を昇順で列挙した配列。重複あり。
+     * @param MPF - $N$ 以下のすべての整数について、その最小素因数を列挙した配列。`MPF[i]` は $i$ の最小素因数を表す。
+     * @returns - $N$ の素因数を昇順で列挙した配列。重複あり。
      */
     static factorize(N: number, MPF: number[]): number[] {
         if (N < 2) return [];

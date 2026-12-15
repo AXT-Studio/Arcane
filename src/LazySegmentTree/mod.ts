@@ -4,7 +4,7 @@
 
 /**
  * 遅延評価セグメント木 (Lazy Segment Tree) です。
- * 長さNの配列に対して、「区間全要素への作用」と「区間の総モノイド積の計算」をいずれも O(log N) で行うことができます。
+ * 長さ $N$ の配列に対して、「区間全要素への作用」と「区間の総モノイド積の計算」をいずれも $O(\log N)$ で行うことができます。
  *
  * @summary - Lazy propagation segment tree supporting range updates and range queries.
  * @since Introduced in v1.0.0
@@ -13,7 +13,7 @@
  * - ただし、以下を定義できる必要があります。
  *     - 定義するもの
  *         - `S`: 配列の要素の型
- *         - `op`: 集合`S`上の二項演算(op: S × S → S)
+ *         - `op`: 集合 `S` 上の二項演算 ($\mathrm{op}: S \times S \to S$)
  *         - `e`: `op`の単位元となる`S`型の値
  *         - `F`: 作用を行う関数`mapping`がパラメーターとして求める情報の型
  *         - `mapping`: 要素(`S`型)と作用のパラメーター(`F`型)を受け取り、作用適用後の要素(`S`型)を返す関数
@@ -76,7 +76,7 @@ export class LazySegmentTree<S, F> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(N), ただしNはセグメント木のサイズ`size`
+     *     - $\mathrm{worst}\ O(N)$, ただし $N$ はセグメント木のサイズ `size`
      * - 注意点
      *     - `e`がオブジェクトで初期化時に各要素が同じオブジェクトへの参照となってほしくない場合は、自力で初期化する必要があります。
      *
@@ -97,9 +97,9 @@ export class LazySegmentTree<S, F> {
      * @param mapping - [区間作用] 作用を行う純粋関数
      * @param id - [区間作用] 作用において「何もしない」ことを表す単位元
      * @param composition - [区間作用] 2つの作用を1つにまとめる純粋関数
-     * @param size - セグメント木のサイズ(1以上2^30以下)
-     * @param [initialValues] - 初期値の配列(未指定時およびsizeに満たない分はeで埋められます)
-     * @throws {RangeError} - sizeが「1以上2^30以下の整数」でない場合
+     * @param size - セグメント木のサイズ ($1$ 以上 $2^{30}$ 以下)
+     * @param [initialValues] - 初期値の配列(`size` に満たない分は `e` で埋められます)
+     * @throws {RangeError} - `size` が「$1$ 以上 $2^{30}$ 以下の整数」でない場合
      */
     constructor(
         e: S,
@@ -241,12 +241,12 @@ export class LazySegmentTree<S, F> {
     /**
      * 配列の`l`番目から`r - 1`番目までのすべての要素に、`f`で表される作用を作用させます。
      *
-     * @summary - Apply action `f` to all elements in `[l, r)`.
+     * @summary - Apply action `f` to all elements in $[l, r)$.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはセグメント木のサイズ
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -288,12 +288,12 @@ export class LazySegmentTree<S, F> {
     /**
      * 配列の`l`番目から`r - 1`番目までのすべての要素のモノイド積を計算して返します。
      *
-     * @summary - Compute the monoid product over `[l, r)`.
+     * @summary - Compute the monoid product over $[l, r)$.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはセグメント木のサイズ
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -334,14 +334,14 @@ export class LazySegmentTree<S, F> {
     }
 
     /**
-     * 半開区間`[l, r)`のモノイド積で、`l`を固定したときに条件`fn`を満たす最大の`r`を返します。
+     * 半開区間 $[l, r)$ のモノイド積で、$l$ を固定したときに条件 `fn` を満たす最大の $r$ を返します。
      *
-     * @summary - Find the largest `r` such that `fn(query(l, r))` holds.
+     * @summary - Find the largest $r$ such that `fn(query(l, r))` holds.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはセグメント木のサイズ
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -355,7 +355,7 @@ export class LazySegmentTree<S, F> {
      *
      * @param l - 区間の左端のindex (0-indexed, 含む)
      * @param fn - 条件を表す関数
-     * @returns - 条件を満たす最大のr (l以上size以下。sizeを返した場合、`r`を`size`まで広げても条件を満たすことを意味します)
+     * @returns - 条件を満たす最大の $r$ ($l$ 以上 `size` 以下。`size` を返した場合、$r$ を `size` まで広げても条件を満たすことを意味します)
      * @throws {Error} - `fn(e)`が`true`を返さない場合、および`l`が範囲外の場合に例外をスローします。
      */
     maxRight(l: number, fn: (s: S) => boolean): number {
@@ -413,14 +413,14 @@ export class LazySegmentTree<S, F> {
     }
 
     /**
-     * 半開区間`[l, r)`のモノイド積で、`r`を固定したときに条件`fn`を満たす最小の`l`を返します。
+     * 半開区間 $[l, r)$ のモノイド積で、$r$ を固定したときに条件 `fn` を満たす最小の $l$ を返します。
      *
-     * @summary - Find the smallest `l` such that `fn(query(l, r))` holds.
+     * @summary - Find the smallest $l$ such that `fn(query(l, r))` holds.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはセグメント木のサイズ
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -434,7 +434,7 @@ export class LazySegmentTree<S, F> {
      *
      * @param r - 区間の右端のindex (0-indexed, 含まない)
      * @param fn - 条件を表す関数
-     * @returns - 条件を満たす最小のl (0以上r以下。0を返した場合、`l`を0まで狭めても条件を満たすことを意味します)
+     * @returns - 条件を満たす最小の $l$ ($0$ 以上 $r$ 以下。$0$ を返した場合、$l$ を $0$ まで狭めても条件を満たすことを意味します)
      * @throws {Error} - `fn(e)`が`true`を返さない場合、および`r`が範囲外の場合に例外をスローします。
      */
     minLeft(r: number, fn: (s: S) => boolean): number {
@@ -501,7 +501,7 @@ export class LazySegmentTree<S, F> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -527,7 +527,7 @@ export class LazySegmentTree<S, F> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはセグメント木のサイズ
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -552,7 +552,7 @@ export class LazySegmentTree<S, F> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはセグメント木のサイズ
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -581,7 +581,7 @@ export class LazySegmentTree<S, F> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはセグメント木のサイズ
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -613,7 +613,7 @@ export class LazySegmentTree<S, F> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts

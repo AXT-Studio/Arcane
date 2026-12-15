@@ -40,7 +40,7 @@ export class MinCostFlow {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点数`n`
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 `n`
      *
      * @example
      * ```ts
@@ -68,7 +68,7 @@ export class MinCostFlow {
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worst O(V), ただしVは頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
      *
      * @example
      * ```ts
@@ -77,10 +77,10 @@ export class MinCostFlow {
      * console.log(edgeId); // 0
      * ```
      *
-     * @param from - 辺の始点番号 (0 <= from < n)
-     * @param to - 辺の終点番号 (0 <= to < n, from == toも可)
-     * @param cap - 辺の容量 (0 <= cap, cap ∈ ℤ)
-     * @param cost - 辺の流量1単位あたりのコスト (0 <= cost, cost ∈ ℤ)
+     * @param from - 辺の始点番号 ($0 \le \mathrm{from} < n$)
+     * @param to - 辺の終点番号 ($0 \le \mathrm{to} < n$, $\mathrm{from} = \mathrm{to}$ も可)
+     * @param cap - 辺の容量 ($0 \le \mathrm{cap},\ \mathrm{cap} \in \mathbb{Z}$)
+     * @param cost - 辺の流量1単位あたりのコスト ($0 \le \mathrm{cost},\ \mathrm{cost} \in \mathbb{Z}$)
      * @returns - 何番目に追加された辺か (0-indexed, getEdgeの引数として使用される)
      */
     addEdge(from: number, to: number, cap: number, cost: number): number {
@@ -114,7 +114,7 @@ export class MinCostFlow {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -153,7 +153,7 @@ export class MinCostFlow {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(E), ただしEは辺の数
+     *     - $\mathrm{worst}\ O(E)$, ただし $E$ は辺の数
      *
      * @example
      * ```ts
@@ -185,7 +185,7 @@ export class MinCostFlow {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(F × (V + E) × log(V + E)), ただしVは頂点の数、Eは辺の数、Fは実際に流した流量
+     *     - $\mathrm{worst}\ O(F (V + E) \log(V + E))$, ただし $V$ は頂点の数、$E$ は辺の数、$F$ は実際に流した流量
      * - 注意点
      *     - 戻り値は`{flow: number[], cost: number[]}`です
      *         - `flow[0]`・`cost[0]`はともに`0`です
@@ -325,7 +325,7 @@ export class MinCostFlow {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(F × (V + E) × log(V + E)), ただしVは頂点の数、Eは辺の数、Fは実際に流した流量
+     *     - $\mathrm{worst}\ O(F (V + E) \log(V + E))$, ただし $V$ は頂点の数、$E$ は辺の数、$F$ は実際に流した流量
      * - 注意点
      *     - `slope()`や`flow()`をあわせて複数回呼んだときの挙動は未定義です
      *

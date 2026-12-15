@@ -94,23 +94,23 @@ export class Convolution {
     }
 
     /**
-     * 長さNの数列a(a_0, a_1, ..., a_{N-1})と長さMの数列b(b_0, b_1, ..., b_{M-1})から、以下を満たす長さN+M-1の数列cの各要素の値を、指定された法のもとで求めます。
-     * c_i = ∑[j = 0..i](a_j × b_{i-j}) (ただし、配列の範囲外の要素は0とみなします。)
+     * 長さ $N$ の数列 $a\ (a_0, a_1, \dots, a_{N-1})$ と長さ $M$ の数列 $b\ (b_0, b_1, \dots, b_{M-1})$ から、以下を満たす長さ $N+M-1$ の数列 $c$ の各要素の値を、指定された法のもとで求めます。
+     * $c_i = \sum_{j=0}^{i} (a_j \times b_{i-j}) \bmod p$ (ただし、配列の範囲外の要素は $0$ とみなします。)
      *
      * @summary - Compute the convolution of two sequences modulo an NTT-friendly prime.
      * @since Introduced in v2.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(n log n + log p), ただしn = N + M (各種BigInt演算は O(1) と仮定)
+     *     - $\mathrm{worst}\ O(n \log n + \log p)$, ただし $n = N + M$ (各種 `bigint` 演算は $O(1)$ と仮定)
      * - 注意点
-     *     - a, bの少なくとも一方が空配列のときは、空配列を返します
-     *     - 法`p`に指定できる値は制限されています (NTT-Friendlyな素数である必要があるため)
-     *     - 指定した法`p`によって、N+M-1の上限が変わります
-     *     - 以下に、法`p`として指定可能な値と、それらの値におけるN+M-1の上限を列挙します
-     *         - p = 998244353n  ... N + M - 1 <= 2 ** 23
-     *         - p = 167772161n  ... N + M - 1 <= 2 ** 25
-     *         - p = 3221225473n ... N + M - 1 <= 2 ** 30
+     *     - $a, b$ の少なくとも一方が空配列のときは、空配列を返します
+     *     - 法 `p` に指定できる値は制限されています (NTT-Friendlyな素数である必要があるため)
+     *     - 指定した法 `p` によって、$N+M-1$ の上限が変わります
+     *     - 以下に、法 `p` として指定可能な値と、それらの値における $N+M-1$ の上限を列挙します
+     *         - `p = 998244353n`  ... $N + M - 1 \le 2^{23}$
+     *         - `p = 167772161n`  ... $N + M - 1 \le 2^{25}$
+     *         - `p = 3221225473n` ... $N + M - 1 \le 2^{30}$
      *
      * @example
      * ```ts
@@ -120,8 +120,8 @@ export class Convolution {
      * @param a - 畳み込みを行う一方の数列
      * @param b - 畳み込みを行うもう一方の数列
      * @param p - 戻り値の法
-     * @returns - result[i] := c_i = ∑[j = 0..i](a_j × b_{i-j}) mod p
-     * @throws {RangeError} - 法`p`として指定した値の特徴に対して、aの長さ+bの長さ-1が大きすぎる場合
+     * @returns - `result[i]` $:= c_i = \sum_{j=0}^{i} (a_j \times b_{i-j}) \bmod p$
+     * @throws {RangeError} - 法 `p` として指定した値の特徴に対して、$N + M - 1$ ($a$ の長さ $+ b$ の長さ $- 1$)が大きすぎる場合
      */
     static calc(a: readonly bigint[], b: readonly bigint[], p: ConvolutionMod): bigint[] {
         const modP = new ModOps(p);

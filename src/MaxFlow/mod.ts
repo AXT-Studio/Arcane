@@ -38,7 +38,7 @@ export class MaxFlow {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点数`n`
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 `n`
      *
      * @example
      * ```ts
@@ -65,7 +65,7 @@ export class MaxFlow {
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worst O(V), ただしVは頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
      *
      * @example
      * ```ts
@@ -74,9 +74,9 @@ export class MaxFlow {
      * console.log(edgeId); // 0
      * ```
      *
-     * @param from - 辺の始点番号 (0 <= from < n)
-     * @param to - 辺の終点番号 (0 <= to < n, from == toも可)
-     * @param cap - 辺の容量 (0 <= cap, cap ∈ ℤ)
+     * @param from - 辺の始点番号 ($0 \le \mathrm{from} < n$)
+     * @param to - 辺の終点番号 ($0 \le \mathrm{to} < n$, $\mathrm{from} = \mathrm{to}$ も可)
+     * @param cap - 辺の容量 ($0 \le \mathrm{cap},\ \mathrm{cap} \in \mathbb{Z}$)
      * @returns - 何番目に追加された辺か (0-indexed, getEdgeやchangeEdgeの引数として使用される)
      */
     addEdge(from: number, to: number, cap: number): number {
@@ -108,9 +108,9 @@ export class MaxFlow {
      *
      * @remarks
      * - 時間計算量
-     *     - 一般の有向グラフ: worst O(V^2 * E), ただしVは頂点数、Eは辺数
-     *     - 辺の容量がすべて1である場合: worst O((V + E) * √E)
-     *     - 辺の容量がすべて1で、かつ多重辺がない場合: worst O((V + E) * min(cbrt(V)^2, √E))
+     *     - 一般の有向グラフ: $\mathrm{worst}\ O(V^2 E)$, ただし $V$ は頂点数、$E$ は辺数
+     *     - 辺の容量がすべて $1$ である場合: $\mathrm{worst}\ O((V + E) \sqrt{E})$
+     *     - 辺の容量がすべて $1$ で、かつ多重辺がない場合: $\mathrm{worst}\ O((V + E) \min(V^{2/3}, \sqrt{E}))$
      *
      * @example
      * ```ts
@@ -209,7 +209,7 @@ export class MaxFlow {
     }
 
     /**
-     * 頂点`i`(0 <= i < n)について、頂点`i`が、最小カットの`s`側の頂点集合に所属するかを取得します。
+     * 頂点 `i` ($0 \le i < n$) について、頂点 `i` が、最小カットの `s` 側の頂点集合に所属するかを取得します。
      * すなわち、(残余グラフにおいて)頂点`s`から頂点`i`まで(残余容量が正の辺だけを通って)到達可能かを返す配列を返します。
      *
      * @summary - Return the `s`-side reachability array for the minimum cut.
@@ -217,7 +217,7 @@ export class MaxFlow {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点数、Eは辺数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点数、$E$ は辺数
      *
      * @example
      * ```ts
@@ -233,7 +233,7 @@ export class MaxFlow {
      * ```
      *
      * @param s - 始点
-     * @returns - 頂点`i`(0 <= i < n)について、頂点`i`が、最小カットの`s`側の頂点集合に所属するかを表す配列
+     * @returns - 頂点 `i` ($0 \le i < n$) について、頂点 `i` が、最小カットの `s` 側の頂点集合に所属するかを表す配列
      */
     minCut(s: number): boolean[] {
         const isReachable = Array.from({ length: this.#v_size }, () => false);
@@ -262,7 +262,7 @@ export class MaxFlow {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -299,7 +299,7 @@ export class MaxFlow {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(E), ただしEは辺の数
+     *     - $\mathrm{worst}\ O(E)$, ただし $E$ は辺の数
      *
      * @example
      * ```ts
@@ -328,9 +328,9 @@ export class MaxFlow {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
-     *     - このメソッドは値の整合性を自動検証しません。通常は`0 <= flow <= cap`となるように値を指定してください。
+     *     - このメソッドは値の整合性を自動検証しません。通常は $0 \le \mathrm{flow} \le \mathrm{cap}$ となるように値を指定してください。
      *
      * @example
      * ```ts

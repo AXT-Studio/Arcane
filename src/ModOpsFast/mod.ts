@@ -28,15 +28,15 @@ export class ModOpsFast {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
      * const mod7 = new ModOpsFast(7);
      * ```
      *
-     * @param mod - 演算の法 (1以上2^31未満の整数)
-     * @throws {Error} - `mod`が1以上2^31未満の整数でない場合
+     * @param mod - 演算の法 ($1$ 以上 $2^{31}$ 未満の整数)
+     * @throws {Error} - `mod` が $1$ 以上 $2^{31}$ 未満の整数でない場合
      */
     constructor(mod: number) {
         if (mod <= 0 || 2 ** 31 <= mod || !Number.isInteger(mod)) {
@@ -48,12 +48,12 @@ export class ModOpsFast {
     /**
      * 引数`value`を、この演算器の法で割った余りを返します。
      *
-     * @summary - Normalize `value` into `[0, mod)`.
+     * @summary - Normalize `value` into $[0, \mathrm{mod})$.
      * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -72,14 +72,14 @@ export class ModOpsFast {
     }
 
     /**
-     * a + bを、この演算器の法で割った余りを返します。
+     * $a + b$ を、この演算器の法で割った余りを返します。
      *
-     * @summary - Compute `(a + b) mod m`.
+     * @summary - Compute $(a + b) \bmod m$.
      * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -90,7 +90,7 @@ export class ModOpsFast {
      *
      * @param a - 加算されるnumber
      * @param b - 加算されるnumber
-     * @returns - a + bをこの演算器の法で割った余り
+     * @returns - $a + b$ をこの演算器の法で割った余り
      */
     add(a: number, b: number): number {
         const x = this.normalize(a);
@@ -107,7 +107,7 @@ export class ModOpsFast {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(n), ただしnは引数の数
+     *     - $\mathrm{worst}\ O(n)$, ただし $n$ は引数の数
      *
      * @example
      * ```ts
@@ -128,14 +128,14 @@ export class ModOpsFast {
     }
 
     /**
-     * a - bを、この演算器の法で割った余りを返します。
+     * $a - b$ を、この演算器の法で割った余りを返します。
      *
-     * @summary - Compute `(a - b) mod m`.
+     * @summary - Compute $(a - b) \bmod m$.
      * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -146,7 +146,7 @@ export class ModOpsFast {
      *
      * @param a - 減算されるnumber
      * @param b - 減算するnumber
-     * @returns - a - bをこの演算器の法で割った余り
+     * @returns - $a - b$ をこの演算器の法で割った余り
      */
     sub(a: number, b: number): number {
         const x = this.normalize(a);
@@ -156,14 +156,14 @@ export class ModOpsFast {
     }
 
     /**
-     * a * bを、この演算器の法で割った余りを返します。
+     * $a \times b$ を、この演算器の法で割った余りを返します。
      *
-     * @summary - Compute `(a * b) mod m`.
+     * @summary - Compute $(a \times b) \bmod m$.
      * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -174,21 +174,21 @@ export class ModOpsFast {
      *
      * @param a - 乗算されるnumber
      * @param b - 乗算されるnumber
-     * @returns - a * bをこの演算器の法で割った余り
+     * @returns - $a \times b$ をこの演算器の法で割った余り
      */
     mul(a: number, b: number): number {
         return ModOpsFast.#wasm.mul(this.normalize(a), this.normalize(b), this.#mod);
     }
 
     /**
-     * a * b + c * dを、この演算器の法で割った余りを返します。
+     * $a \times b + c \times d$ を、この演算器の法で割った余りを返します。
      *
-     * @summary - Compute `(a * b + c * d) mod m`.
+     * @summary - Compute $(a \times b + c \times d) \bmod m$.
      * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -198,11 +198,11 @@ export class ModOpsFast {
      *  console.log(mod10.mulAdd(-1, 1, 2, -3)); // => 3
      * ```
      *
-     * @param a - 演算`a * b + c * d`のうち、`a`をnumberで
-     * @param b - 演算`a * b + c * d`のうち、`b`をnumberで
-     * @param c - 演算`a * b + c * d`のうち、`c`をnumberで
-     * @param d - 演算`a * b + c * d`のうち、`d`をnumberで
-     * @returns - a * b + c * dをこの演算器の法で割った余り
+     * @param a - 演算 $a \times b + c \times d$ のうち、`a` をnumberで
+     * @param b - 演算 $a \times b + c \times d$ のうち、`b` をnumberで
+     * @param c - 演算 $a \times b + c \times d$ のうち、`c` をnumberで
+     * @param d - 演算 $a \times b + c \times d$ のうち、`d` をnumberで
+     * @returns - $a \times b + c \times d$ をこの演算器の法で割った余り
      */
     mulAdd(a: number, b: number, c: number, d: number): number {
         return ModOpsFast.#wasm.mulAdd(
@@ -222,7 +222,7 @@ export class ModOpsFast {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(n), ただしnは引数の数
+     *     - $\mathrm{worst}\ O(n)$, ただし $n$ は引数の数
      *
      * @example
      * ```ts
@@ -243,14 +243,14 @@ export class ModOpsFast {
     }
 
     /**
-     * aのb乗を、この演算器の法で割った余りを返します。
+     * $a^b$ を、この演算器の法で割った余りを返します。
      *
-     * @summary - Compute `(a ** b) mod m`.
+     * @summary - Compute $a^b \bmod m$.
      * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log b), ただしbは指数
+     *     - $\mathrm{worst}\ O(\log b)$, ただし $b$ は指数
      *
      * @example
      * ```ts
@@ -259,9 +259,9 @@ export class ModOpsFast {
      * ```
      *
      * @param a - 累乗されるnumber
-     * @param b - 累乗するnumber (0以上2^32未満の整数)
-     * @returns - aのb乗をこの演算器の法で割った余り
-     * @throws {RangeError} - `b`が0以上2^32未満の整数でない場合
+     * @param b - 累乗するnumber ($0$ 以上 $2^{32}$ 未満の整数)
+     * @returns - $a^b$ をこの演算器の法で割った余り
+     * @throws {RangeError} - `b` が $0$ 以上 $2^{32}$ 未満の整数でない場合
      */
     pow(a: number, b: number): number {
         if (b < 0 || 2 ** 32 <= b || !Number.isSafeInteger(b)) {
@@ -271,16 +271,16 @@ export class ModOpsFast {
     }
 
     /**
-     * この演算器の法におけるaの逆元を返します。
-     * なお、法pにおけるaの逆元とは、 av≡1 (mod p) を満たす0以上p未満の唯一の整数vのことです。
-     * 1÷a≡v(mod p)と考えることもできます。
+     * この演算器の法における $a$ の逆元を返します。
+     * なお、法 $p$ における $a$ の逆元とは、$av \equiv 1 \pmod{p}$ を満たす $0$ 以上 $p$ 未満の唯一の整数 $v$ のことです。
+     * $1 \div a \equiv v \pmod{p}$ と考えることもできます。
      *
      * @summary - Compute the modular multiplicative inverse of `a`.
      * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log m), ただしmはこの演算器の法
+     *     - $\mathrm{worst}\ O(\log m)$, ただし $m$ はこの演算器の法
      *
      * @example
      * ```ts
@@ -301,16 +301,16 @@ export class ModOpsFast {
     }
 
     /**
-     * a / bを、この演算器の法で割った余りを返します。
-     * すなわち、aにbの逆元を掛けた値をこの演算器の法で割った余りを返します。
-     * なお、この演算器の法においてbの逆元が存在する(、すなわち、演算器の法とbは互いに素である)ことを前提とします。
+     * $a / b$ を、この演算器の法で割った余りを返します。
+     * すなわち、$a$ に $b$ の逆元を掛けた値をこの演算器の法で割った余りを返します。
+     * なお、この演算器の法において $b$ の逆元が存在する(、すなわち、演算器の法と $b$ は互いに素である)ことを前提とします。
      *
-     * @summary - Compute `(a / b) mod m`.
+     * @summary - Compute $(a / b) \bmod m$.
      * @since Introduced in v2.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log m), ただしmはこの演算器の法
+     *     - $\mathrm{worst}\ O(\log m)$, ただし $m$ はこの演算器の法
      *
      * @example
      * ```ts
@@ -320,7 +320,7 @@ export class ModOpsFast {
      *
      * @param a - 除算されるnumber
      * @param b - 除算するnumber
-     * @returns - a / bをこの演算器の法で割った余り
+     * @returns - $a / b$ をこの演算器の法で割った余り
      * @throws {Error} - 逆元が存在しない場合 (演算器の法とbが互いに素でない場合)
      */
     div(a: number, b: number): number {

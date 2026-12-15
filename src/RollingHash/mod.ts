@@ -18,8 +18,8 @@ const modPow = (a: number, n: number, m: number) => {
  * @since Introduced in v1.5.0
  *
  * @remarks
- * - 2整数の組(m, h)が必要で、(m, h)の選び方によってはハッシュの衝突耐性が大きく下がります。
- * - 多数の文字列を比較する場合は単独では衝突耐性が不十分であるため、そのような用途では異なる(m, h)の組を用意して2つ比較すべきです。
+ * - 2整数の組 $(m, h)$ が必要で、$(m, h)$ の選び方によってはハッシュの衝突耐性が大きく下がります。
+ * - 多数の文字列を比較する場合は単独では衝突耐性が不十分であるため、そのような用途では異なる $(m, h)$ の組を用意して2つ比較すべきです。
  */
 export class RollingHash {
     /** 1文字あたりに乗算する値 */
@@ -39,12 +39,12 @@ export class RollingHash {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log h), ただしhは法として指定した素数
+     *     - $\mathrm{worst}\ O(\log h)$, ただし $h$ は法として指定した素数
      * - 注意点
-     *     - `65535 < m < h <= 94906266`を満たす、整数`m`と素数`h`の組を指定する必要があります。
-     *     - constructor内でそれらのチェックは行われず、条件を満たさない値を指定した場合エラーなくハッシュが意味を成さなくなる点に留意してください。(`h`の上限が`94906266`なのは、実装が`(h - 1) ** 2 + (h - 1) <= Number.MAX_SAFE_INTEGER`を前提としているためです)
-     *     - 指定しなかった場合、デフォルトでは`m = 1000003, h = 94906249`が使用されます。
-     *     - 2系統目が必要で選定を行いたくない場合は`m = 999983, h = 94906247`を使用することをおすすめします。
+     *     - $65535 < m < h \le 94906266$ を満たす、整数 $m$ と素数 $h$ の組を指定する必要があります。
+     *     - constructor内でそれらのチェックは行われず、条件を満たさない値を指定した場合エラーなくハッシュが意味を成さなくなる点に留意してください。($h$ の上限が $94906266$ なのは、実装が $(h - 1)^2 + (h - 1) \le \text{MAX\_SAFE\_INTEGER}$ を前提としているためです)
+     *     - 指定しなかった場合、デフォルトでは `m = 1000003, h = 94906249` が使用されます。
+     *     - 2系統目が必要で選定を行いたくない場合は `m = 999983, h = 94906247` を使用することをおすすめします。
      *
      * @example
      * ```ts
@@ -54,8 +54,8 @@ export class RollingHash {
      * console.log(rh2.hashOf("abcde")); // (0以上94906247未満の値がログ出力される)
      * ```
      *
-     * @param [m] - 65536以上h未満の整数
-     * @param [h] - m+1以上94906266以下の素数
+     * @param [m] - $65536$ 以上 $h$ 未満の整数
+     * @param [h] - $m + 1$ 以上 $94906266$ 以下の素数
      */
     constructor(m: number = 1000003, h: number = 94906249) {
         this.#m = m;
@@ -73,14 +73,14 @@ export class RollingHash {
 
     /**
      * 文字列のハッシュ値を計算します。
-     * なお、空文字列のハッシュ値は(m, h)にかかわらず`0`です。
+     * なお、空文字列のハッシュ値は $(m, h)$ にかかわらず `0` です。
      *
      * @summary - Compute the rolling hash of a string.
      * @since Introduced in v1.5.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|s|), ただし|s|はsの長さ
+     *     - $\mathrm{worst}\ O(|s|)$, ただし $|s|$ は $s$ の長さ
      *
      * @example
      * ```ts
@@ -107,7 +107,7 @@ export class RollingHash {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -133,9 +133,9 @@ export class RollingHash {
      *
      * @remarks
      * - 時間計算量
-     *     - 計算結果のキャッシュがまだない場合: worst O(currentLength), ただしcurrentLengthは足す前の文字列の長さ
-     *     - 計算結果のキャッシュが既にある場合: worst O(1)
-     *     - Q回の操作する場合の全体の計算量: worst O(Q + max(currentLength)), ただしmax(currentLength)は足す前の文字列の長さの最大値
+     *     - 計算結果のキャッシュがまだない場合: $\mathrm{worst}\ O(\mathrm{currentLength})$, ただし $\mathrm{currentLength}$ は足す前の文字列の長さ
+     *     - 計算結果のキャッシュが既にある場合: $\mathrm{worst}\ O(1)$
+     *     - $Q$ 回操作する場合の全体の計算量: $\mathrm{worst}\ O(Q + \max(\mathrm{currentLength}))$, ただし $\max(\mathrm{currentLength})$ は足す前の文字列の長さの最大値
      *
      * @example
      * ```ts
@@ -162,7 +162,7 @@ export class RollingHash {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -189,9 +189,9 @@ export class RollingHash {
      *
      * @remarks
      * - 時間計算量
-     *     - 計算結果のキャッシュがまだない場合: worst O(currentLength), ただしcurrentLengthは足す前の文字列の長さ
-     *     - 計算結果のキャッシュが既にある場合: worst O(1)
-     *     - Q回の操作する場合の全体の計算量: worst O(Q + max(currentLength)), ただしmax(currentLength)は足す前の文字列の長さの最大値
+     *     - 計算結果のキャッシュがまだない場合: $\mathrm{worst}\ O(\mathrm{currentLength})$, ただし $\mathrm{currentLength}$ は消す前の文字列の長さ
+     *     - 計算結果のキャッシュが既にある場合: $\mathrm{worst}\ O(1)$
+     *     - $Q$ 回操作する場合の全体の計算量: $\mathrm{worst}\ O(Q + \max(\mathrm{currentLength}))$, ただし $\max(\mathrm{currentLength})$ は消す前の文字列の長さの最大値
      *
      * @example
      * ```ts
@@ -218,8 +218,8 @@ export class RollingHash {
      *
      * @remarks
      * - 時間計算量
-     *     - 計算結果のキャッシュがまだない場合: worst O(lenB), ただしlenBは末尾側の文字列の長さ
-     *     - 計算結果のキャッシュが既にある場合: worst O(1)
+     *     - 計算結果のキャッシュがまだない場合: $\mathrm{worst}\ O(\mathrm{lenB})$, ただし $\mathrm{lenB}$ は末尾側の文字列の長さ
+     *     - 計算結果のキャッシュが既にある場合: $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts

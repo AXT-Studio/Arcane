@@ -63,7 +63,7 @@ export class Treap<K, V> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -216,7 +216,7 @@ export class Treap<K, V> {
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -253,7 +253,7 @@ export class Treap<K, V> {
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -283,7 +283,7 @@ export class Treap<K, V> {
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -312,7 +312,7 @@ export class Treap<K, V> {
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -371,7 +371,7 @@ export class Treap<K, V> {
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -423,7 +423,7 @@ export class Treap<K, V> {
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -472,7 +472,7 @@ export class Treap<K, V> {
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      * - 注意点
      *     - kは0以上である必要があり、これを満たさない場合は例外がスローされます。
      *     - kがTreap内の要素数以上の場合は`undefined`を返します。
@@ -519,12 +519,12 @@ export class Treap<K, V> {
     /**
      * このTreap内にある、キーがkey(未満|以下|以上|超過)の要素の数を取得します。
      *
-     * @summary - Count elements whose keys are `<`, `<=`, `>`, and `>=` `key`.
+     * @summary - Count elements whose keys are $<$, $\le$, $>$, and $\ge$ `key`.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -596,7 +596,7 @@ export class Treap<K, V> {
      *
      * @remarks
      * - 時間計算量
-     *     - 全要素の反復: expedted O(N log N), worst O(N^2), ただしNは要素数 (※yieldの再帰呼び出しのコスト)
+     *     - 全要素の反復: $\mathrm{expected}\ O(N \log N)$, $\mathrm{worst}\ O(N^2)$, ただし $N$ は要素数 (※yieldの再帰呼び出しのコスト)
      * - 注意点
      *     - イテレーターは、Treap内の要素をキーの昇順で列挙します。
      *     - イテレーターは、Treap内の要素を{ key, value }の形でyieldします。
@@ -648,7 +648,7 @@ export class Treap<K, V> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts

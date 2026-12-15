@@ -30,7 +30,7 @@ export class ModOps {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -49,12 +49,12 @@ export class ModOps {
     /**
      * 引数`value`を、この演算器の法で割った余りを返します。
      *
-     * @summary - Normalize `value` into `[0, mod)`.
+     * @summary - Normalize `value` into $[0, \mathrm{mod})$.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -72,14 +72,14 @@ export class ModOps {
     }
 
     /**
-     * a + bを、この演算器の法で割った余りを返します。
+     * $a + b$ を、この演算器の法で割った余りを返します。
      *
-     * @summary - Compute `(a + b) mod m`.
+     * @summary - Compute $(a + b) \bmod m$.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -90,7 +90,7 @@ export class ModOps {
      *
      * @param a - 加算されるbigint
      * @param b - 加算されるbigint
-     * @returns - a + bをこの演算器の法で割った余り
+     * @returns - $a + b$ をこの演算器の法で割った余り
      */
     add(a: bigint, b: bigint): bigint {
         return this.normalize(a + b);
@@ -104,7 +104,7 @@ export class ModOps {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(n), ただしnは引数の数で、bigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(n)$, ただし $n$ は引数の数で、`bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -125,14 +125,14 @@ export class ModOps {
     }
 
     /**
-     * a - bを、この演算器の法で割った余りを返します。
+     * $a - b$ を、この演算器の法で割った余りを返します。
      *
-     * @summary - Compute `(a - b) mod m`.
+     * @summary - Compute $(a - b) \bmod m$.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -143,21 +143,21 @@ export class ModOps {
      *
      * @param a - 減算されるbigint
      * @param b - 減算するbigint
-     * @returns - a - bをこの演算器の法で割った余り
+     * @returns - $a - b$ をこの演算器の法で割った余り
      */
     sub(a: bigint, b: bigint): bigint {
         return this.normalize(a - b);
     }
 
     /**
-     * a * bを、この演算器の法で割った余りを返します。
+     * $a \times b$ を、この演算器の法で割った余りを返します。
      *
-     * @summary - Compute `(a * b) mod m`.
+     * @summary - Compute $(a \times b) \bmod m$.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(1)$, ただし `bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -168,7 +168,7 @@ export class ModOps {
      *
      * @param a - 乗算されるbigint
      * @param b - 乗算されるbigint
-     * @returns - a * bをこの演算器の法で割った余り
+     * @returns - $a \times b$ をこの演算器の法で割った余り
      */
     mul(a: bigint, b: bigint): bigint {
         return this.normalize(a * b);
@@ -182,7 +182,7 @@ export class ModOps {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(n), ただしnは引数の数で、bigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(n)$, ただし $n$ は引数の数で、`bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -203,14 +203,14 @@ export class ModOps {
     }
 
     /**
-     * aのb乗を、この演算器の法で割った余りを返します。
+     * $a^b$ を、この演算器の法で割った余りを返します。
      *
-     * @summary - Compute `(a ** b) mod m`.
+     * @summary - Compute $a^b \bmod m$.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log b), ただしbは指数で、bigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(\log b)$, ただし $b$ は指数で、`bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -220,7 +220,7 @@ export class ModOps {
      *
      * @param a - 累乗されるbigint
      * @param b - 累乗するbigint (非負整数でなければならない)
-     * @returns - aのb乗をこの演算器の法で割った余り
+     * @returns - $a^b$ をこの演算器の法で割った余り
      * @throws {RangeError} - `b`が負の整数である場合
      */
     pow(a: bigint, b: bigint): bigint {
@@ -244,16 +244,16 @@ export class ModOps {
     }
 
     /**
-     * この演算器の法におけるaの逆元を返します。
-     * なお、法pにおけるaの逆元とは、 av≡1 (mod p) を満たす0以上p未満の唯一の整数vのことです。
-     * 1÷a≡v(mod p)と考えることもできます。
+     * この演算器の法における $a$ の逆元を返します。
+     * なお、法 $p$ における $a$ の逆元とは、$av \equiv 1 \pmod{p}$ を満たす $0$ 以上 $p$ 未満の唯一の整数 $v$ のことです。
+     * $1 \div a \equiv v \pmod{p}$ と考えることもできます。
      *
      * @summary - Compute the modular multiplicative inverse of `a`.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log m), ただしmはこの演算器の法で、bigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(\log m)$, ただし $m$ はこの演算器の法で、`bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -270,15 +270,15 @@ export class ModOps {
     }
 
     /**
-     * a / bを、この演算器の法で割った余りを返します。
-     * すなわち、aにbの逆元を掛けた値をこの演算器の法で割った余りを返します。
+     * $a / b$ を、この演算器の法で割った余りを返します。
+     * すなわち、$a$ に $b$ の逆元を掛けた値をこの演算器の法で割った余りを返します。
      *
-     * @summary - Compute `(a / b) mod m`.
+     * @summary - Compute $(a / b) \bmod m$.
      * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log m), ただしmはこの演算器の法で、bigintに対する演算が O(1) であると仮定した場合
+     *     - $\mathrm{worst}\ O(\log m)$, ただし $m$ はこの演算器の法で、`bigint` に対する演算が $O(1)$ であると仮定した場合
      *
      * @example
      * ```ts
@@ -288,7 +288,7 @@ export class ModOps {
      *
      * @param a - 除算されるbigint
      * @param b - 除算するbigint (逆元が存在することが前提)
-     * @returns - a / bをこの演算器の法で割った余り
+     * @returns - $a / b$ をこの演算器の法で割った余り
      * @throws {Error} - bの逆元が存在しない場合 (つまり、bとこの演算器の法が互いに素でない場合)
      */
     div(a: bigint, b: bigint): bigint {
