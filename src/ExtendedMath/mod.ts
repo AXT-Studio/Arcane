@@ -4,20 +4,30 @@
 
 /**
  * 数学的な関数のうち、JavaScript標準の`Math`にないものを提供するユーティリティクラスです。
- * - number: 最大公約数・最小公倍数・約数列挙・popcount(下位32bit)
- * - bigint: 最大公約数・最小公倍数・拡張ユークリッドの互除法・min, max, abs, sign, div・整数平方根
- * - bigint: 冪乗mod・逆元・中国剰余定理(CRT)・床関数和(floorSum)
- * - ミラー-ラビン素数判定法
  *
- * @since 1.0.0
+ * @summary - Extended mathematical utility functions.
+ * @since - Introduced in v1.0.0
+ *
+ * @remarks
+ * - 収録内容を以下にまとめます
+ *     - number: 最大公約数・最小公倍数・約数列挙・popcount(下位32bit)
+ *     - bigint: 最大公約数・最小公倍数・拡張ユークリッドの互除法・min, max, abs, sign, div・整数平方根
+ *     - bigint: 冪乗mod・逆元・中国剰余定理(CRT)・床関数和(floorSum)
+ *     - ミラー-ラビン素数判定法
  */
 export class ExtendedMath {
     /**
      * 2つの整数の最大公約数を求めます。
-     * ただし、gcd(0, 0) = 0、gcd(a, 0) = gcd(0, a) = |a| とします。
-     * a, bにInfinity, NaNなどを代入したときの戻り値は未定義です。
      *
-     * 時間計算量: 最悪 O(log(min(|a|, |b|)))
+     * @summary - Compute the greatest common divisor (GCD) of two integers.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log min(|a|, |b|)), ただし|n|はnの絶対値
+     * - 注意点
+     *     - gcd(0, 0) = 0、gcd(a, 0) = gcd(0, a) = |a| とします
+     *     - a, bにInfinity, NaNなどを代入したときの挙動は未定義です
      *
      * @example number型の場合
      * ```ts
@@ -32,7 +42,7 @@ export class ExtendedMath {
      * @template T - 引数と返り値の型。numberまたはbigint。
      * @param a - 1つ目の整数。
      * @param b - 2つ目の整数。
-     * @returns aとbの最大公約数。引数と同じ型で返されます。
+     * @returns - aとbの最大公約数。引数と同じ型で返されます。
      */
     static gcd<T extends number | bigint>(this: void, a: T, b: T): T {
         while (b) {
@@ -45,9 +55,16 @@ export class ExtendedMath {
 
     /**
      * 2つの整数の最小公倍数を求めます。
-     * なお、lcm(0, 0) = 0、lcm(a, 0) = lcm(0, a) = 0 とします。
      *
-     * 時間計算量: 最悪 O(log(min(|a|, |b|))) （gcdの計算に依存）
+     * @summary - Compute the least common multiple (LCM) of two integers.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log min(|a|, |b|)), ただし|n|はnの絶対値
+     * - 注意点
+     *     - lcm(0, 0) = 0、lcm(a, 0) = lcm(0, a) = 0 とします
+     *     - 計算量は{@link ExtendedMath.gcd}に依存します
      *
      * @example number型の場合
      * ```ts
@@ -62,7 +79,7 @@ export class ExtendedMath {
      * @template T - 引数と返り値の型。numberまたはbigint。
      * @param a - 1つ目の整数。
      * @param b - 2つ目の整数。
-     * @returns aとbの最小公倍数。引数と同じ型で返されます。
+     * @returns - aとbの最小公倍数。引数と同じ型で返されます。
      */
     static lcm<T extends number | bigint>(this: void, a: T, b: T): T {
         if (a === 0 || b === 0 || a === 0n || b === 0n) {
@@ -72,10 +89,16 @@ export class ExtendedMath {
     }
 
     /**
-     * 非負整数a, bについて、ax + by = g を満たす整数x, yを求めます。
-     * なお、ここで g = gcd(a, b) とし、a = b = 0 のときは g = 0 とします。
+     * 非負整数a, bについて、ax + by = gcd(a, b) を満たす整数x, yを求めます。
      *
-     * 時間計算量: O(log(min(a, b)))
+     * @summary - Compute `g = gcd(a, b)` and integers `x, y` satisfying `ax + by = g`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log min(a, b))
+     * - 注意点
+     *     - gcd(0, 0) = 0とします
      *
      * @example
      * ```ts
@@ -89,7 +112,7 @@ export class ExtendedMath {
      *
      * @param a - 非負整数a
      * @param b - 非負整数b
-     * @returns [g, x, y] - gはaとbの最大公約数、xとyはax + by = gを満たす整数
+     * @returns - [g, x, y]: gはaとbの最大公約数、xとyはax + by = gを満たす整数
      */
     static extendedGCD(a: bigint, b: bigint): [g: bigint, x: bigint, y: bigint] {
         let r0 = a;
@@ -119,9 +142,15 @@ export class ExtendedMath {
 
     /**
      * 整数`n`の正の約数を列挙します。
-     * ただし、`n === 1`なら`[1]`、`n < 1`なら`[]`を返します。
      *
-     * 時間計算量: O(√n)
+     * @summary - List all positive divisors of an integer in ascending order.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(√n)
+     * - 注意点
+     *     - `n === 1`なら`[1]`、`n < 1`なら`[]`を返します。
      *
      * @example
      * ```ts
@@ -132,7 +161,7 @@ export class ExtendedMath {
      * ```
      *
      * @param n - 対象の整数
-     * @returns 正の約数を昇順で列挙した配列
+     * @returns - 正の約数を昇順で列挙した配列
      */
     static getDivisors(n: number): number[] {
         if (n < 1) return [];
@@ -160,8 +189,15 @@ export class ExtendedMath {
     /**
      * 整数`n`の整数平方根を求めます。すなわち、`x ** 2 <= n < (x + 1) ** 2`を満たす唯一の整数`x`を返します。
      *
-     * 時間計算量: nが2^104未満の場合はO(1)、それ以上の場合はO(M(log_2(n)))
-     * ここで M(k) はkビット整数の乗算の時間計算量で、これは実行エンジンに依存します。一般に M(k) は O(k^(log_2(3))) もしくは O(k log k log log k) となります。
+     * @summary - Compute the integer square root of a non-negative `bigint`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - nが2^104未満の場合: worst O(1)
+     *     - nが2^104以上の場合: worst O(M(log_2 n) log log n), ただし M(k) はkビット整数の乗算の時間計算量
+     * - 注意点
+     *     - M(k) は実行エンジンに依存します。一般に M(k) は O(k^(log_2(3))) もしくは O(k log k log log k) となります。
      *
      * @example
      * ```ts
@@ -171,8 +207,8 @@ export class ExtendedMath {
      * ```
      *
      * @param n - 対象の整数 (n >= 0)
-     * @returns nの整数平方根
-     * @throws {RangeError} nが負の数の場合
+     * @returns - nの整数平方根
+     * @throws {RangeError} - nが負の数の場合
      */
     static isqrt(this: void, n: bigint): bigint {
         // nが負の数の場合はエラー
@@ -205,12 +241,16 @@ export class ExtendedMath {
     /**
      * 整数`n`の整数立方根を求めます。すなわち、`x ** 3 <= n < (x + 1) ** 3`を満たす唯一の整数`x`を返します。
      *
-     * 時間計算量: nが2^40未満の場合はO(1)、それ以上の場合はO(M(log_2(n)))
-     * ここで M(k) はkビット整数の乗算の時間計算量で、これは実行エンジンに依存します。一般に M(k) は O(k^(log_2(3))) もしくは O(k log k log log k) となります。
+     * @summary - Compute the integer cube root of a non-negative `bigint`.
+     * @since - Introduced in v1.9.0
      *
      * @remarks
-     * `0n <= n < 2n**40n`では`Math.cbrt()`に計算を委譲します。`Math.cbrt()`の精度が十分でない実行環境では不正確な値が返される可能性がある点に注意してください。
-     * (DenoとBunで問題ないことはこちらで全列挙して確認してあります。)
+     * - 時間計算量
+     *     - nが2^40未満の場合: worst O(1)
+     *     - nが2^40以上の場合: worst O(M(log_2 n) log log n), ただし M(k) はkビット整数の乗算の時間計算量
+     * - 注意点
+     *     - M(k) は実行エンジンに依存します。一般に M(k) は O(k^(log_2(3))) もしくは O(k log k log log k) となります。
+     *     - `0n <= n < 2n**40n`では`Math.cbrt()`に計算を委譲します。`Math.cbrt()`の精度が十分でない実行環境では不正確な値が返される可能性がある点に注意してください。(DenoとBunで問題ないことはこちらで全列挙して確認してあります。)
      *
      * @example
      * ```ts
@@ -220,10 +260,8 @@ export class ExtendedMath {
      * ```
      *
      * @param n - 対象の整数 (n >= 0)
-     * @returns nの整数立方根
-     * @throws {RangeError} nが負の数の場合
-     *
-     * @since 1.9.0
+     * @returns - nの整数立方根
+     * @throws {RangeError} - nが負の数の場合
      */
     static icbrt(this: void, n: bigint): bigint {
         // nが負の数の場合はエラー
@@ -256,8 +294,12 @@ export class ExtendedMath {
     /**
      * 整数`a`, 非負整数`n`, 正整数`m`について、`a`の`n`乗を`m`で割った余り(`(a ** n) % m`)を求めます。
      *
-     * 時間計算量: O(log n)
-     * (ただし、剰余、余剰演算の時間計算量はO(1)と仮定)
+     * @summary - Compute `(a ** n) % m` using binary exponentiation.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log n) (ただし、乗算、剰余演算の時間計算量は O(1) と仮定)
      *
      * @example
      * ```ts
@@ -267,8 +309,8 @@ export class ExtendedMath {
      * @param a - 底 (整数)
      * @param n - 指数 (非負整数)
      * @param m - 法 (正整数)
-     * @returns aのn乗をmで割った余り
-     * @throws {RangeError} nが負の数である場合、またはmが正の整数でない場合
+     * @returns - aのn乗をmで割った余り
+     * @throws {RangeError} - nが負の数である場合、またはmが正の整数でない場合
      */
     static modPow(a: bigint, n: bigint, m: bigint): bigint {
         // エラーハンドリング
@@ -297,9 +339,15 @@ export class ExtendedMath {
     /**
      * 法をmとする合同算術におけるaのモジュラ逆数(乗法の逆元)を返します。
      * すなわち、av ≡ 1 (mod m)となる0以上m未満の唯一の整数vを返します。
-     * (ただし、gcd(a, m) ≠ 1のとき逆元は存在せず、このときは例外を発生させます。)
      *
-     * 時間計算量: O(log m)
+     * @summary - Compute the modular multiplicative inverse of `a` modulo `m`.
+     * @since - Introduced in v1.6.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log m)
+     * - 注意点
+     *     - gcd(a, m) ≠ 1のとき逆元は存在せず、このときは例外を発生させます。
      *
      * @example
      * ```ts
@@ -311,10 +359,8 @@ export class ExtendedMath {
      *
      * @param a - 逆元を求めたい整数
      * @param m - 法 (1以上)
-     * @returns 法をmとする合同算術におけるaのモジュラ逆数(乗法の逆元)。0以上m未満の整数
+     * @returns - 法をmとする合同算術におけるaのモジュラ逆数(乗法の逆元)。0以上m未満の整数
      * @throws {Error} - aとmが互いに素でない(つまり、逆元が存在しない)か、mが1未満である場合
-     *
-     * @since 1.6.0
      */
     static modInv(a: bigint, m: bigint): bigint {
         if (m < 1n) {
@@ -334,16 +380,19 @@ export class ExtendedMath {
     /**
      * `n`が素数であるかを、ミラー・ラビン素数判定法により判定します。
      *
-     * > [!IMPORTANT]
-     * > このメソッドは確率的アルゴリズムです。
-     * > - `false`が返された場合`n`は確実に合成数です。
-     * > - `true`が返された場合`n`は素数である可能性がありますが、確実ではありません。
-     * >     - ただし、`n < 2^64`の範囲で、かつ`bases`を省略した場合において、`true`が返されたときは`n`は確実に素数です。
+     * @summary - Test whether `n` is probably prime using the Miller-Rabin primality test.
+     * @since - Introduced in v1.0.0
      *
-     * 時間計算量: O(b * log(n) * M(log_2(n)))
-     * ここで、bは`bases`の長さ、M(k)はkビット整数の乗算の時間計算量です。
-     * bは`bases`を省略した場合固定で7で、この場合時間計算量はO(log(n) * M(log_2(n)))となります。
-     * M(k)は実行エンジンに依存しますが、一般にO(k^(log_2(3)))もしくはO(k log k log log k)となります。
+     * @remarks
+     * - 時間計算量
+     *     - worst O(b * log(n) * M(log_2(n))), ただしbは`bases`の長さ、M(k)はkビット整数の乗算の時間計算量
+     *     - bは`bases`を省略した場合固定で7で、この場合時間計算量は worst O(log(n) * M(log_2(n)))
+     * - 注意点
+     *     - M(k)は実行エンジンに依存しますが、一般に O(k^(log_2(3))) もしくは O(k log k log log k) となります。
+     *     - このメソッドは確率的アルゴリズムです。
+     *         - `false`が返された場合`n`は確実に合成数です。
+     *         - `true`が返された場合`n`は素数である可能性がありますが、確実ではありません。
+     *         - ただし、`n < 2^64`の範囲で、かつ`bases`を省略した場合において、`true`が返されたときは`n`は確実に素数です。
      *
      * @example basesを省略した場合（n < 2^64なら決定的）
      * ```ts
@@ -359,7 +408,7 @@ export class ExtendedMath {
      *
      * @param n - 判定する整数 (2以上)
      * @param [bases] - 判定に使用する基数の配列 (省略時は2^64未満で決定的になるよう選定)
-     * @returns  - 素数でなければfalse、素数かもしれなければtrue (bases省略時、n<2^64なら決定的)
+     * @returns - 素数でなければfalse、素数かもしれなければtrue (bases省略時、n<2^64なら決定的)
      */
     static isProbablyPrime(n: bigint, bases?: bigint[]): boolean {
         // エラーハンドリング
@@ -407,10 +456,15 @@ export class ExtendedMath {
 
     /**
      * 符号なし32bit整数`n`における立っているビットの数(popcount)を返します。
-     * なお、nが整数でない場合、`0`未満の場合、`2**32`以上の場合の動作は未定義です。
-     * (エラーを吐かず、多くの場合で誤った値を返します。この関数を使用する際は入力値が`0`以上`2**32`未満の整数であることを確認してください。)
      *
-     * 時間計算量: O(1)
+     * @summary - Count the number of set bits in an unsigned 32-bit integer.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
+     * - 注意点
+     *     - nが整数でない場合、`0`未満の場合、`2**32`以上の場合の動作は未定義です。(エラーを吐かず、多くの場合で誤った値を返します。この関数を使用する際は入力値が`0`以上`2**32`未満の整数であることを確認してください。)
      *
      * @example
      * ```ts
@@ -419,7 +473,7 @@ export class ExtendedMath {
      * ```
      *
      * @param n - 対象の整数 (`0`以上`2**32`未満)
-     * @returns nにおける立っているビットの数
+     * @returns - nにおける立っているビットの数
      */
     static popcount32(this: void, n: number): number {
         n = n - ((n >>> 1) & 0x55555555);
@@ -430,7 +484,12 @@ export class ExtendedMath {
     /**
      * 1つ以上のbigintを受け取り、そのうち最大のものを返します。
      *
-     * 時間計算量: O(n) (nは引数の個数)
+     * @summary - Return the maximum value among one or more `bigint` values.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(n), ただしnは引数の個数で、bigintに対する演算がO(1)であることを仮定した場合
      *
      * @example
      * ```ts
@@ -439,7 +498,7 @@ export class ExtendedMath {
      *
      * @param first - 1つ目のbigint
      * @param rest - 2つ目以降のbigint
-     * @returns 最大のbigint
+     * @returns - 最大のbigint
      */
     static maxBigint(first: bigint, ...rest: bigint[]): bigint {
         let max = first;
@@ -454,15 +513,21 @@ export class ExtendedMath {
     /**
      * 1つ以上のbigintを受け取り、そのうち最小のものを返します。
      *
-     * 時間計算量: O(n) (nは引数の個数)
+     * @summary - Return the minimum value among one or more `bigint` values.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(n), ただしnは引数の個数で、bigintに対する演算がO(1)であることを仮定した場合
      *
      * @example
      * ```ts
      * ExtendedMath.minBigint(1n, 2n, 3n) // => 1n
      * ```
+     *
      * @param first - 1つ目のbigint
      * @param rest - 2つ目以降のbigint
-     * @returns 最小のbigint
+     * @returns - 最小のbigint
      */
     static minBigint(first: bigint, ...rest: bigint[]): bigint {
         let min = first;
@@ -477,15 +542,21 @@ export class ExtendedMath {
     /**
      * bigintを受け取り、その絶対値を返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Return the absolute value of a `bigint`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1), ただしbigintに対する演算がO(1)であることを仮定した場合
      *
      * @example
      * ```ts
      * ExtendedMath.absBigint(1n) // => 1n
      * ExtendedMath.absBigint(-7n) // => 7n
      * ```
+     *
      * @param n - 対象のbigint
-     * @returns nの絶対値
+     * @returns - nの絶対値
      */
     static absBigint(this: void, n: bigint): bigint {
         return n < 0n ? -n : n;
@@ -494,15 +565,21 @@ export class ExtendedMath {
     /**
      * bigintを受け取り、その符号を返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Return the sign of a `bigint` (`-1n`, `0n`, or `1n`).
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1), ただしbigintに対する演算がO(1)であることを仮定した場合
      *
      * @example
      * ```ts
      * ExtendedMath.signBigint(1n) // => 1n
      * ExtendedMath.signBigint(-7n) // => -1n
      * ```
+     *
      * @param n - 対象のbigint
-     * @returns nの符号
+     * @returns - nの符号
      */
     static signBigint(this: void, n: bigint): 0n | 1n | -1n {
         return n === 0n ? 0n : n < 0n ? -1n : 1n;
@@ -511,11 +588,16 @@ export class ExtendedMath {
     /**
      * 整数aと正整数mについて、a = qm + r (0 ≦ r < m)を満たす整数q(商)を求めます。この値は除法の原理により一意に定まります。
      *
-     * - ECMAScript標準のDivision演算子`/`でbigint同士の計算を行った場合と異なり、常に非負の数(0以上m未満)を返します
-     * - 言い換えると「a÷m (1未満の端数は負の無限大方向に丸め)」です。numberでは単にそのように書けば同じ事ができることに留意してください
-     * - 剰余`r`が必要な場合は、このメソッドの戻り値を`q`として`a - qm`で得ることができます
+     * @summary - Compute the floored quotient of dividing `bigint` `a` by positive `m`.
+     * @since - Introduced in v1.6.0
      *
-     * 時間計算量: O(1) (※各種演算をO(1)と仮定した場合。内部では除算・剰余・条件(三項)・加算を1回ずつ行う。)
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1), ただしbigintに対する各種演算をO(1)と仮定した場合。内部では除算・剰余・条件(三項)・加算を1回ずつ行う。
+     * - 注意点
+     *     - ECMAScript標準のDivision演算子`/`でbigint同士の計算を行った場合と異なり、剰余が常に非負の数(0以上m未満)になるように商を返します
+     *     - 言い換えると「a÷m (1未満の端数は負の無限大方向に丸め)」です。numberでは単にそのように書けば同じ事ができることに留意してください
+     *     - 剰余`r`が必要な場合は、このメソッドの戻り値を`q`として`a - qm`で得ることができます
      *
      * @example
      * ```ts
@@ -528,10 +610,8 @@ export class ExtendedMath {
      *
      * @param a - 割られる数 (a/m, 整数)
      * @param m - 割る数 (a/m, 正整数)
-     * @returns a/mの商
+     * @returns - a/mの商
      * @throws {RangeError} - m <= 0n の場合
-     *
-     * @since 1.6.0
      */
     static divBigint(a: bigint, m: bigint): bigint {
         // エラーハンドリング
@@ -545,7 +625,12 @@ export class ExtendedMath {
      * ソート済みの数列に対して、中央値を返します。
      * 空配列に対してはNaNを返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Return the median of a sorted sequence of numbers.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -556,7 +641,7 @@ export class ExtendedMath {
      * ```
      *
      * @param sequence - ソート済みの数列
-     * @returns 中央値
+     * @returns - 中央値
      */
     static medianOfSorted(sequence: Readonly<ArrayLike<number>>): number {
         if (sequence.length <= 0 || !Number.isSafeInteger(sequence.length)) {
@@ -574,9 +659,15 @@ export class ExtendedMath {
     /**
      * 非負整数`n`・正整数`m`・整数`a`・整数`b`に対して、「∑[i = 0..n-1]floor((ai + b) / m)」を計算します。なお、floor()は「負の無限大方向への整数丸め」です。
      * 幾何学的には「直線 y=(ax+b)/m の下にある格子点の数え上げ」に相当します。
-     * O(log m)回程度の再帰呼び出しを行うため、`m`に非常に大きな値を指定する場合はランタイム等のコールスタックサイズ制限に注意してください。
      *
-     * 時間計算量: O(log m)
+     * @summary - Compute `∑[i = 0..n-1]floor((ai + b) / m)`.
+     * @since - Introduced in v1.6.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log m), ただしbigintに対する各種演算をO(1)と仮定した場合。
+     * - 注意点
+     *     - O(log m) 回程度の再帰呼び出しを行うため、`m`に非常に大きな値を指定する場合はランタイム等のコールスタックサイズ制限に注意してください。
      *
      * @example
      * ```ts
@@ -587,10 +678,8 @@ export class ExtendedMath {
      * @param m - 直線の分母 (∑[i = 0..n-1]floor((ai + b) / m))
      * @param a - 直線の傾き (∑[i = 0..n-1]floor((ai + b) / m))
      * @param b - 直線の切片 (∑[i = 0..n-1]floor((ai + b) / m))
-     * @returns ∑[i = 0..n-1]floor((ai + b) / m)。幾何学的には「直線 y=(ax+b)/m の下にある格子点の数え上げ」に相当。
-     * @throws {Error} 環境と`m`の大きさによってはコールスタックサイズ制限に触れる可能性あり(Uncaught RangeError: Maximum call stack size exceeded)
-     *
-     * @since 1.6.0
+     * @returns - ∑[i = 0..n-1]floor((ai + b) / m)。幾何学的には「直線 y=(ax+b)/m の下にある格子点の数え上げ」に相当。
+     * @throws {Error} - 環境と`m`の大きさによってはコールスタックサイズ制限に触れる可能性あり(Uncaught RangeError: Maximum call stack size exceeded)
      */
     static floorSum(n: bigint, m: bigint, a: bigint, b: bigint): bigint {
         const q = ExtendedMath.divBigint(a, m);
@@ -611,10 +700,16 @@ export class ExtendedMath {
     /**
      * 中国剰余定理を用いて、連立合同式を合体します。
      * k元連立合同式x≡a_i(mod n_i) (0≦i<k)を満たすxは0以上lcm(n_0, n_1, ...)未満の範囲にただ一つ存在します。
-     * (ただし、"法が同じでa_iが異なる"のような自明な例外を除きます。)
      * それを踏まえて、k元連立合同式のaとmをすべて受け取り、xとlcm(n_0, n_1, ...)を返します。
      *
-     * 時間計算量: O(|n| log lcm(n))
+     * @summary - Solve a system of congruences using the Chinese Remainder Theorem.
+     * @since - Introduced in v1.6.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(|n| log lcm(n)), ただしbigintに対する各種演算をO(1)と仮定した場合。
+     * - 注意点
+     *     - "法が同じでa_iが異なる"のような自明な例外を除きます。
      *
      * @example
      * ```ts
@@ -627,10 +722,8 @@ export class ExtendedMath {
      *
      * @param a - a[i]は、条件として与えるk元連立合同式x≡a_i(mod n_i)のa_i
      * @param n - n[i]は、条件として与えるk元連立合同式x≡a_i(mod n_i)のn_i
-     * @returns [x, l]で、x+lt(tは整数)がすべての合同式を満たすとを示す。解なしの場合は[0n, 0n]。
+     * @returns - [x, l]で、x+lt(tは整数)がすべての合同式を満たすとを示す。解なしの場合は[0n, 0n]。
      * @throws {Error} - aとnの長さが一致しないか、nに1未満の値が含まれている場合
-     *
-     * @since 1.6.0
      */
     static crt(a: readonly bigint[], n: readonly bigint[]): [x: bigint, l: bigint] {
         if (a.length !== n.length) {
