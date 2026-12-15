@@ -60,6 +60,7 @@ export default defineConfig({
                     entryPoints: ["../src/mod.ts"],
                     tsconfig: "./tsconfig.typedoc.json",
                     output: "api",
+                    watch: process.argv.includes("dev"),
                     sidebar: {
                         label: "API Reference",
                         collapsed: true,
