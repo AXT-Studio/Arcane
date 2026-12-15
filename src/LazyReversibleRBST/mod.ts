@@ -59,44 +59,47 @@ class RBSTNode<S, F> {
 
 /**
  * 遅延伝搬反転可能乱択平衡二分木です。
- * 長さNの配列に対して、思いつく限り大体の操作を期待O(log N)で行うことができます。
+ * 長さNの配列に対して、思いつく限り大体の操作を期待 O(log N) で行うことができます。
  *
- * ただし、以下を定義できる必要があります。
- * - 定義するもの
- *     - `S`: 配列の要素の型
- *     - `op`: 集合`S`上の二項演算(op: S × S → S)
- *     - `e`: `op`の単位元となる`S`型の値
- *     - `F`: 作用を行う関数`mapping`がパラメーターとして求める情報の型
- *     - `mapping`: 要素(`S`型)と作用のパラメーター(`F`型)を受け取り、作用適用後の要素(`S`型)を返す関数
- *         - 第3引数として当該要素の担当区間の長さ`len`を受け取ることができます(不要なら受け取らなくてもOK)
- *     - `id`: `mapping`において、"要素を変更しない"ことを表す作用のパラメーター
- *     - `composition`: 2つの作用のパラメーター(`F`型)を1つの作用のパラメーターに合成したものを返す関数
- *         - `(newF: F, oldF: F) => F`を指定します。引数の順序(あとに適用する作用が先に記述される)に注意してください
- * - 満たす必要がある条件
- *     - (`S`, `op`, `e`)は可換モノイドである。すなわち、以下を満たす
- *         - 任意の(`a: S`, `b: S`, `c: S`)について、`op(a, op(b, c)) === op(op(a, b), c)`を満たす
- *         - 任意の`s: S`について、`op(s, e) === op(e, s) === s`を満たす(ような`e`が存在し、それが指定されている)
- *         - 任意の(`a: S`, `b: S`)について、`op(a, b) === op(b, a)`である
- *     - `mapping`は準同型である。すなわち、以下を満たす
- *         - 任意の(`a: S`, `b: S`, `f: F`)について、`mapping(op(a, b), f) === op(mapping(a, f), mapping(b, f))`を満たす
- *             - 第3引数`len`を使う場合、`a`, `b`の担当区間の長さを`la: number`, `lb: number`として`mapping(op(a, b), f, la + lb) === op(mapping(a, f, la), mapping(b, f, lb))`を満たす
- *     - `mapping`・`composition`には単位元`id`が存在する。すなわち、以下をどちらも満たす(ような`id`が存在し、それが指定されている)
- *         - 任意の`s: S`, `len: number`について、`mapping(s, id, len) === s`を満たす
- *         - 任意の`f: F`について、`composition(id, f) === composition(f, id) === f`を満たす
- *     - `composition`は結合律を満たす。すなわち、以下を満たす
- *         - 任意の(`f: F`, `g: F`, `h: F`)について、`composition(f, composition(g, h)) === composition(composition(f, g), h)`を満たす
- *     - `composition`は正しくパラメーターを合成する。すなわち、以下を満たす
- *         - 任意の(`s: S`, `f1: F`, `f2: F`)について、`mapping(mapping(s, f1), f2) === mapping(s, composition(f2, f1))`を満たす
- *             - `mapping`で`len`を使う場合、`mapping(mapping(s, f1, len), f2, len) === mapping(s, composition(f2, f1), len)`を満たす
- *     - LazyReversibleRBSTが保持する値(とくにオブジェクト)は、その外側のプログラムや演算、作用などによって破壊されない。例えば……
- *         - `op`, `mapping`, `composition`は純粋関数である。すなわち、引数に副作用を与えない
- *         - 初期値として与えたオブジェクト、`get()`などで取得した内部の値、`apply()`の第3引数`f`などをあとから書き換えてはいけない
+ * @summary - Lazy reversible Randomized Binary Search Tree (RBST).
+ * @since - Introduced in v2.5.0
  *
- * 以下の点に注意してください。
+ * @remarks
+ * - ただし、以下を定義できる必要があります。
+ *     - 定義するもの
+ *         - `S`: 配列の要素の型
+ *         - `op`: 集合`S`上の二項演算(op: S × S → S)
+ *         - `e`: `op`の単位元となる`S`型の値
+ *         - `F`: 作用を行う関数`mapping`がパラメーターとして求める情報の型
+ *         - `mapping`: 要素(`S`型)と作用のパラメーター(`F`型)を受け取り、作用適用後の要素(`S`型)を返す関数
+ *             - 第3引数として当該要素の担当区間の長さ`len`を受け取ることができます(不要なら受け取らなくてもOK)
+ *         - `id`: `mapping`において、"要素を変更しない"ことを表す作用のパラメーター
+ *         - `composition`: 2つの作用のパラメーター(`F`型)を1つの作用のパラメーターに合成したものを返す関数
+ *             - `(newF: F, oldF: F) => F`を指定します。引数の順序(あとに適用する作用が先に記述される)に注意してください
+ *     - 満たす必要がある条件
+ *         - (`S`, `op`, `e`)は可換モノイドである。すなわち、以下を満たす
+ *             - 任意の(`a: S`, `b: S`, `c: S`)について、`op(a, op(b, c)) === op(op(a, b), c)`を満たす
+ *             - 任意の`s: S`について、`op(s, e) === op(e, s) === s`を満たす(ような`e`が存在し、それが指定されている)
+ *             - 任意の(`a: S`, `b: S`)について、`op(a, b) === op(b, a)`である
+ *         - `mapping`は準同型である。すなわち、以下を満たす
+ *             - 任意の(`a: S`, `b: S`, `f: F`)について、`mapping(op(a, b), f) === op(mapping(a, f), mapping(b, f))`を満たす
+ *                 - 第3引数`len`を使う場合、`a`, `b`の担当区間の長さを`la: number`, `lb: number`として`mapping(op(a, b), f, la + lb) === op(mapping(a, f, la), mapping(b, f, lb))`を満たす
+ *         - `mapping`・`composition`には単位元`id`が存在する。すなわち、以下をどちらも満たす(ような`id`が存在し、それが指定されている)
+ *             - 任意の`s: S`, `len: number`について、`mapping(s, id, len) === s`を満たす
+ *             - 任意の`f: F`について、`composition(id, f) === composition(f, id) === f`を満たす
+ *         - `composition`は結合律を満たす。すなわち、以下を満たす
+ *             - 任意の(`f: F`, `g: F`, `h: F`)について、`composition(f, composition(g, h)) === composition(composition(f, g), h)`を満たす
+ *         - `composition`は正しくパラメーターを合成する。すなわち、以下を満たす
+ *             - 任意の(`s: S`, `f1: F`, `f2: F`)について、`mapping(mapping(s, f1), f2) === mapping(s, composition(f2, f1))`を満たす
+ *                 - `mapping`で`len`を使う場合、`mapping(mapping(s, f1, len), f2, len) === mapping(s, composition(f2, f1), len)`を満たす
+ *         - LazyReversibleRBSTが保持する値(とくにオブジェクト)は、その外側のプログラムや演算、作用などによって破壊されない。例えば……
+ *             - `op`, `mapping`, `composition`は純粋関数である。すなわち、引数に副作用を与えない
+ *             - 初期値として与えたオブジェクト、`get()`などで取得した内部の値、`apply()`の第3引数`f`などをあとから書き換えてはいけない
  * - 配列は0-indexedで管理されます。つまり、最初の要素のindexは`0`、最後の要素のindexは`size - 1`になります。
  * - `S`や`F`がPrimitiveでない場合に発生するオーバーヘッドが、競技プログラミングにおいて実行時間制限を超える原因になることがあります。使用時には十分注意してください。
  *
- * @since 2.5.0
+ * @template S - 配列の要素の型
+ * @template F - 作用を行う関数`mapping`がパラメーターとして求める情報の型
  */
 export class LazyReversibleRBST<S, F> {
     /** 根となるノード */
@@ -127,7 +130,13 @@ export class LazyReversibleRBST<S, F> {
      * 新しいLazyReversibleRBSTインスタンスを生成します。
      * 初期値として配列を与えることができます。
      *
-     * 時間計算量: `initialValues`を与えた場合 最悪O(N) (Nは初期値`initialValues`のサイズ)、そうでない場合 最悪O(1)
+     * @summary - Create a new `LazyReversibleRBST` instance.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - `initialValues`を与えた場合: worst O(N), ただしNは初期値`initialValues`のサイズ
+     *     - そうでない場合: worst O(1)
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -266,7 +275,12 @@ export class LazyReversibleRBST<S, F> {
     /**
      * 現在の木が持つ要素数を返します。
      *
-     * 時間計算量: 最悪O(1)
+     * @summary - Get the number of elements in the tree.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -275,6 +289,8 @@ export class LazyReversibleRBST<S, F> {
      * rbst.insert(5, 6); // ※(0-indexedで)5番目に`6`を追加
      * console.log(rbst.size); // => 6
      * ```
+     *
+     * @returns - 現在の木が持つ要素数
      */
     get size(): number {
         return this.#getSize(this.#root);
@@ -284,7 +300,12 @@ export class LazyReversibleRBST<S, F> {
      * 現在の木について、「先頭`k`個」を残して残りを分離し、分離した「残り」の木を得ます。
      * (副作用と戻り値として返されていることを無視すると「先頭`k`個とそれ以降の分割」とみなすことができます。)
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Split the tree after the first `k` elements and return the right part.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -312,7 +333,12 @@ export class LazyReversibleRBST<S, F> {
      * 現在の木の後ろに別の木`other`を結合します。
      * 操作後、`other`は要素を持たない(空の)木になります。
      *
-     * 時間計算量: 期待O(log N) (Nは合計要素数)
+     * @summary - Append another tree `other` to the end of this tree.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは合計要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -337,7 +363,12 @@ export class LazyReversibleRBST<S, F> {
      * `k`に負数を指定した場合、後ろから`-k`番目(1-indexed)の要素を返します。
      * そのような要素が存在しない場合は`undefined`を返します。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Return the element at index `k` (supports negative indexes).
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -377,7 +408,12 @@ export class LazyReversibleRBST<S, F> {
     /**
      * 配列の`k`番目の要素の値を`val`に変更します。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Update the element at index `k` to `val`.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -425,7 +461,12 @@ export class LazyReversibleRBST<S, F> {
      * 現在の配列の`k`番目の直前に要素`val`を挿入します。
      * `k = this.size`のとき、末尾への要素挿入を行います。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Insert `val` right before index `k`.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -453,7 +494,12 @@ export class LazyReversibleRBST<S, F> {
     /**
      * 現在の配列の`k`番目の要素を削除します。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Remove the element at index `k`.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -472,7 +518,12 @@ export class LazyReversibleRBST<S, F> {
     /**
      * 配列の区間[l, r)の区間モノイド積を計算します。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Compute the monoid product over the range `[l, r)`.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -502,7 +553,12 @@ export class LazyReversibleRBST<S, F> {
     /**
      * 配列の全体の総モノイド積を得ます。
      *
-     * 時間計算量: 最悪O(1)
+     * @summary - Return the monoid product of all elements in the sequence.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -519,7 +575,12 @@ export class LazyReversibleRBST<S, F> {
     /**
      * 配列の区間[l, r)すべての要素に、パラメーター`f`で表される作用を適用します。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Apply action `f` to all elements in `[l, r)`.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -550,7 +611,12 @@ export class LazyReversibleRBST<S, F> {
     /**
      * 配列の区間[l, r)を前後反転します。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Reverse the order of elements in `[l, r)`.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -579,7 +645,12 @@ export class LazyReversibleRBST<S, F> {
     /**
      * 配列の`k`番目の要素に、パラメーター`f`で表される作用を適用します。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Apply action `f` to the element at index `k`.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -600,7 +671,12 @@ export class LazyReversibleRBST<S, F> {
      * 配列の区間[l, r)を、`m`番目を基準に巡回シフトします。
      * 具体的には、[l, m)と[m, r)の入れ替えを行います。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Rotate the range `[l, r)` so that index `m` becomes the new first element.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -636,7 +712,12 @@ export class LazyReversibleRBST<S, F> {
     /**
      * 配列の区間[l, r)を削除します。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Remove all elements in the range `[l, r)`.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -664,7 +745,12 @@ export class LazyReversibleRBST<S, F> {
      * 配列の`k`番目の直前に別の配列(木)`other`を挿入します。
      * 操作後、`other`は要素を持たない(空の)木になります。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Insert another tree `other` right before index `k`.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは結合する2つの木の要素数の和
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -710,7 +796,12 @@ export class LazyReversibleRBST<S, F> {
     /**
      * 現在持っている要素を配列に書き出します。
      *
-     * 時間計算量: 最悪O(N) (Nは要素数)
+     * @summary - Return all elements in order as a new array.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expedted O(N log N), worst O(N^2), ただしNは要素数 (※yieldの再帰呼び出しのコスト)
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -729,10 +820,15 @@ export class LazyReversibleRBST<S, F> {
      * この配列(木)内の全要素を先頭から順番通り列挙するイテレーターを返します。
      * このイテレーターは、配列(木)内の全要素を順にyieldします。
      *
-     * 時間計算量: 全要素の反復が最悪O(N) (Nは要素数)
+     * @summary - Iterate over all elements in the sequence in order.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - 全要素の反復: expedted O(N log N), worst O(N^2), ただしNは要素数 (※yieldの再帰呼び出しのコスト)
      *
      * @example for...of ループを用いた反復処理
-     * このメソッドが存在することで、`for...of`ループを使用して`Treap`内の要素を反復処理できます。
+     * このメソッドが存在することで、`for...of`ループを使用して`LazyReversibleRBST`内の要素を反復処理できます。
      * ```ts
      * const rbst = new LazyReversibleRBST(0, (a, b) => a + b, (s, f, len) => s + f * len, 0, (newF, oldF) => newF + oldF, [1, 2, 3]);
      * for (const val of rbst) {
@@ -756,7 +852,7 @@ export class LazyReversibleRBST<S, F> {
      * console.log(iterator.next().value); // Expected Log Output : undefined
      * ```
      *
-     * @yields 配列内の要素
+     * @yields - 配列内の要素
      */
     *[Symbol.iterator](): Generator<S, void, undefined> {
         yield* this.#inOrderTraversal(this.#root);
@@ -765,7 +861,12 @@ export class LazyReversibleRBST<S, F> {
     /**
      * 区間の左端`l`を固定して、区間の総モノイド積が条件`fn`を満たせる最大の右端`r`を返します。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Find the largest `r` such that `fn(query(l, r))` holds.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -823,7 +924,12 @@ export class LazyReversibleRBST<S, F> {
     /**
      * 区間の右端`r`を固定して、区間の総モノイド積が条件`fn`を満たせる最小の左端`l`を返します。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Find the smallest `l` such that `fn(query(l, r))` holds.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -882,7 +988,12 @@ export class LazyReversibleRBST<S, F> {
      * 配列が`compareFn`でソートされていることを前提として、`val`**以上**と判定される最初の要素のindexを取得します。
      * そのような要素が存在しない場合はundefinedを返します。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Find the first element greater than or equal to `val` in a sorted sequence.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和 (昇順ソート済み配列での探索)
      * ```ts
@@ -937,7 +1048,12 @@ export class LazyReversibleRBST<S, F> {
      * 配列が`compareFn`でソートされていることを前提として、`val`**を超える**と判定される最初の要素のindexを取得します。
      * そのような要素が存在しない場合はundefinedを返します。
      *
-     * 時間計算量: 期待O(log N) (Nは要素数)
+     * @summary - Find the first element strictly greater than `val` in a sorted sequence.
+     * @since - Introduced in v2.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - expected O(log N), ただしNは要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和 (昇順ソート済み配列での探索)
      * ```ts
