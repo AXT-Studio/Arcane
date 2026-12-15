@@ -4,6 +4,11 @@
 
 /**
  * 3次ベジェ曲線によるイージングに関する計算を行うためのユーティリティクラスです。
+ *
+ * @summary - Utility class for cubic Bezier easing calculations.
+ * @since - Introduced in v1.2.0
+ *
+ * @remarks
  * - 曲線は4つの実数の組(c1x, c1y, c2x, c2y)によって表されます。
  *     - 「(0, 0), (c1x, c1y), (c2x, c2y), (1, 1)の4点を制御点とする3次ベジェ曲線」を表します。
  * - c1x, c1y, c2x, c2yは、0以上1以下である必要があります。
@@ -13,13 +18,14 @@
  *     - デフォルトでは10^(-6) (1e-6)となっています。
  *     - 最大でepsの1.5倍程度の誤差が出ます。
  *     - あまりepsを小さくしすぎると無限ループするため注意してください。
- *
- * @since 1.2.0
  */
 export class CubicBezierEasing {
     /**
      * 使用頻度の高いイージングについて、その制御点座標をまとめたオブジェクトです。
      * イージングの名称は概ねpostcss-easingsと同じものがついています。
+     *
+     * @summary - Preset control points for common easing curves.
+     * @since - Introduced in v1.2.0
      *
      * @example
      * ```ts
@@ -95,7 +101,14 @@ export class CubicBezierEasing {
      * イージングが適用されていない値 x に指定されたイージングを適用した値 y を求めます。
      * xが0以下である場合は0を、1以上である場合は1を返します。
      *
-     * 時間計算量: O(log(1/eps))
+     * @summary - Apply a cubic Bezier easing function to `x`.
+     * @since - Introduced in v1.2.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log(1 / eps)), ただしepsは許容誤差の目安
+     * - 注意点
+     *     - epsを小さくしすぎると無限ループするため注意してください
      *
      * @example
      * ```ts
@@ -106,8 +119,8 @@ export class CubicBezierEasing {
      *
      * @param x - イージングを適用する前の値
      * @param easing - イージング関数 (制御点の座標で指定)
-     * @param eps - 許容誤差の目安 (デフォルト1e-6、小さくしすぎると無限ループするため注意)
-     * @returns イージングを適用したあとの値
+     * @param [eps] - 許容誤差の目安 (デフォルト1e-6、小さくしすぎると無限ループするため注意)
+     * @returns - イージングを適用したあとの値
      */
     static apply(x: number, easing: [c1x: number, c1y: number, c2x: number, c2y: number], eps: number = 1e-6): number {
         const [c1x, c1y, c2x, c2y] = easing;
@@ -119,7 +132,14 @@ export class CubicBezierEasing {
      * イージングが適用されている値 y から指定されたイージングの適用を外した値 x を求めます。
      * yが0以下である場合は0を、1以上である場合は1を返します。
      *
-     * 時間計算量: O(log(1/eps))
+     * @summary - Invert a cubic Bezier easing function for `y`.
+     * @since - Introduced in v1.2.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log(1 / eps)), ただしepsは許容誤差の目安
+     * - 注意点
+     *     - epsを小さくしすぎると無限ループするため注意してください
      *
      * @example
      * ```ts
@@ -128,8 +148,8 @@ export class CubicBezierEasing {
      *
      * @param y - イージングを適用したあとの値
      * @param easing - イージング関数 (制御点の座標で指定)
-     * @param eps - 許容誤差の目安 (デフォルト1e-6、小さくしすぎると無限ループするため注意)
-     * @returns イージングを適用する前の値
+     * @param [eps] - 許容誤差の目安 (デフォルト1e-6、小さくしすぎると無限ループするため注意)
+     * @returns - イージングを適用する前の値
      */
     static invert(y: number, easing: [c1x: number, c1y: number, c2x: number, c2y: number], eps: number = 1e-6): number {
         const [c1x, c1y, c2x, c2y] = easing;
