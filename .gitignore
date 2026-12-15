@@ -42,3 +42,7 @@ pnpm-debug.log*
 temp
 deno.lock
 .vitest/
+
+# Docs generated files
+docs/src/content/docs/api/
+docs/.astro/

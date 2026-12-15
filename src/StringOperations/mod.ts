@@ -12,7 +12,7 @@
  * 文字列や数列に対する操作メソッド群を提供するユーティリティクラスです。
  *
  * @summary - Utility class for string and sequence algorithms.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @remarks
  * - 連長圧縮 (Run-Length Encoding)
@@ -25,11 +25,11 @@ export class StringOperations {
      * 文字列・数列を連長圧縮(Run-Length Encoding)します。
      *
      * @summary - Perform run-length encoding on a string or sequence.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(N), ただしNは文字列・数列の長さ
+     *     - $\mathrm{worst}\ O(N)$, ただし $N$ は文字列・数列の長さ
      *
      * @example
      * ```ts
@@ -66,11 +66,11 @@ export class StringOperations {
      * 長さ0の列が渡された場合は、空の配列を返します。
      *
      * @summary - Construct the Z-array of a string or sequence.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(N), ただしNは文字列・数列の長さ
+     *     - $\mathrm{worst}\ O(N)$, ただし $N$ は文字列・数列の長さ
      *
      * @example
      * ```ts
@@ -112,13 +112,13 @@ export class StringOperations {
      * 長さ0の列が渡された場合は、空の配列を返します。
      *
      * @summary - Construct the suffix array of a string or number sequence.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - `s`が`ArrayLike<number>`で、`s`の最大値と最小値の差が255以下の場合: worst O(N), ただしNは数列の長さ
-     *     - `s`が`ArrayLike<string>`で、`s`に含まれる文字のコードポイントの最大値と最小値の差が255以下の場合: worst O(N), ただしNは文字列の長さ
-     *     - 上記以外の場合: worst O(N log N), ただしNは文字列・数列の長さ (※座標圧縮に O(N log N) かかるため)
+     *     - `s` が `ArrayLike<number>` で、`s` の最大値と最小値の差が $255$ 以下の場合: $\mathrm{worst}\ O(N)$, ただし $N$ は数列の長さ
+     *     - `s` が `ArrayLike<string>` で、`s` に含まれる文字のコードポイントの最大値と最小値の差が $255$ 以下の場合: $\mathrm{worst}\ O(N)$, ただし $N$ は文字列の長さ
+     *     - 上記以外の場合: $\mathrm{worst}\ O(N \log N)$, ただし $N$ は文字列・数列の長さ (※座標圧縮に $O(N \log N)$ かかるため)
      * - 注意点
      *     - サロゲートペアやEmoji ZWJ Sequenceを含む文字列はUTF-16コードポイント単位で分解されることに注意してください。
      *
@@ -179,11 +179,11 @@ export class StringOperations {
      * 長さ0の列・Suffix Arrayが渡された場合は、空の配列を返します。
      *
      * @summary - Construct the LCP array from a sequence and its suffix array.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(N), ただしNは文字列・数列の長さ
+     *     - $\mathrm{worst}\ O(N)$, ただし $N$ は文字列・数列の長さ
      *
      * @example
      * ```ts

@@ -6,7 +6,7 @@
  * 二分探索を行うためのメソッド群を提供するユーティリティクラスです。
  *
  * @summary - Binary search utility functions.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @remarks
  * - 二分探索を行うためにはその配列がソートされている必要があります。
@@ -17,11 +17,11 @@ export class BinarySearch {
      * 配列`array`に`target`と等しい値が存在するかどうかを、二分探索を用いて判定します。
      *
      * @summary - Check whether `target` exists in a sorted array using binary search.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNは配列の要素数
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ は配列の要素数
      *
      * @example
      * ```ts
@@ -54,11 +54,11 @@ export class BinarySearch {
      * `array`内に`target`以上の要素が存在しない場合は`array.length`を返します。
      *
      * @summary - Find the first index whose element is greater than or equal to `target`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNは配列の要素数
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ は配列の要素数
      * - 注意点
      *     - `target`未満と判定される最後の要素のindexは、`lower_bound() - 1`で求めることができます (`target`未満が存在しない場合`-1`となる)
      *
@@ -92,11 +92,11 @@ export class BinarySearch {
      * `array`内に`target`より大きい要素が存在しない場合は`array.length`を返します。
      *
      * @summary - Find the first index whose element is strictly greater than `target`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNは配列の要素数
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ は配列の要素数
      * - 注意点
      *     - `target`以下と判定される最後の要素のindexは、`upper_bound() - 1`で求めることができます (`target`以下が存在しない場合`-1`となる)
      *

@@ -6,7 +6,7 @@
  * 重み付きグラフにおける、隣接リストの各要素の型
  *
  * @summary - Edge element type in an adjacency list of a weighted graph.
- * @since - Introduced in v1.1.0
+ * @since Introduced in v1.1.0
  *
  * @template W - 辺の重みの型
  */
@@ -16,7 +16,7 @@ export type WeightedEdge<W> = { to: number; weight: W };
  * 重みなしグラフのCompressed Sparse Row (CSR)表現を返すときの型
  *
  * @summary - Compressed Sparse Row (CSR) representation of an unweighted graph.
- * @since - Introduced in v1.1.0
+ * @since Introduced in v1.1.0
  */
 export type CSRGraph = { head: Uint32Array; to: Uint32Array };
 
@@ -24,7 +24,7 @@ export type CSRGraph = { head: Uint32Array; to: Uint32Array };
  * 重み付きグラフのCompressed Sparse Row (CSR)表現を返すときの型
  *
  * @summary - Compressed Sparse Row (CSR) representation of a weighted graph.
- * @since - Introduced in v1.1.0
+ * @since Introduced in v1.1.0
  *
  * @template W - 辺の重みの型
  */
@@ -236,7 +236,7 @@ class AdjacencyCore<E> {
  * (重みを持たない)有向グラフを表すクラスです。
  *
  * @summary - Unweighted directed graph.
- * @since - Introduced in v1.1.0
+ * @since Introduced in v1.1.0
  */
 export class DirectedGraph {
     /** 内部で使用する隣接リスト表現 */
@@ -247,11 +247,11 @@ export class DirectedGraph {
      * 生成されるインスタンスは、はじめ「頂点に`0`から`vertexCount - 1`の番号がついた、`vertexCount`頂点0辺のグラフ」を表します。
      *
      * @summary - Create a new `DirectedGraph` instance.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      *
      * @example
      * ```ts
@@ -286,11 +286,11 @@ export class DirectedGraph {
      * 頂点`from`から頂点`to`への有向辺を1本追加します。
      *
      * @summary - Add a directed edge from `from` to `to`.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worst O(V), ただしVは頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
      * - 注意点
      *     - 存在しない頂点を指定した場合のエラーチェックは行われません。
      *
@@ -300,8 +300,8 @@ export class DirectedGraph {
      * graph.addEdge(0, 1);
      * ```
      *
-     * @param from - 有向辺の始点とする頂点の番号 (0 <= from < vertexCount)
-     * @param to - 有向辺の終点とする頂点の番号 (0 <= to < vertexCount)
+     * @param from - 有向辺の始点とする頂点の番号 ($0 \le \mathrm{from} < \mathrm{vertexCount}$)
+     * @param to - 有向辺の終点とする頂点の番号 ($0 \le \mathrm{to} < \mathrm{vertexCount}$)
      */
     addEdge(from: number, to: number): void {
         this.#core.addOneWay(from, to);
@@ -311,11 +311,11 @@ export class DirectedGraph {
      * 頂点`v`から出ている辺の行き先をリストで返します。
      *
      * @summary - Return the list of destination vertices adjacent from `v`.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
      *     - 処理高速化のため、内部配列の参照を返します。戻り値の配列を操作するとグラフの内部表現が破壊されることに注意してください。
      *
@@ -340,12 +340,12 @@ export class DirectedGraph {
      * `neighbors()`のエイリアスです。
      *
      * @summary - Return the list of destination vertices adjacent from `v`.
-     * @since - Introduced in v1.1.0
-     * @deprecated - Since v2.5.0, Use {@link neighbors} Instead.
+     * @since Introduced in v1.1.0
+     * @deprecated Since v2.5.0, Use {@link neighbors} Instead.
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -365,11 +365,11 @@ export class DirectedGraph {
      * 頂点`v`の出次数を返します。
      *
      * @summary - Return the out-degree of vertex `v`.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -381,7 +381,7 @@ export class DirectedGraph {
      * console.log(graph.outDegree(1)); // 0
      * ```
      *
-     * @param v - 出次数を取得したい頂点の番号 (0 <= v < vertexCount)
+     * @param v - 出次数を取得したい頂点の番号 ($0 \le v < \mathrm{vertexCount}$)
      * @returns - 頂点`v`の出次数
      */
     outDegree(v: number): number {
@@ -392,11 +392,11 @@ export class DirectedGraph {
      * 各頂点の入次数をカウントし、配列として返します。
      *
      * @summary - Compute the in-degree of every vertex.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -418,11 +418,11 @@ export class DirectedGraph {
      * 引数`compareFn`を指定しない場合、行き先の頂点番号の昇順でソートされます。
      *
      * @summary - Sort all adjacency lists in-place.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)出次数で、`compareFn`1回の計算量を O(1) と仮定した場合
+     *     - $\mathrm{worst}\ O(V + \sum \deg \log \deg)$, ただし $\deg$ は(各頂点の)出次数で、`compareFn` 1回の計算量を $O(1)$ と仮定した場合
      *
      * @example
      * ```ts
@@ -445,11 +445,11 @@ export class DirectedGraph {
      * すべての辺の向きを反転したグラフの隣接表現を作成して返します。
      *
      * @summary - Return a new directed graph with all edges reversed.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -474,11 +474,11 @@ export class DirectedGraph {
      * 同じグラフを複製したものを返します。
      *
      * @summary - Return a copy of this graph.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -520,11 +520,11 @@ export class DirectedGraph {
      * ```
      *
      * @summary - Convert the graph into Compressed Sparse Row (CSR) format.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -562,11 +562,11 @@ export class DirectedGraph {
      * 逆向きグラフにおける各頂点の辺は、元のグラフでの始点(逆向きグラフの終点)の昇順に並びます。
      *
      * @summary - Reverse all directed edges in a CSR graph representation.
-     * @since - Introduced in v2.0.0
+     * @since Introduced in v2.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -609,11 +609,11 @@ export class DirectedGraph {
      * このグラフの隣接リスト表現を返します。
      *
      * @summary - Convert the graph into an adjacency list representation.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -640,11 +640,11 @@ export class DirectedGraph {
      * このグラフの頂点数を返します。
      *
      * @summary - Get the number of vertices in the graph.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -662,11 +662,11 @@ export class DirectedGraph {
      * このグラフの辺の数を返します。
      *
      * @summary - Get the number of edges in the graph.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -688,11 +688,11 @@ export class DirectedGraph {
      * 生の隣接リスト表現(2次元配列)の情報をもとに、有向グラフを作ります。
      *
      * @summary - Create a `DirectedGraph` from a raw adjacency list by copying it.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      * - 注意点
      *     - 配列はシャローコピーされます。
      *
@@ -721,11 +721,11 @@ export class DirectedGraph {
      * 生の隣接リスト表現(2次元配列)から、直接有向グラフを作ります。
      *
      * @summary - Wrap a raw adjacency list directly as a `DirectedGraph` without copying.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      * - 注意点
      *     - 配列は内部でそのまま使用されます。配列を操作するとグラフ表現が破壊されるため注意してください。(シャローコピーが発生しない分定数倍高速です。)
      *
@@ -757,11 +757,11 @@ export class DirectedGraph {
      * グループの列挙順は、グループを1つの頂点とみなしたDAGにおけるトポロジカル順であることが保証されます。
      *
      * @summary - Compute the strongly connected components (SCC) of a directed graph in topological order.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -838,7 +838,7 @@ export class DirectedGraph {
  * (重みを持たない)無向グラフを表すクラスです。
  *
  * @summary - Unweighted undirected graph.
- * @since - Introduced in v1.1.0
+ * @since Introduced in v1.1.0
  */
 export class UndirectedGraph {
     /** 内部で使用する隣接リスト表現 */
@@ -851,11 +851,11 @@ export class UndirectedGraph {
      * 生成されるインスタンスは、はじめ「頂点に`0`から`vertexCount - 1`の番号がついた、`vertexCount`頂点0辺のグラフ」を表します。
      *
      * @summary - Create a new `UndirectedGraph` instance.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      *
      * @example
      * ```ts
@@ -892,11 +892,11 @@ export class UndirectedGraph {
      * 頂点`u`から頂点`v`への無向辺を1本追加します。
      *
      * @summary - Add an undirected edge between `u` and `v`.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worst O(V), ただしVは頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
      * - 注意点
      *     - 存在しない頂点を指定した場合のエラーチェックは行われません。
      *     - 自己ループ(u === v)も許可されます。
@@ -907,8 +907,8 @@ export class UndirectedGraph {
      * graph.addEdge(0, 1);
      * ```
      *
-     * @param u - 無向辺の一方の頂点の番号 (0 <= u < vertexCount)
-     * @param v - 無向辺のもう一方の頂点の番号 (0 <= v < vertexCount)
+     * @param u - 無向辺の一方の頂点の番号 ($0 \le u < \mathrm{vertexCount}$)
+     * @param v - 無向辺のもう一方の頂点の番号 ($0 \le v < \mathrm{vertexCount}$)
      */
     addEdge(u: number, v: number): void {
         this.#core.addOneWay(u, v);
@@ -920,11 +920,11 @@ export class UndirectedGraph {
      * 頂点`v`から出ている辺の行き先をリストで返します。
      *
      * @summary - Return the list of vertices adjacent to `v`.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
      *     - 処理高速化のため、内部配列の参照を返します。戻り値の配列を操作するとグラフの内部表現が破壊されることに注意してください。
      *
@@ -947,11 +947,11 @@ export class UndirectedGraph {
      * 頂点`v`の次数を返します。
      *
      * @summary - Return the degree of vertex `v`.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
      *     - 自己ループは次数を1としてカウントします。
      *
@@ -964,7 +964,7 @@ export class UndirectedGraph {
      * console.log(graph.degree(1)); // 2
      * ```
      *
-     * @param v - 次数を取得したい頂点の番号 (0 <= v < vertexCount)
+     * @param v - 次数を取得したい頂点の番号 ($0 \le v < \mathrm{vertexCount}$)
      * @returns - 頂点`v`の次数
      */
     degree(v: number): number {
@@ -975,11 +975,11 @@ export class UndirectedGraph {
      * 内部表現の隣接リストを、一括でソートします。
      *
      * @summary - Sort all adjacency lists in-place.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)次数で、`compareFn`1回の計算量を O(1) と仮定した場合
+     *     - $\mathrm{worst}\ O(V + \sum \deg \log \deg)$, ただし $\deg$ は(各頂点の)次数で、`compareFn` 1回の計算量を $O(1)$ と仮定した場合
      *
      * @example
      * ```ts
@@ -1001,11 +1001,11 @@ export class UndirectedGraph {
      * 同じグラフを複製したものを返します。
      *
      * @summary - Return a copy of this graph.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1046,11 +1046,11 @@ export class UndirectedGraph {
      * ```
      *
      * @summary - Convert the graph into Compressed Sparse Row (CSR) format.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1086,11 +1086,11 @@ export class UndirectedGraph {
      * このグラフの隣接リスト表現を返します。
      *
      * @summary - Convert the graph into an adjacency list representation.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1116,11 +1116,11 @@ export class UndirectedGraph {
      * このグラフの頂点数を返します。
      *
      * @summary - Get the number of vertices in the graph.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1138,11 +1138,11 @@ export class UndirectedGraph {
      * このグラフの辺の数を返します。
      *
      * @summary - Get the number of edges in the graph.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1163,11 +1163,11 @@ export class UndirectedGraph {
      * 生の隣接リスト表現(2次元配列)の情報をもとに、無向グラフを作ります。
      *
      * @summary - Create an `UndirectedGraph` from a raw adjacency list by copying it.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      * - 注意点
      *     - 配列はシャローコピーされます。
      *     - 引数rawに無向グラフとして不適切な隣接リスト表現を渡した場合の動作は未定義です。
@@ -1207,11 +1207,11 @@ export class UndirectedGraph {
      * 生の隣接リスト表現(2次元配列)から、直接無向グラフを作ります。
      *
      * @summary - Wrap a raw adjacency list directly as an `UndirectedGraph` without copying.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      * - 注意点
      *     - 配列は内部でそのまま使用されます。配列を操作するとグラフ表現が破壊されるため注意してください。(シャローコピーが発生しない分定数倍高速です。)
      *     - 引数rawに無向グラフとして不適切な隣接リスト表現を渡した場合の動作は未定義です。
@@ -1250,7 +1250,7 @@ export class UndirectedGraph {
  * 重みの型`W`はデフォルトではnumberです。number以外を指定することもできます。
  *
  * @summary - Weighted directed graph.
- * @since - Introduced in v1.1.0
+ * @since Introduced in v1.1.0
  *
  * @template W - 辺の重みの型 (デフォルトは`number`)
  */
@@ -1263,11 +1263,11 @@ export class WeightedDirectedGraph<W = number> {
      * 生成されるインスタンスは、はじめ「頂点に`0`から`vertexCount - 1`の番号がついた、`vertexCount`頂点0辺のグラフ」を表します。
      *
      * @summary - Create a new `WeightedDirectedGraph` instance.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      *
      * @example
      * ```ts
@@ -1302,11 +1302,11 @@ export class WeightedDirectedGraph<W = number> {
      * 頂点`from`から頂点`to`への有向辺を1本追加します。
      *
      * @summary - Add a weighted directed edge from `from` to `to`.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worst O(V), ただしVは頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
      * - 注意点
      *     - 存在しない頂点を指定した場合のエラーチェックは行われません。
      *
@@ -1316,8 +1316,8 @@ export class WeightedDirectedGraph<W = number> {
      * graph.addEdge(0, 1, 4);
      * ```
      *
-     * @param from - 有向辺の始点とする頂点の番号 (0 <= from < vertexCount)
-     * @param to - 有向辺の終点とする頂点の番号 (0 <= to < vertexCount)
+     * @param from - 有向辺の始点とする頂点の番号 ($0 \le \mathrm{from} < \mathrm{vertexCount}$)
+     * @param to - 有向辺の終点とする頂点の番号 ($0 \le \mathrm{to} < \mathrm{vertexCount}$)
      * @param weight - 辺の重み
      */
     addEdge(from: number, to: number, weight: W): void {
@@ -1328,11 +1328,11 @@ export class WeightedDirectedGraph<W = number> {
      * 頂点`v`から出ている辺の行き先と、その辺の重みをリストで返します。
      *
      * @summary - Return the list of weighted edges leaving vertex `v`.
-     * @since - Introduced in v2.5.0
+     * @since Introduced in v2.5.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
      *     - 処理高速化のため、内部配列の参照を返します。戻り値の配列を操作するとグラフの内部表現が破壊されることに注意してください。
      *
@@ -1357,12 +1357,12 @@ export class WeightedDirectedGraph<W = number> {
      * `neighbors()`のエイリアスです。
      *
      * @summary - Return the list of weighted edges leaving vertex `v`.
-     * @since - Introduced in v1.1.0
-     * @deprecated - Since v2.5.0, Use {@link neighbors} Instead.
+     * @since Introduced in v1.1.0
+     * @deprecated Since v2.5.0, Use {@link neighbors} Instead.
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1382,11 +1382,11 @@ export class WeightedDirectedGraph<W = number> {
      * 頂点`v`の出次数を返します。
      *
      * @summary - Return the out-degree of vertex `v`.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1398,7 +1398,7 @@ export class WeightedDirectedGraph<W = number> {
      * console.log(graph.outDegree(1)); // 0
      * ```
      *
-     * @param v - 出次数を取得したい頂点の番号 (0 <= v < vertexCount)
+     * @param v - 出次数を取得したい頂点の番号 ($0 \le v < \mathrm{vertexCount}$)
      * @returns - 頂点`v`の出次数
      */
     outDegree(v: number): number {
@@ -1409,11 +1409,11 @@ export class WeightedDirectedGraph<W = number> {
      * 各頂点の入次数をカウントし、配列として返します。
      *
      * @summary - Compute the in-degree of every vertex.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1435,11 +1435,11 @@ export class WeightedDirectedGraph<W = number> {
      * 引数`compareFn`を指定しない場合、行き先の頂点番号の昇順でソートされます。
      *
      * @summary - Sort all adjacency lists in-place.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)出次数で、`compareFn`1回の計算量を O(1) と仮定した場合
+     *     - $\mathrm{worst}\ O(V + \sum \deg \log \deg)$, ただし $\deg$ は(各頂点の)出次数で、`compareFn` 1回の計算量を $O(1)$ と仮定した場合
      *
      * @example
      * ```ts
@@ -1462,11 +1462,11 @@ export class WeightedDirectedGraph<W = number> {
      * すべての辺の向きを反転したグラフの隣接表現を作成して返します。
      *
      * @summary - Return a new weighted directed graph with all edges reversed.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1491,11 +1491,11 @@ export class WeightedDirectedGraph<W = number> {
      * 同じグラフを複製したものを返します。
      *
      * @summary - Return a copy of this graph.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1539,11 +1539,11 @@ export class WeightedDirectedGraph<W = number> {
      * ```
      *
      * @summary - Convert the graph into Compressed Sparse Row (CSR) format.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1585,11 +1585,11 @@ export class WeightedDirectedGraph<W = number> {
      * 逆向きグラフにおける各頂点の辺は、元のグラフでの始点(逆向きグラフの終点)の昇順に並びます。
      *
      * @summary - Reverse all directed edges in a weighted CSR graph representation.
-     * @since - Introduced in v2.0.0
+     * @since Introduced in v2.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1638,11 +1638,11 @@ export class WeightedDirectedGraph<W = number> {
      * このグラフの隣接リスト表現を返します。
      *
      * @summary - Convert the graph into an adjacency list representation.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1669,11 +1669,11 @@ export class WeightedDirectedGraph<W = number> {
      * このグラフの頂点数を返します。
      *
      * @summary - Get the number of vertices in the graph.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1691,11 +1691,11 @@ export class WeightedDirectedGraph<W = number> {
      * このグラフの辺の数を返します。
      *
      * @summary - Get the number of edges in the graph.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1717,11 +1717,11 @@ export class WeightedDirectedGraph<W = number> {
      * 生の隣接リスト表現(2次元配列)の情報をもとに、重み付き有向グラフを作ります。
      *
      * @summary - Create a `WeightedDirectedGraph` from a raw adjacency list by copying it.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      * - 注意点
      *     - 配列はシャローコピーされます。
      *
@@ -1751,11 +1751,11 @@ export class WeightedDirectedGraph<W = number> {
      * 生の隣接リスト表現(2次元配列)から、直接重み付き有向グラフを作ります。
      *
      * @summary - Wrap a raw adjacency list directly as a `WeightedDirectedGraph` without copying.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      * - 注意点
      *     - 配列は内部でそのまま使用されます。配列を操作するとグラフ表現が破壊されるため注意してください。(シャローコピーが発生しない分定数倍高速です。)
      *
@@ -1787,7 +1787,7 @@ export class WeightedDirectedGraph<W = number> {
  * 重みの型`W`はデフォルトではnumberです。number以外を指定することもできます。
  *
  * @summary - Weighted undirected graph.
- * @since - Introduced in v1.1.0
+ * @since Introduced in v1.1.0
  *
  * @template W - 辺の重みの型 (デフォルトは`number`)
  */
@@ -1802,11 +1802,11 @@ export class WeightedUndirectedGraph<W = number> {
      * 生成されるインスタンスは、はじめ「頂点に`0`から`vertexCount - 1`の番号がついた、`vertexCount`頂点0辺のグラフ」を表します。
      *
      * @summary - Create a new `WeightedUndirectedGraph` instance.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      *
      * @example
      * ```ts
@@ -1843,11 +1843,11 @@ export class WeightedUndirectedGraph<W = number> {
      * 頂点`u`から頂点`v`への無向辺を1本追加します。
      *
      * @summary - Add a weighted undirected edge between `u` and `v`.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worst O(V), ただしVは頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
      * - 注意点
      *     - 存在しない頂点を指定した場合のエラーチェックは行われません。
      *     - 自己ループ(u === v)も許可されます。
@@ -1858,8 +1858,8 @@ export class WeightedUndirectedGraph<W = number> {
      * graph.addEdge(0, 1, 4);
      * ```
      *
-     * @param u - 無向辺の一方の頂点の番号 (0 <= u < vertexCount)
-     * @param v - 無向辺のもう一方の頂点の番号 (0 <= v < vertexCount)
+     * @param u - 無向辺の一方の頂点の番号 ($0 \le u < \mathrm{vertexCount}$)
+     * @param v - 無向辺のもう一方の頂点の番号 ($0 \le v < \mathrm{vertexCount}$)
      * @param weight - 辺の重み
      */
     addEdge(u: number, v: number, weight: W): void {
@@ -1872,11 +1872,11 @@ export class WeightedUndirectedGraph<W = number> {
      * 頂点`v`から出ている辺の行き先と、その辺の重みをリストで返します。
      *
      * @summary - Return the list of weighted edges incident to vertex `v`.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
      *     - 処理高速化のため、内部配列の参照を返します。戻り値の配列を操作するとグラフの内部表現が破壊されることに注意してください。
      *
@@ -1899,11 +1899,11 @@ export class WeightedUndirectedGraph<W = number> {
      * 頂点`v`の次数を返します。
      *
      * @summary - Return the degree of vertex `v`.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -1914,7 +1914,7 @@ export class WeightedUndirectedGraph<W = number> {
      * console.log(graph.degree(1)); // 2
      * ```
      *
-     * @param v - 次数を取得したい頂点の番号 (0 <= v < vertexCount)
+     * @param v - 次数を取得したい頂点の番号 ($0 \le v < \mathrm{vertexCount}$)
      * @returns - 頂点`v`の次数
      */
     degree(v: number): number {
@@ -1925,11 +1925,11 @@ export class WeightedUndirectedGraph<W = number> {
      * 内部表現の隣接リストを、一括でソートします。
      *
      * @summary - Sort all adjacency lists in-place.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)次数で、`compareFn`1回の計算量を O(1) と仮定した場合
+     *     - $\mathrm{worst}\ O(V + \sum \deg \log \deg)$, ただし $\deg$ は(各頂点の)次数で、`compareFn` 1回の計算量を $O(1)$ と仮定した場合
      *
      * @example
      * ```ts
@@ -1951,11 +1951,11 @@ export class WeightedUndirectedGraph<W = number> {
      * 同じグラフを複製したものを返します。
      *
      * @summary - Return a copy of this graph.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -1998,11 +1998,11 @@ export class WeightedUndirectedGraph<W = number> {
      * ```
      *
      * @summary - Convert the graph into Compressed Sparse Row (CSR) format.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -2042,11 +2042,11 @@ export class WeightedUndirectedGraph<W = number> {
      * このグラフの隣接リスト表現を返します。
      *
      * @summary - Convert the graph into an adjacency list representation.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      *
      * @example
      * ```ts
@@ -2072,11 +2072,11 @@ export class WeightedUndirectedGraph<W = number> {
      * このグラフの頂点数を返します。
      *
      * @summary - Get the number of vertices in the graph.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -2094,11 +2094,11 @@ export class WeightedUndirectedGraph<W = number> {
      * このグラフの辺の数を返します。
      *
      * @summary - Get the number of edges in the graph.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -2119,11 +2119,11 @@ export class WeightedUndirectedGraph<W = number> {
      * 生の隣接リスト表現(2次元配列)の情報をもとに、重み付き無向グラフを作ります。
      *
      * @summary - Create a `WeightedUndirectedGraph` from a raw adjacency list by copying it.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + E), ただしVは頂点の数、Eは辺の数
+     *     - $\mathrm{worst}\ O(V + E)$, ただし $V$ は頂点の数、$E$ は辺の数
      * - 注意点
      *     - 配列はシャローコピーされます。
      *     - 引数rawに無向グラフとして不適切な隣接リスト表現を渡した場合の動作は未定義です。
@@ -2164,11 +2164,11 @@ export class WeightedUndirectedGraph<W = number> {
      * 生の隣接リスト表現(2次元配列)から、直接重み付き無向グラフを作ります。
      *
      * @summary - Wrap a raw adjacency list directly as a `WeightedUndirectedGraph` without copying.
-     * @since - Introduced in v1.1.0
+     * @since Introduced in v1.1.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点の数
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点の数
      * - 注意点
      *     - 配列は内部でそのまま使用されます。配列を操作するとグラフ表現が破壊されるため注意してください。(シャローコピーが発生しない分定数倍高速です。)
      *

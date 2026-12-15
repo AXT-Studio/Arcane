@@ -13,7 +13,7 @@ import { BinaryHeapLite } from "../BinaryHeap/mod.ts";
  * (ポテンシャル付きDijkstra法による)逐次最短路法を用います。
  *
  * @summary - Minimum-cost flow solver using successive shortest paths with potentials.
- * @since - Introduced in v1.7.0
+ * @since Introduced in v1.7.0
  */
 export class MinCostFlow {
     /** v_size := グラフの頂点数 */
@@ -36,11 +36,11 @@ export class MinCostFlow {
      * 頂点`0`〜`n-1`からなる、頂点数`n`のフローネットワークを初期化します。
      *
      * @summary - Create a new `MinCostFlow` instance with `n` vertices.
-     * @since - Introduced in v1.7.0
+     * @since Introduced in v1.7.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V), ただしVは頂点数`n`
+     *     - $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 `n`
      *
      * @example
      * ```ts
@@ -64,11 +64,11 @@ export class MinCostFlow {
      * また、この辺が何番目に追加された辺かを返します。
      *
      * @summary - Add a directed edge with capacity `cap` and unit cost `cost`, returning its edge ID.
-     * @since - Introduced in v1.7.0
+     * @since Introduced in v1.7.0
      *
      * @remarks
      * - 時間計算量
-     *     - amortized O(1), worst O(V), ただしVは頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
+     *     - $\mathrm{amortized}\ O(1)$, $\mathrm{worst}\ O(V)$, ただし $V$ は頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
      *
      * @example
      * ```ts
@@ -77,10 +77,10 @@ export class MinCostFlow {
      * console.log(edgeId); // 0
      * ```
      *
-     * @param from - 辺の始点番号 (0 <= from < n)
-     * @param to - 辺の終点番号 (0 <= to < n, from == toも可)
-     * @param cap - 辺の容量 (0 <= cap, cap ∈ ℤ)
-     * @param cost - 辺の流量1単位あたりのコスト (0 <= cost, cost ∈ ℤ)
+     * @param from - 辺の始点番号 ($0 \le \mathrm{from} < n$)
+     * @param to - 辺の終点番号 ($0 \le \mathrm{to} < n$, $\mathrm{from} = \mathrm{to}$ も可)
+     * @param cap - 辺の容量 ($0 \le \mathrm{cap},\ \mathrm{cap} \in \mathbb{Z}$)
+     * @param cost - 辺の流量1単位あたりのコスト ($0 \le \mathrm{cost},\ \mathrm{cost} \in \mathbb{Z}$)
      * @returns - 何番目に追加された辺か (0-indexed, getEdgeの引数として使用される)
      */
     addEdge(from: number, to: number, cap: number, cost: number): number {
@@ -110,11 +110,11 @@ export class MinCostFlow {
      * 戻り値は、`i`番目の辺が、頂点`from`から`to`を結ぶ容量`cap`・流量1単位あたりコスト`cost`の辺で、現在の流量が`flow`であることを表します。
      *
      * @summary - Get the current state of the `i`-th added edge.
-     * @since - Introduced in v1.7.0
+     * @since Introduced in v1.7.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -149,11 +149,11 @@ export class MinCostFlow {
      * 戻り値の`i`番目の要素は、`i`番目に追加された辺が、頂点`from`から`to`を結ぶ容量`cap`・流量1単位あたりコスト`cost`の辺で、現在の流量が`flow`であることを表します。
      *
      * @summary - Get the current states of all added edges in insertion order.
-     * @since - Introduced in v1.7.0
+     * @since Introduced in v1.7.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(E), ただしEは辺の数
+     *     - $\mathrm{worst}\ O(E)$, ただし $E$ は辺の数
      *
      * @example
      * ```ts
@@ -181,11 +181,11 @@ export class MinCostFlow {
      * - その結果わかった「流量と最小コストの関係」を、折れ線グラフが通る点のリストの形で返します
      *
      * @summary - Compute the piecewise-linear relationship between flow and minimum cost from `s` to `t`.
-     * @since - Introduced in v1.7.0
+     * @since Introduced in v1.7.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(F × (V + E) × log(V + E)), ただしVは頂点の数、Eは辺の数、Fは実際に流した流量
+     *     - $\mathrm{worst}\ O(F (V + E) \log(V + E))$, ただし $V$ は頂点の数、$E$ は辺の数、$F$ は実際に流した流量
      * - 注意点
      *     - 戻り値は`{flow: number[], cost: number[]}`です
      *         - `flow[0]`・`cost[0]`はともに`0`です
@@ -321,11 +321,11 @@ export class MinCostFlow {
      * 戻り値は、実際に流せた流量と、その流量を達成する最小コストです。
      *
      * @summary - Push minimum-cost flow (up to `max`) from `s` to `t`.
-     * @since - Introduced in v1.7.0
+     * @since Introduced in v1.7.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(F × (V + E) × log(V + E)), ただしVは頂点の数、Eは辺の数、Fは実際に流した流量
+     *     - $\mathrm{worst}\ O(F (V + E) \log(V + E))$, ただし $V$ は頂点の数、$E$ は辺の数、$F$ は実際に流した流量
      * - 注意点
      *     - `slope()`や`flow()`をあわせて複数回呼んだときの挙動は未定義です
      *

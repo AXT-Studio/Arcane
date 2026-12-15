@@ -22,8 +22,8 @@ Not all items are necessarily mandatory.
  * <description>
  *
  * @summary - <summary>
- * @since - Introduced in vX.Y.Z
- * @deprecated - Since vX.Y.Z, Use {@link hoge} Instead.
+ * @since Introduced in vX.Y.Z
+ * @deprecated Since vX.Y.Z, Use {@link hoge} Instead.
  *
  * @remarks
  * - 時間計算量
@@ -69,19 +69,20 @@ Not all items are necessarily mandatory.
 ## Rules for Describing Time Complexity
 
 Time complexity must be described accurately and clearly.
-Additionally, since mathematical notation cannot be used, the content must be written in plain text in a way that ensures good readability.
+You may use KaTeX math syntax in JSDoc or other markdown documents.
 
 In the `<time_complexity>` section, you must write it according to the following:
 
 - Specify which of the following is it: worst, a⁢m⁢o⁢r⁢t⁢i⁢z⁢e⁢d, expected, or a⁢v⁢e⁢r⁢a⁢g⁡e.
-- Use O() notation. Ensure proper use of spaces and parentheses to avoid misinterpretation.
-    - ex. `O(N^2)`, `O(N log log N)`, `O(√(N+M))`, `O(max(|V|, |E|))`
+- Write O() notation appropriately using math syntax.
+    - ex. $\mathrm{worst} O(N^2)$, $O(\sqrt{N+M})$
 - Follow this with a brief explanation of the variables in Japanese.
+    - Variables and formulas should be written using math syntax even in explanatory text.
 
-When referring to time complexity in other sections, follow one of the guidelines below:
+When mentioning time complexity in other sections, you can follow one of the guidelines below:
 
-- Include spaces before and after O() notation.
-- Use terms such as "linear time" instead O() notation.
+- Include spaces before and after $O()$ notation.
+- Use terms such as "linear time" instead $O()$ notation.
 
 The correspondence between O() and terms is shown below.
 

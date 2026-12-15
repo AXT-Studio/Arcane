@@ -1,0 +1,147 @@
+---
+---
+
+<section class="arcane-highlights not-content" aria-labelledby="arcane-highlights-heading">
+    <h2 id="arcane-highlights-heading" class="sr-only">Arcane の特徴</h2>
+    <div class="arcane-spec-grid">
+        <div class="arcane-spec-item">
+            <div class="arcane-spec-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7V4h16v3" />
+                    <path d="M9 20h6" />
+                    <path d="M12 4v16" />
+                </svg>
+            </div>
+            <h3>TypeScript ネイティブ &amp; JSR 公開</h3>
+            <p>
+                JSR の Slow Types 規約に準拠した厳密な型定義と日本語 JSDoc を同梱。時間計算量や制約をエディタの補完画面からそのまま確認できます。
+            </p>
+        </div>
+
+        <div class="arcane-spec-item">
+            <div class="arcane-spec-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+            </div>
+            <h3>実践的な高速実装と WASM</h3>
+            <p>
+                TypedArray による省メモリ表現や経路圧縮に加え、<code>ModOpsFast</code> など演算負荷の高い領域では WebAssembly 実装も備えています。
+            </p>
+        </div>
+
+        <div class="arcane-spec-item">
+            <div class="arcane-spec-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z" />
+                    <path d="M12 12 4 7" />
+                    <path d="M12 12l8-5" />
+                    <path d="M12 12v9" />
+                </svg>
+            </div>
+            <h3>0BSD ライセンス &amp; バンドラ対応</h3>
+            <p>
+                Zero-Clause BSD ライセンスで自由に利用可能。コピペ提出が必要なジャッジ環境では
+                <a href="https://github.com/AXT-AyaKoto/axt-arcane-bundler">axt-arcane-bundler</a>
+                を使って必要な部分だけ展開できます。
+            </p>
+        </div>
+    </div>
+</section>
+
+<style>
+    .sr-only {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .arcane-highlights {
+        margin-block: 0 3rem;
+        border-block: 1px solid var(--sl-color-hairline-light);
+    }
+
+    .arcane-spec-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    }
+
+    .arcane-spec-item {
+        padding: 1.5rem 1.35rem;
+        border-block-end: 1px solid var(--sl-color-hairline);
+    }
+
+    .arcane-spec-item:last-child {
+        border-block-end: none;
+    }
+
+    @media (min-width: 50rem) {
+        .arcane-spec-item {
+            border-block-end: none;
+            border-inline-end: 1px solid var(--sl-color-hairline);
+        }
+
+        .arcane-spec-item:last-child {
+            border-inline-end: none;
+        }
+    }
+
+    .arcane-spec-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 2.25rem;
+        block-size: 2.25rem;
+        margin-block-end: 0.9rem;
+        border: 1px solid color-mix(in oklch, var(--sl-color-accent) 40%, var(--sl-color-hairline-light));
+        border-radius: 0.55rem;
+        background-color: var(--sl-color-accent-low);
+        color: var(--sl-color-accent-high);
+    }
+
+    .arcane-spec-icon svg {
+        display: block;
+        inline-size: 1.15rem;
+        block-size: 1.15rem;
+    }
+
+    .arcane-spec-item h3 {
+        margin: 0 0 0.45rem;
+        font-size: 1.02rem;
+        font-weight: 600;
+        color: var(--sl-color-white);
+        line-height: 1.35;
+    }
+
+    .arcane-spec-item p {
+        margin: 0;
+        font-size: var(--sl-text-sm);
+        color: var(--sl-color-gray-2);
+        line-height: 1.65;
+    }
+
+    .arcane-spec-item code {
+        padding: 0.1rem 0.35rem;
+        border: 1px solid var(--sl-color-hairline-light);
+        border-radius: 0.25rem;
+        background-color: var(--sl-color-bg-inline-code);
+        font-family: var(--sl-font-mono);
+        font-size: 0.85em;
+        color: var(--sl-color-gray-1);
+    }
+
+    .arcane-spec-item a {
+        color: var(--sl-color-accent-high);
+        text-underline-offset: 0.2em;
+    }
+
+    .arcane-spec-item a:hover {
+        color: var(--sl-color-white);
+    }
+</style>

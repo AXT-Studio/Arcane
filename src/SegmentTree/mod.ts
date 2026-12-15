@@ -4,10 +4,10 @@
 
 /**
  * セグメント木 (Segment Tree) です。
- * 長さNの配列に対して、要素の1点更新と区間のモノイド積の計算を O(log N) で行うことができます。
+ * 長さ $N$ の配列に対して、要素の1点更新と区間のモノイド積の計算を $O(\log N)$ で行うことができます。
  *
  * @summary - Segment tree supporting point updates and range monoid queries.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @remarks
  * - モノイド積の演算`op`は結合律`op(op(a, b), c) === op(a, op(b, c))`を満たす必要があります。
@@ -32,11 +32,11 @@ export class SegmentTree<T> {
      * 初期値として配列を与えることができます。初期値の長さが`size`に満たない場合、残りの要素は単位元`e`で埋められます。
      *
      * @summary - Create a new `SegmentTree` instance.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(N), ただしNは`size`の値
+     *     - $\mathrm{worst}\ O(N)$, ただし $N$ は `size` の値
      * - 注意点
      *     - `e`がオブジェクトで初期化時に各要素が同じオブジェクトへの参照となってほしくない場合は、自力で初期化する必要があります。
      *
@@ -76,11 +76,11 @@ export class SegmentTree<T> {
      * 配列の`index`番目の要素を`value`に更新します。
      *
      * @summary - Update the element at `index` to `value`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはセグメント木のサイズ
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はセグメント木のサイズ
      *
      * @example
      * ```ts
@@ -107,11 +107,11 @@ export class SegmentTree<T> {
      * 配列の`index`番目の要素を返します。
      *
      * @summary - Get the element at `index`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -130,14 +130,14 @@ export class SegmentTree<T> {
         return this.#tree[index + this.#size];
     }
     /**
-     * 半開区間[left, right)のモノイド積を計算して返します。
+     * 半開区間 $[\mathrm{left}, \mathrm{right})$ のモノイド積を計算して返します。
      *
-     * @summary - Compute the monoid product over `[left, right)`.
-     * @since - Introduced in v1.0.0
+     * @summary - Compute the monoid product over $[\mathrm{left}, \mathrm{right})$.
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはセグメント木のサイズ
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はセグメント木のサイズ
      *
      * @example
      * ```ts
@@ -173,14 +173,14 @@ export class SegmentTree<T> {
         return this.#op(sum_left, sum_right);
     }
     /**
-     * 半開区間[0, n)のモノイド積(すなわち、全要素のモノイド積)を返します。
+     * 半開区間 $[0, n)$ のモノイド積(すなわち、全要素のモノイド積)を返します。
      *
      * @summary - Return the monoid product of all elements.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -200,11 +200,11 @@ export class SegmentTree<T> {
      * セグメント木のサイズを返します。
      *
      * @summary - Get the size of the segment tree.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -218,17 +218,17 @@ export class SegmentTree<T> {
         return this.#originalSize;
     }
     /**
-     * 半開区間[l, r)のモノイド積について、条件fnを満たす最大のrを返します。
+     * 半開区間 $[l, r)$ のモノイド積について、条件 `fn` を満たす最大の $r$ を返します。
      *
-     * @summary - Find the largest `r` such that `fn(query(l, r))` holds.
-     * @since - Introduced in v1.0.0
+     * @summary - Find the largest $r$ such that `fn(query(l, r))` holds.
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはセグメント木のサイズ
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はセグメント木のサイズ
      * - 注意点
-     *     - fn(e)はtrueである必要があり、これを満たさない場合は例外がスローされます。
-     *     - lは0以上size以下である必要があり、これを満たさない場合は例外がスローされます。
+     *     - `fn(e)` は `true` である必要があり、これを満たさない場合は例外がスローされます。
+     *     - $l$ は $0$ 以上 `size` 以下である必要があり、これを満たさない場合は例外がスローされます。
      *
      * @example
      * ```ts
@@ -239,11 +239,11 @@ export class SegmentTree<T> {
      * console.log(maxRight); // => 1 (index 0の値は10で条件を満たすが、index 1の値は20で条件を満たさないため)
      * ```
      *
-     * @param l - 区間の左端 (0-indexed, 含む, 0以上size以下)
+     * @param l - 区間の左端 (0-indexed, 含む, $0$ 以上 `size` 以下)
      * @param fn - 条件を表す関数
-     * @returns - 条件fnを満たす最大のr (最大でsize)
-     * @throws {RangeError} - lが0未満またはsizeより大きい場合
-     * @throws {Error} - fn(e)がfalseの場合
+     * @returns - 条件 `fn` を満たす最大の $r$ (最大で `size`)
+     * @throws {RangeError} - $l$ が $0$ 未満または `size` より大きい場合
+     * @throws {Error} - `fn(e)` が `false` の場合
      */
     maxRight(l: number, fn: (product: T) => boolean): number {
         if (l < 0 || l > this.#originalSize) {
@@ -282,17 +282,17 @@ export class SegmentTree<T> {
         return this.#originalSize;
     }
     /**
-     * 半開区間[l, r)のモノイド積について、条件fnを満たす最小のlを返します。
+     * 半開区間 $[l, r)$ のモノイド積について、条件 `fn` を満たす最小の $l$ を返します。
      *
-     * @summary - Find the smallest `l` such that `fn(query(l, r))` holds.
-     * @since - Introduced in v1.0.0
+     * @summary - Find the smallest $l$ such that `fn(query(l, r))` holds.
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log N), ただしNはセグメント木のサイズ
+     *     - $\mathrm{worst}\ O(\log N)$, ただし $N$ はセグメント木のサイズ
      * - 注意点
-     *     - fn(e)はtrueである必要があり、これを満たさない場合は例外がスローされます。
-     *     - rは0以上size以下である必要があり、これを満たさない場合は例外がスローされます。
+     *     - `fn(e)` は `true` である必要があり、これを満たさない場合は例外がスローされます。
+     *     - $r$ は $0$ 以上 `size` 以下である必要があり、これを満たさない場合は例外がスローされます。
      *
      * @example
      * ```ts
@@ -303,11 +303,11 @@ export class SegmentTree<T> {
      * console.log(minLeft); // => 1 (index 1の値は20で条件を満たすが、index 0の値は10で条件を満たさないため)
      * ```
      *
-     * @param r - 区間の右端 (0-indexed, 含まない, 0以上size以下)
+     * @param r - 区間の右端 (0-indexed, 含まない, $0$ 以上 `size` 以下)
      * @param fn - 条件を表す関数
-     * @returns - 条件fnを満たす最小のl (最小で0)
-     * @throws {RangeError} - rが0未満またはsizeより大きい場合
-     * @throws {Error} - fn(e)がfalseの場合
+     * @returns - 条件 `fn` を満たす最小の $l$ (最小で $0$)
+     * @throws {RangeError} - $r$ が $0$ 未満または `size` より大きい場合
+     * @throws {Error} - `fn(e)` が `false` の場合
      */
     minLeft(r: number, fn: (product: T) => boolean): number {
         if (r < 0 || r > this.#originalSize) {

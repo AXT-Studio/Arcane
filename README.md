@@ -1,11 +1,15 @@
 # AyaExpTech Arcane
 
+<p align="center">
+  <img width="256" height="256" src="https://axtech.dev/icons/AyaExpTech/arcane.svg" />
+</p>
+
 AyaExpTech Arcane (`/éɪéksték ɑːkéin/`のように発音)は、主に競技プログラミングに向けた、データ構造やアルゴリズムを提供するTypeScriptライブラリです。
 
 ## License
 
-copyright (c) 2026- Ayasaka-Koto(AyaExpTech).  
-Released under the [Zero-Clause BSD License](LICENSE).
+copyright (c) 2026- **Ayasaka-Koto (AyaExpTech)**.  
+This project is licensed under the **Zero-Clause BSD License**. See the [LICENSE](./LICENSE) file for details.
 
 > [!NOTE]
 > 必須ではないですが、もし本ライブラリが役に立ったのであれば、謝辞等で本ライブラリに言及していただけると嬉しいです。
@@ -16,22 +20,22 @@ Released under the [Zero-Clause BSD License](LICENSE).
 > This is a non-binding request, not a condition of the license.
 
 > [!NOTE]
-> 各ファイルの編集者(AI利用の有無)について
+> このリポジトリは、ライブラリ本体を(ほぼ)人間が、それ以外を概ねAI Agentsが制作しています。
 >
-> - `tests/`内の各テストファイルは、以下のAI Agentsを用いて作成し、一部人の手を加えています
->     - Grok 4.7 (Cursor)
->     - GPT-6 Astra (Codex)
->     - GPT-6.1 Sol (Codex)
->     - Gemini 4 Neon/Hydrogen (Antigravity)
-> - それ以外の各ファイルは、原則として人間(Ayasaka-Koto)が作成しています。ただし、以下の例外を含みます
+> - `src/`内の各ファイルは、原則として人間(Ayasaka-Koto)が作成しています。ただし、以下の例外を含みます
 >     - 数行程度の自明な実装で、人間が書いてもAIが書いても同じコードを書くであろうと予想し、実際そうであったもの ("リッチなコピペ"としての利用)
 >     - 一部のJSDoc `@example`のコード
->     - 各ファイルのコードを実装するための、アルゴリズムなどの学習 (主にPerplexity Education Proの"ステップバイステップで学ぶ"を利用しています)
+>     - 各ファイルのコードを実装するための、アルゴリズムなどの学習
+> - `tests/`内の各ファイルは、AI Agentsを用いて作成し、一部人の手を加えています
+> - `docs/`内の各ファイルは、その仕組みをAI Agentsを用いて構築し、ドキュメント文章を人力で執筆しています
 
-> [!TIP]
-> コードを直接コピペしないと使えない環境については、[AXT-AyaKoto/axt-arcane-bundler](https://github.com/AXT-AyaKoto/axt-arcane-bundler)を使用することができます。  
-> 自動で出典コメントが付与されるほか、JavaScriptへの変換(Type Stripping)を一緒に行う機能もあります。
-> 詳細は[`AXT-AyaKoto/axt-arcane-bundler`のリポジトリ・README](https://github.com/AXT-AyaKoto/axt-arcane-bundler)などを参照してください。
+## Usage
+
+以下のリソースを参照してください。
+
+- [ドキュメントサイト (GitHub Pages)](https://axt-studio.github.io/Arcane/)
+- JSDocコメント
+- [JSRのドキュメントページ](https://jsr.io/@ayaexptech/arcane/doc)
 
 ## Usage
 
@@ -58,6 +62,11 @@ Released under the [Zero-Clause BSD License](LICENSE).
     import { BinarySearch } from "@ayaexptech/arcane";
     ```
 
+> [!TIP]
+> コードを直接コピペしないと使えない環境については、[AXT-AyaKoto/axt-arcane-bundler](https://github.com/AXT-AyaKoto/axt-arcane-bundler)を使用することができます。  
+> 自動で出典コメントが付与されるほか、JavaScriptへの変換(Type Stripping)を一緒に行う機能もあります。
+> 詳細は[`AXT-AyaKoto/axt-arcane-bundler`のリポジトリ・README](https://github.com/AXT-AyaKoto/axt-arcane-bundler)などを参照してください。
+
 ## Contributing
 
 - バグ報告: [GitHub Issues](https://github.com/AXT-Studio/Arcane/issues)
@@ -68,5 +77,6 @@ Released under the [Zero-Clause BSD License](LICENSE).
 以下は開発者(Ayasaka-Koto)向けのメモです。
 
 - Vite+入れてるので`vp fmt`, `vp lint`, `vp test`, `vp check`が使えます
-- Slow-typeの確認: `vp run test:jsr`
-- JSR Doc Preview: `vp run test:doc`
+- Check Slow-type: `vp run test:jsr`
+- Self-documentation Dev Server: `vp -C docs run dev`
+- JSR Docs Preview: `vp run test:doc`

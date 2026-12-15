@@ -19,7 +19,7 @@ type GridIndexBases<T extends readonly number[]> = {
  * 主に多次元配列を扱うための、添字の平坦化・復元を行うためのユーティリティとなるクラスです。
  *
  * @summary - Multi-dimensional grid coordinate and flat index converter.
- * @since - Introduced in v2.3.0
+ * @since Introduced in v2.3.0
  *
  * @template T - 各次元の長さを表すタプル型
  */
@@ -37,11 +37,11 @@ export class GridIndex<T extends readonly number[]> {
      * 新しいGridIndexインスタンスを生成します。
      *
      * @summary - Create a new `GridIndex` instance.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(d), ただしdは次元数
+     *     - $\mathrm{worst}\ O(d)$, ただし $d$ は次元数
      *
      * @example 2次元, 1-indexedの場合
      * ```ts
@@ -78,14 +78,14 @@ export class GridIndex<T extends readonly number[]> {
 
     /**
      * 各次元の座標から、平坦化後の添字を取得します。
-     * 返される添字は、0以上shapeの総積未満の整数です。
+     * 返される添字は、$0$ 以上 `shape` の総積未満の整数です。
      *
      * @summary - Convert multi-dimensional coordinates to a flat index.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(d), ただしdは次元数
+     *     - $\mathrm{worst}\ O(d)$, ただし $d$ は次元数
      *
      * @example
      * ```ts
@@ -93,8 +93,8 @@ export class GridIndex<T extends readonly number[]> {
      * console.log(grid.indexOf(1, 2, 3)); // 321
      * ```
      *
-     * @param coords - 各次元の座標。i番目(0-indexed)の引数はbases[i]以上shape[i]+bases[i]未満の整数 (そうでない場合の動作は未定義)
-     * @returns - 1次元に平坦化された添字 (0以上shapeの総積未満の整数)
+     * @param coords - 各次元の座標。$i$ 番目(0-indexed)の引数は `bases[i]` 以上 `shape[i] + bases[i]` 未満の整数 (そうでない場合の動作は未定義)
+     * @returns - 1次元に平坦化された添字 ($0$ 以上 `shape` の総積未満の整数)
      */
     indexOf(...coords: GridIndexPosition<T>): number {
         let index = 0;
@@ -108,11 +108,11 @@ export class GridIndex<T extends readonly number[]> {
      * 平坦化された添字から、各次元の座標を取得します。
      *
      * @summary - Convert a flat index to multi-dimensional coordinates.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(d), ただしdは次元数
+     *     - $\mathrm{worst}\ O(d)$, ただし $d$ は次元数
      *
      * @example
      * ```ts
@@ -120,7 +120,7 @@ export class GridIndex<T extends readonly number[]> {
      * console.log(grid.positionOf(321)); // [1, 2, 3]
      * ```
      *
-     * @param index - 平坦化された添字 (0以上shapeの総積未満の整数を期待、そうでない場合の動作は未定義)
+     * @param index - 平坦化された添字 ($0$ 以上 `shape` の総積未満の整数を期待、そうでない場合の動作は未定義)
      * @returns - 各次元の座標
      */
     positionOf(index: number): GridIndexPosition<T> {
@@ -141,11 +141,11 @@ export class GridIndex<T extends readonly number[]> {
      * 指定された座標が、このグリッドの範囲内にあるかどうかを判定します。
      *
      * @summary - Check whether the given coordinates lie within the grid bounds.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(d), ただしdは次元数
+     *     - $\mathrm{worst}\ O(d)$, ただし $d$ は次元数
      *
      * @example
      * ```ts
@@ -173,12 +173,12 @@ export class GridIndex<T extends readonly number[]> {
      * 隣接の判定条件として、最大で何次元を動いてよいかを指定することができます。
      *
      * @summary - Return flat indexes of cells adjacent to the specified cell within the grid.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
-     *     - 一般に: worst O(Σ_{m=1..c} (2^m × dCm)), ただしdは次元数、cは引数`connectivity`
-     *     - 全方向を列挙する場合(c=d): worst O(3^d)
+     *     - 一般に: $\mathrm{worst}\ O(\sum_{m=1}^{c} (2^m \times {}_d\mathrm{C}_m))$, ただし $d$ は次元数、$c$ は引数 `connectivity`
+     *     - 全方向を列挙する場合($c = d$): $\mathrm{worst}\ O(3^d)$
      *
      * @example
      * ```ts
@@ -193,9 +193,9 @@ export class GridIndex<T extends readonly number[]> {
      * ```
      *
      * @param index - 基準とするマスの(平坦化後の)添字
-     * @param connectivity - 最大で何次元動いてよいか。1以上このグリッドの次元数以下の整数。
-     * @returns - indexに隣接するマスの添字の一覧。(順番はとくに保証なし)
-     * @throws {RangeError} - connectivityが1以上このグリッドの次元数以下でないか、indexがこのグリッドの範囲外である場合
+     * @param connectivity - 最大で何次元動いてよいか。$1$ 以上このグリッドの次元数以下の整数。
+     * @returns - `index` に隣接するマスの添字の一覧。(順番はとくに保証なし)
+     * @throws {RangeError} - `connectivity` が $1$ 以上このグリッドの次元数以下でないか、`index` がこのグリッドの範囲外である場合
      */
     getAdjacentCellIndexes(index: number, connectivity: number): number[] {
         // エラーハンドリングは先にやる
@@ -289,11 +289,11 @@ export class GridIndex<T extends readonly number[]> {
      * インスタンス作成時に指定した各次元の長さを配列で返します。
      *
      * @summary - Get the length of each dimension.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -311,11 +311,11 @@ export class GridIndex<T extends readonly number[]> {
      * インスタンス作成時に指定した各次元の先頭の座標を配列で返します。
      *
      * @summary - Get the starting index (origin) of each dimension.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -333,11 +333,11 @@ export class GridIndex<T extends readonly number[]> {
      * このインスタンスが扱うグリッドが持つマスの数を返します。
      *
      * @summary - Get the total number of cells in the grid.
-     * @since - Introduced in v2.3.0
+     * @since Introduced in v2.3.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts

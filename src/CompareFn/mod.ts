@@ -6,18 +6,18 @@
  * ECMAScriptのArray#sort()や本ライブラリのBinarySearchで要求される比較関数をまとめたユーティリティクラスです。
  *
  * @summary - Utility class providing common `compareFn`s.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  */
 export class CompareFn {
     /**
      * 「数値の昇順」で比較するための比較関数です。
      *
      * @summary - Compare two numbers in ascending order.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example Array#sort()の比較関数として使用する例
      * ```ts
@@ -38,11 +38,11 @@ export class CompareFn {
      * 「数値の降順」で比較するための比較関数です。
      *
      * @summary - Compare two numbers in descending order.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example Array#sort()の比較関数として使用する例
      * ```ts
@@ -64,11 +64,11 @@ export class CompareFn {
      * 「文字列の辞書順」(Unicode Code Unit 昇順) で比較します。
      *
      * @summary - Compare two values in ascending Unicode code unit order.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|A| + |B|), ただし|A|, |B|はそれぞれ`String(a)`, `String(b)`の長さ
+     *     - $\mathrm{worst}\ O(|A| + |B|)$, ただし $|A|, |B|$ はそれぞれ `String(a)`, `String(b)` の長さ
      *
      * @example Array#sort()の比較関数として使用する例
      * ```ts
@@ -91,11 +91,11 @@ export class CompareFn {
      * 「文字列の辞書順の逆順」(Unicode Code Unit 降順) で比較します。
      *
      * @summary - Compare two values in descending Unicode code unit order.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|A| + |B|), ただし|A|, |B|はそれぞれ`String(a)`, `String(b)`の長さ
+     *     - $\mathrm{worst}\ O(|A| + |B|)$, ただし $|A|, |B|$ はそれぞれ `String(a)`, `String(b)` の長さ
      *
      * @example Array#sort()の比較関数として使用する例
      * ```ts

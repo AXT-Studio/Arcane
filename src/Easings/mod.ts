@@ -6,18 +6,18 @@
  * 3次ベジェ曲線によるイージングに関する計算を行うためのユーティリティクラスです。
  *
  * @summary - Utility class for cubic Bezier easing calculations.
- * @since - Introduced in v1.2.0
+ * @since Introduced in v1.2.0
  *
  * @remarks
- * - 曲線は4つの実数の組(c1x, c1y, c2x, c2y)によって表されます。
- *     - 「(0, 0), (c1x, c1y), (c2x, c2y), (1, 1)の4点を制御点とする3次ベジェ曲線」を表します。
- * - c1x, c1y, c2x, c2yは、0以上1以下である必要があります。
- *     - CSS cubic-bezier()では制御点のy座標に制限はありませんが、このクラスではy座標にも制限が存在することに注意してください。
+ * - 曲線は4つの実数の組 $(c_{1x}, c_{1y}, c_{2x}, c_{2y})$ によって表されます。
+ *     - $(0, 0), (c_{1x}, c_{1y}), (c_{2x}, c_{2y}), (1, 1)$ の4点を制御点とする3次ベジェ曲線を表します。
+ * - $c_{1x}, c_{1y}, c_{2x}, c_{2y}$ は、$0$ 以上 $1$ 以下である必要があります。
+ *     - CSS `cubic-bezier()` では制御点の $y$ 座標に制限はありませんが、このクラスでは $y$ 座標にも制限が存在することに注意してください。
  *     - この制限により、このクラスでは「跳ね返り効果をもつイージング」を扱うことができません。
  * - 計算結果について、その許容誤差の目安を指定することができます。
- *     - デフォルトでは10^(-6) (1e-6)となっています。
- *     - 最大でepsの1.5倍程度の誤差が出ます。
- *     - あまりepsを小さくしすぎると無限ループするため注意してください。
+ *     - デフォルトでは $10^{-6}$ (`1e-6`)となっています。
+ *     - 最大で $\mathrm{eps}$ の $1.5$ 倍程度の誤差が出ます。
+ *     - あまり `eps` を小さくしすぎると無限ループするため注意してください。
  */
 export class CubicBezierEasing {
     /**
@@ -25,7 +25,7 @@ export class CubicBezierEasing {
      * イージングの名称は概ねpostcss-easingsと同じものがついています。
      *
      * @summary - Preset control points for common easing curves.
-     * @since - Introduced in v1.2.0
+     * @since Introduced in v1.2.0
      *
      * @example
      * ```ts
@@ -102,13 +102,13 @@ export class CubicBezierEasing {
      * xが0以下である場合は0を、1以上である場合は1を返します。
      *
      * @summary - Apply a cubic Bezier easing function to `x`.
-     * @since - Introduced in v1.2.0
+     * @since Introduced in v1.2.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log(1 / eps)), ただしepsは許容誤差の目安
+     *     - $\mathrm{worst}\ O(\log(1 / \mathrm{eps}))$, ただし $\mathrm{eps}$ は許容誤差の目安
      * - 注意点
-     *     - epsを小さくしすぎると無限ループするため注意してください
+     *     - `eps` を小さくしすぎると無限ループするため注意してください
      *
      * @example
      * ```ts
@@ -133,13 +133,13 @@ export class CubicBezierEasing {
      * yが0以下である場合は0を、1以上である場合は1を返します。
      *
      * @summary - Invert a cubic Bezier easing function for `y`.
-     * @since - Introduced in v1.2.0
+     * @since Introduced in v1.2.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log(1 / eps)), ただしepsは許容誤差の目安
+     *     - $\mathrm{worst}\ O(\log(1 / \mathrm{eps}))$, ただし $\mathrm{eps}$ は許容誤差の目安
      * - 注意点
-     *     - epsを小さくしすぎると無限ループするため注意してください
+     *     - `eps` を小さくしすぎると無限ループするため注意してください
      *
      * @example
      * ```ts

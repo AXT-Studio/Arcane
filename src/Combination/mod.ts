@@ -11,8 +11,8 @@ import { ModOps } from "../ModOps/mod.ts";
 /**
  * 組み合わせ(二項係数)を計算するためのクラスです。
  *
- * @summary - Binomial coefficient (nCk mod p) calculator.
- * @since - Introduced in v1.0.0
+ * @summary - Binomial coefficient (${}_n\mathrm{C}_k \bmod p$) calculator.
+ * @since Introduced in v1.0.0
  */
 export class Combination {
     #modOps: ModOps;
@@ -22,14 +22,14 @@ export class Combination {
     #ifact: bigint[];
 
     /**
-     * nCk mod p (ただし、1 <= k <= n <= max, n < p, pは素数)を計算するためのクラスを生成します。
+     * ${}_n\mathrm{C}_k \bmod p$ (ただし、$1 \le k \le n \le \mathrm{max}$, $n < p$, $p$ は素数)を計算するためのクラスを生成します。
      *
-     * @summary - Create a new `Combination` instance (nCk mod p calculator).
-     * @since - Introduced in v1.0.0
+     * @summary - Create a new `Combination` instance (${}_n\mathrm{C}_k \bmod p$ calculator).
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(max + log p), ただしmax, pはconstructorの引数として指定した値
+     *     - $\mathrm{worst}\ O(\mathrm{max} + \log p)$, ただし $\mathrm{max}, p$ は `constructor` の引数として指定した値
      *
      * @example
      * ```ts
@@ -37,8 +37,8 @@ export class Combination {
      * ```
      *
      * @param p - 法(素数)
-     * @param max - n, kの最大値
-     * @throws {Error} - `p`が0以下の場合、または`max!`と`p`が互いに素でない場合
+     * @param max - $n, k$ の最大値
+     * @throws {Error} - `p` が $0$ 以下の場合、または $\mathrm{max}!$ と `p` が互いに素でない場合
      */
     constructor(p: bigint, max: bigint) {
         this.#modOps = new ModOps(p);
@@ -60,14 +60,14 @@ export class Combination {
     }
 
     /**
-     * nCk mod pを計算します。
+     * ${}_n\mathrm{C}_k \bmod p$ を計算します。
      *
-     * @summary - Compute nCk mod p.
-     * @since - Introduced in v1.0.0
+     * @summary - Compute ${}_n\mathrm{C}_k \bmod p$.
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -77,7 +77,7 @@ export class Combination {
      *
      * @param n - 整数
      * @param k - 整数
-     * @returns - nCk mod p
+     * @returns - ${}_n\mathrm{C}_k \bmod p$
      */
     get(n: number, k: number): bigint {
         if (n < k) return 0n;

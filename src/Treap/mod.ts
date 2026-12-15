@@ -39,7 +39,7 @@ class TreapNode<K, V> {
  * 平衡二分探索木の一種であるTreapを実装したクラスです。
  *
  * @summary - Treap (randomized balanced binary search tree) key-value map.
- * @since - Introduced in v1.0.0
+ * @since Introduced in v1.0.0
  *
  * @template K - キーの型
  * @template V - 値の型
@@ -49,7 +49,7 @@ export class Treap<K, V> {
      * 根となるノード
      *
      * @summary - Root node of the treap.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      */
     root: TreapNode<K, V> | null;
     /** キーを比較するための関数。aがbより先なら負、aがbより後なら正、順序が等しいなら0を返す。 */
@@ -59,11 +59,11 @@ export class Treap<K, V> {
      * 新しいTreapインスタンスを生成します。
      *
      * @summary - Create a new `Treap` instance.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -212,11 +212,11 @@ export class Treap<K, V> {
      * すでに同じキーが存在する場合は、その値を上書きします。
      *
      * @summary - Insert or update a key-value pair in the treap.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -249,11 +249,11 @@ export class Treap<K, V> {
      * そのキーが存在しない場合は何もしません。
      *
      * @summary - Remove the entry with the specified key from the treap.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -279,11 +279,11 @@ export class Treap<K, V> {
      * そのキーが存在しない場合は`undefined`を返します。
      *
      * @summary - Get the value associated with the specified key.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -308,11 +308,11 @@ export class Treap<K, V> {
      * そのようなキーが存在しない場合は`undefined`を返します。
      *
      * @summary - Find the smallest entry with a key greater than or equal to `key`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -367,11 +367,11 @@ export class Treap<K, V> {
      * そのようなキーが存在しない場合は`undefined`を返します。
      *
      * @summary - Find the smallest entry with a key strictly greater than `key`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -419,11 +419,11 @@ export class Treap<K, V> {
      * そのようなキーが存在しない場合は`undefined`を返します。
      *
      * @summary - Find the largest entry with a key less than or equal to `key`.
-     * @since - Introduced in v2.0.0
+     * @since Introduced in v2.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -468,11 +468,11 @@ export class Treap<K, V> {
      * そのような要素が存在しない場合は`undefined`を返します。
      *
      * @summary - Return the `k`-th smallest key-value pair (0-indexed).
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      * - 注意点
      *     - kは0以上である必要があり、これを満たさない場合は例外がスローされます。
      *     - kがTreap内の要素数以上の場合は`undefined`を返します。
@@ -519,12 +519,12 @@ export class Treap<K, V> {
     /**
      * このTreap内にある、キーがkey(未満|以下|以上|超過)の要素の数を取得します。
      *
-     * @summary - Count elements whose keys are `<`, `<=`, `>`, and `>=` `key`.
-     * @since - Introduced in v1.0.0
+     * @summary - Count elements whose keys are $<$, $\le$, $>$, and $\ge$ `key`.
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - expected O(log N), ただしNはTreap内の要素数
+     *     - $\mathrm{expected}\ O(\log N)$, ただし $N$ は `Treap` 内の要素数
      *
      * @example
      * ```ts
@@ -592,11 +592,11 @@ export class Treap<K, V> {
      * このイテレーターは、Treap内の要素を{ key, value }の形でyieldします。
      *
      * @summary - Iterate over all key-value pairs in ascending key order.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - 全要素の反復: expedted O(N log N), worst O(N^2), ただしNは要素数 (※yieldの再帰呼び出しのコスト)
+     *     - 全要素の反復: $\mathrm{expected}\ O(N \log N)$, $\mathrm{worst}\ O(N^2)$, ただし $N$ は要素数 (※yieldの再帰呼び出しのコスト)
      * - 注意点
      *     - イテレーターは、Treap内の要素をキーの昇順で列挙します。
      *     - イテレーターは、Treap内の要素を{ key, value }の形でyieldします。
@@ -644,11 +644,11 @@ export class Treap<K, V> {
      * Treap全体の要素数を取得します。
      *
      * @summary - Get the number of elements in the treap.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts

@@ -7,29 +7,29 @@
  * 0-indexedと1-indexedの両方に対応するため、コンストラクタ引数`i`でどちらの形式を使用するかを指定します。
  *
  * @summary - 2D grid coordinate and flat index converter.
- * @since - Introduced in v1.0.0
- * @deprecated - Since v2.3.0, Use {@link GridIndex} Instead.
+ * @since Introduced in v1.0.0
+ * @deprecated Since v2.3.0, Use {@link GridIndex} Instead.
  */
 export class GridIndex2D {
     /**
      * グリッドの高さ
      *
      * @summary - Height of the grid.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      */
     readonly H: number;
     /**
      * グリッドの幅
      *
      * @summary - Width of the grid.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      */
     readonly W: number;
     /**
      * 座標の開始値。(0-indexedか1-indexedかを指定する。)
      *
      * @summary - Base coordinate index (`0` or `1`).
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      */
     readonly base: 0 | 1;
 
@@ -37,13 +37,13 @@ export class GridIndex2D {
      * 新しいGridIndex2Dインスタンスを生成します。
      *
      * @summary - Create a new `GridIndex2D` instance.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      * - 注意点
-     *     - 1-indexedの例では、左上が`(1, 1)`、右下が(5, 3)であるような、5行3列のグリッドについて考えることを宣言します。
+     *     - 1-indexedの例では、左上が `(1, 1)`、右下が `(5, 3)` であるような、5行3列のグリッドについて考えることを宣言します。
      *
      * @example 1-indexedの場合
      * ```ts
@@ -76,14 +76,14 @@ export class GridIndex2D {
 
     /**
      * 2次元座標から1次元のインデックスを取得します。
-     * 返されるインデックスは0以上HW未満の整数です。
+     * 返されるインデックスは $0$ 以上 $HW$ 未満の整数です。
      *
      * @summary - Convert 2D coordinates `(r, c)` to a 1D index.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -101,7 +101,7 @@ export class GridIndex2D {
      *
      * @param r - 行 (上から何行目か)
      * @param c - 列 (左から何列目か)
-     * @returns - 1次元のインデックス(0以上HW未満の整数)
+     * @returns - 1次元のインデックス($0$ 以上 $HW$ 未満の整数)
      */
     indexOf(r: number, c: number): number {
         return (r - this.base) * this.W + (c - this.base);
@@ -111,11 +111,11 @@ export class GridIndex2D {
      * 1次元のインデックスから2次元座標を取得します。
      *
      * @summary - Convert a 1D index to 2D coordinates `[r, c]`.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -143,11 +143,11 @@ export class GridIndex2D {
      * 隣接の条件に、4近傍(上下左右)と8近傍(斜めも含む)のどちらかを指定することができます。
      *
      * @summary - Return 1D indexes of cells adjacent to the specified cell within the grid.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts
@@ -194,11 +194,11 @@ export class GridIndex2D {
      * (r, c)がこのグリッド内にあるかどうかを判定します。
      *
      * @summary - Check whether coordinates `(r, c)` are inside the grid.
-     * @since - Introduced in v1.0.0
+     * @since Introduced in v1.0.0
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1)
+     *     - $\mathrm{worst}\ O(1)$
      *
      * @example
      * ```ts

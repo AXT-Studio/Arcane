@@ -1,0 +1,543 @@
+---
+interface ModuleLink {
+    name: string;
+    slug: string;
+}
+
+interface ModuleCategory {
+    id: string;
+    title: string;
+    description: string;
+    complexity: string;
+    modules: ModuleLink[];
+}
+
+const base = "/Arcane/api/classes";
+
+const categories: ModuleCategory[] = [
+    {
+        id: "trees",
+        title: "区間クエリ・木構造",
+        description: "1点更新・区間取得から遅延伝播、平衡二分探索木による区間反転まで。",
+        complexity: "O(log N)",
+        modules: [
+            { name: "SegmentTree", slug: "segmenttree" },
+            { name: "LazySegmentTree", slug: "lazysegmenttree" },
+            { name: "SparseTable", slug: "sparsetable" },
+            { name: "LazyReversibleRBST", slug: "lazyreversiblerbst" },
+            { name: "Treap", slug: "treap" },
+        ],
+    },
+    {
+        id: "graphs",
+        title: "グラフ・フロー・2-SAT",
+        description: "有向・無向・重み付きグラフ表現に加え、最大流・最小費用流・2-SAT を収録。",
+        complexity: "V, E",
+        modules: [
+            { name: "DirectedGraph", slug: "directedgraph" },
+            { name: "UndirectedGraph", slug: "undirectedgraph" },
+            { name: "WeightedDirectedGraph", slug: "weighteddirectedgraph" },
+            { name: "WeightedUndirectedGraph", slug: "weightedundirectedgraph" },
+            { name: "MaxFlow", slug: "maxflow" },
+            { name: "MinCostFlow", slug: "mincostflow" },
+            { name: "TwoSAT", slug: "twosat" },
+        ],
+    },
+    {
+        id: "structures",
+        title: "基本データ構造・集合",
+        description: "Union-Find、優先度付きキュー、両端キュー、区間集合を型安全に扱えます。",
+        complexity: "O(α(N))",
+        modules: [
+            { name: "DisjointSet", slug: "disjointset" },
+            { name: "BinaryHeap", slug: "binaryheap" },
+            { name: "BinaryHeapLite", slug: "binaryheaplite" },
+            { name: "Deque", slug: "deque" },
+            { name: "IntervalSet", slug: "intervalset" },
+            { name: "UniqueID", slug: "uniqueid" },
+        ],
+    },
+    {
+        id: "math",
+        title: "数学・整数論・NTT",
+        description: "mod 演算(WASM高速版あり)、二項係数、線形篩、NTT 畳み込みを提供。",
+        complexity: "O(N log N)",
+        modules: [
+            { name: "ModOps", slug: "modops" },
+            { name: "ModOpsFast", slug: "modopsfast" },
+            { name: "Combination", slug: "combination" },
+            { name: "Convolution", slug: "convolution" },
+            { name: "LinearSieve", slug: "linearsieve" },
+            { name: "ExtendedMath", slug: "extendedmath" },
+        ],
+    },
+    {
+        id: "strings",
+        title: "文字列・探索・列挙",
+        description: "ローリングハッシュ、文字列操作、二分探索、比較関数・順列などの列挙ヘルパー。",
+        complexity: "O(log N)",
+        modules: [
+            { name: "RollingHash", slug: "rollinghash" },
+            { name: "StringOperations", slug: "stringoperations" },
+            { name: "BinarySearch", slug: "binarysearch" },
+            { name: "CompareFn", slug: "comparefn" },
+            { name: "Iteration", slug: "iteration" },
+        ],
+    },
+    {
+        id: "geometry",
+        title: "グリッド・幾何・ユーティリティ",
+        description: "多次元・2次元グリッドの座標変換、整数/浮動小数点2Dベクトル、イージング。",
+        complexity: "O(1)",
+        modules: [
+            { name: "GridIndex", slug: "gridindex" },
+            { name: "GridIndex2D", slug: "gridindex2d" },
+            { name: "Vector2DInt", slug: "vector2dint" },
+            { name: "Vector2DFloat", slug: "vector2dfloat" },
+            { name: "CubicBezierEasing", slug: "cubicbeziereasing" },
+        ],
+    },
+];
+---
+
+<section class="arcane-showcase not-content" aria-labelledby="arcane-showcase-heading">
+    <div class="arcane-section-header">
+        <div>
+            <h2 id="arcane-showcase-heading">主な収録モジュール</h2>
+            <p class="arcane-section-lead">
+                競技プログラミングで頻出するクラスを多数収録。<br>
+                各クラス名から API リファレンスへ直接移動できます。
+            </p>
+        </div>
+        <a href="/Arcane/api/readme/" class="arcane-all-link">すべての API を見る</a>
+    </div>
+
+    <div class="arcane-bento">
+        {
+            categories.map((cat) => (
+                <article class="arcane-card">
+                    <div class="arcane-diagram" aria-hidden="true">
+                        <span class="arcane-complexity">{cat.complexity}</span>
+
+                        {cat.id === "trees" && (
+                            <svg viewBox="0 0 280 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                {/* Segment tree edges */}
+                                <path
+                                    d="M140 22 L78 56 M140 22 L202 56 M78 56 L46 92 M78 56 L110 92 M202 56 L170 92 M202 56 L234 92"
+                                    class="svg-edge"
+                                />
+                                {/* Active query path */}
+                                <path d="M140 22 L78 56 L110 92 M140 22 L202 56 L170 92" class="svg-edge-active" />
+                                {/* Query range bracket */}
+                                <path d="M98 106 H182" class="svg-range" />
+                                <circle cx="98" cy="106" r="2.2" class="svg-range-dot" />
+                                <circle cx="182" cy="106" r="2.2" class="svg-range-dot" />
+                                {/* Nodes */}
+                                <rect x="122" y="12" width="36" height="20" rx="5" class="svg-node" />
+                                <rect x="60" y="46" width="36" height="20" rx="5" class="svg-node" />
+                                <rect x="184" y="46" width="36" height="20" rx="5" class="svg-node" />
+                                <rect x="30" y="82" width="32" height="18" rx="4" class="svg-node" />
+                                <rect x="94" y="82" width="32" height="18" rx="4" class="svg-node-active" />
+                                <rect x="154" y="82" width="32" height="18" rx="4" class="svg-node-active" />
+                                <rect x="218" y="82" width="32" height="18" rx="4" class="svg-node" />
+                            </svg>
+                        )}
+
+                        {cat.id === "graphs" && (
+                            <svg viewBox="0 0 280 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                {/* Background edges */}
+                                <path d="M44 58 L112 28 L178 28 L236 58" class="svg-edge" />
+                                <path d="M44 58 L112 88 L178 88 L236 58" class="svg-edge" />
+                                <path d="M112 28 L112 88 M178 28 L178 88 M112 88 L178 28" class="svg-edge" />
+                                {/* Highlighted flow path s -> u -> v -> t */}
+                                <path d="M44 58 L112 28 L178 88 L236 58" class="svg-edge-active" />
+                                {/* Vertices */}
+                                <circle cx="44" cy="58" r="10" class="svg-node-active" />
+                                <circle cx="112" cy="28" r="8.5" class="svg-node-accent" />
+                                <circle cx="112" cy="88" r="8.5" class="svg-node" />
+                                <circle cx="178" cy="28" r="8.5" class="svg-node" />
+                                <circle cx="178" cy="88" r="8.5" class="svg-node-accent" />
+                                <circle cx="236" cy="58" r="10" class="svg-node-active" />
+                                <text x="44" y="61.5" text-anchor="middle" class="svg-label-strong">s</text>
+                                <text x="236" y="61.5" text-anchor="middle" class="svg-label-strong">t</text>
+                            </svg>
+                        )}
+
+                        {cat.id === "structures" && (
+                            <svg viewBox="0 0 280 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                {/* Disjoint set clusters */}
+                                <ellipse cx="84" cy="60" rx="54" ry="38" class="svg-cluster" />
+                                <ellipse cx="196" cy="60" rx="50" ry="36" class="svg-cluster-accent" />
+                                {/* Union bridge */}
+                                <path d="M138 60 H146" class="svg-edge-active" stroke-dasharray="3 3" />
+                                {/* Tree 1 */}
+                                <path d="M84 38 L58 76 M84 38 L84 78 M84 38 L110 76" class="svg-edge" />
+                                <circle cx="84" cy="38" r="8" class="svg-node-active" />
+                                <circle cx="58" cy="76" r="6" class="svg-node" />
+                                <circle cx="84" cy="78" r="6" class="svg-node" />
+                                <circle cx="110" cy="76" r="6" class="svg-node" />
+                                {/* Tree 2 */}
+                                <path d="M196 42 L174 76 M196 42 L218 76" class="svg-edge-active" />
+                                <circle cx="196" cy="42" r="8" class="svg-node-accent" />
+                                <circle cx="174" cy="76" r="6" class="svg-node" />
+                                <circle cx="218" cy="76" r="6" class="svg-node" />
+                            </svg>
+                        )}
+
+                        {cat.id === "math" && (
+                            <svg viewBox="0 0 280 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                {/* Axis */}
+                                <path d="M26 86 H254" class="svg-edge" />
+                                {/* NTT / Convolution wave */}
+                                <path
+                                    d="M32 82 C 56 26, 84 26, 108 66 C 128 96, 152 20, 178 44 C 202 66, 224 28, 248 58"
+                                    class="svg-edge-active"
+                                />
+                                {/* Sample points (discrete modular points) */}
+                                <line x1="68" y1="42" x2="68" y2="86" class="svg-stem" />
+                                <line x1="108" y1="66" x2="108" y2="86" class="svg-stem" />
+                                <line x1="158" y1="36" x2="158" y2="86" class="svg-stem" />
+                                <line x1="204" y1="54" x2="204" y2="86" class="svg-stem" />
+                                <circle cx="68" cy="42" r="4.5" class="svg-node-active" />
+                                <circle cx="108" cy="66" r="4.5" class="svg-node" />
+                                <circle cx="158" cy="36" r="5" class="svg-node-accent" />
+                                <circle cx="204" cy="54" r="4.5" class="svg-node-active" />
+                                <text x="42" y="28" class="svg-mono-label">mod 998244353</text>
+                            </svg>
+                        )}
+
+                        {cat.id === "strings" && (
+                            <svg viewBox="0 0 280 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                {/* Character cells */}
+                                {["A", "R", "C", "A", "N", "E", "T", "S"].map((ch, idx) => {
+                                    const x = 24 + idx * 29;
+                                    const inWindow = idx >= 2 && idx <= 5;
+                                    return (
+                                        <g>
+                                            <rect
+                                                x={x}
+                                                y="42"
+                                                width="25"
+                                                height="30"
+                                                rx="5"
+                                                class={inWindow ? "svg-node-active" : "svg-node"}
+                                            />
+                                            <text
+                                                x={x + 12.5}
+                                                y="61"
+                                                text-anchor="middle"
+                                                class={inWindow ? "svg-label-strong" : "svg-mono-label"}
+                                            >
+                                                {ch}
+                                            </text>
+                                        </g>
+                                    );
+                                })}
+                                {/* Rolling hash sliding window frame */}
+                                <rect x="78" y="36" width="120" height="42" rx="8" class="svg-window" />
+                                <path d="M138 78 V94" class="svg-edge-active" />
+                                <text x="138" y="106" text-anchor="middle" class="svg-mono-label">hash(S[2..6))</text>
+                            </svg>
+                        )}
+
+                        {cat.id === "geometry" && (
+                            <svg viewBox="0 0 280 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                {/* Coordinate grid */}
+                                <path
+                                    d="M44 22 V98 M82 22 V98 M120 22 V98 M158 22 V98 M196 22 V98 M234 22 V98"
+                                    class="svg-grid"
+                                />
+                                <path
+                                    d="M36 28 H244 M36 52 H244 M36 76 H244 M36 98 H244"
+                                    class="svg-grid"
+                                />
+                                {/* Highlighted grid cells */}
+                                <rect x="82" y="52" width="38" height="24" class="svg-cell-highlight" />
+                                <rect x="158" y="28" width="38" height="24" class="svg-cell-highlight" />
+                                {/* Vector arrow */}
+                                <path d="M82 76 L196 28" class="svg-edge-active" />
+                                <path d="M185 26 L196 28 L191 38" class="svg-edge-active" />
+                                <circle cx="82" cy="76" r="4.5" class="svg-node-active" />
+                                <circle cx="196" cy="28" r="4.5" class="svg-node-accent" />
+                            </svg>
+                        )}
+                    </div>
+
+                    <div class="arcane-card-body">
+                        <h3>{cat.title}</h3>
+                        <p>{cat.description}</p>
+                    </div>
+
+                    <ul class="arcane-pill-list">
+                        {cat.modules.map((mod) => (
+                            <li>
+                                <a href={`${base}/${mod.slug}/`} class="arcane-pill">
+                                    {mod.name}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </article>
+            ))
+        }
+    </div>
+</section>
+
+<style>
+    .arcane-showcase {
+        margin-block: 1.5rem 3.5rem;
+    }
+
+    .arcane-section-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem 2rem;
+        margin-block-end: 1.75rem;
+    }
+
+    .arcane-section-header h2 {
+        margin: 0 0 0.45rem;
+        font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--sl-color-white);
+        line-height: 1.25;
+    }
+
+    .arcane-section-lead {
+        margin: 0;
+        max-inline-size: 62ch;
+        font-size: var(--sl-text-sm);
+        color: var(--sl-color-gray-2);
+        line-height: 1.65;
+    }
+
+    .arcane-all-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.45rem 0.9rem;
+        border: 1px solid var(--sl-color-hairline-light);
+        border-radius: 0.5rem;
+        font-size: var(--sl-text-sm);
+        font-weight: 500;
+        color: var(--sl-color-white);
+        text-decoration: none;
+        background-color: var(--sl-color-gray-6);
+        transition:
+            border-color 0.18s ease,
+            background-color 0.18s ease,
+            color 0.18s ease;
+    }
+
+    .arcane-all-link:hover,
+    .arcane-all-link:focus-visible {
+        border-color: var(--sl-color-accent);
+        background-color: var(--sl-color-accent-low);
+        color: var(--sl-color-accent-high);
+    }
+
+    .arcane-bento {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+        gap: 1.15rem;
+    }
+
+    .arcane-card {
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+        gap: 0.9rem;
+        padding: 1.1rem;
+        border: 1px solid var(--sl-color-hairline-light);
+        border-radius: 0.85rem;
+        background-color: color-mix(in oklch, var(--sl-color-gray-6) 55%, var(--sl-color-bg));
+        transition:
+            border-color 0.2s ease,
+            background-color 0.2s ease;
+    }
+
+    .arcane-card:hover {
+        border-color: color-mix(in oklch, var(--sl-color-accent) 60%, var(--sl-color-hairline-light));
+        background-color: color-mix(in oklch, var(--sl-color-gray-6) 80%, var(--sl-color-bg));
+    }
+
+    .arcane-diagram {
+        position: relative;
+        border: 1px solid var(--sl-color-hairline);
+        border-radius: 0.6rem;
+        background:
+            radial-gradient(
+                circle at 80% 20%,
+                color-mix(in oklch, var(--arcane-logo-accent) 13%, transparent),
+                transparent 65%
+            ),
+            var(--sl-color-bg);
+        padding: 0.5rem;
+        overflow: clip;
+    }
+
+    .arcane-diagram svg {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: 280 / 116;
+    }
+
+    .arcane-complexity {
+        position: absolute;
+        inset-block-start: 0.45rem;
+        inset-inline-end: 0.55rem;
+        padding: 0.1rem 0.45rem;
+        border-radius: 0.35rem;
+        border: 1px solid var(--sl-color-hairline);
+        background-color: color-mix(in oklch, var(--sl-color-bg) 82%, transparent);
+        font-family: var(--sl-font-mono);
+        font-size: 0.7rem;
+        color: var(--sl-color-gray-2);
+        pointer-events: none;
+    }
+
+    .arcane-card-body h3 {
+        margin: 0 0 0.35rem;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--sl-color-white);
+        line-height: 1.35;
+    }
+
+    .arcane-card-body p {
+        margin: 0;
+        font-size: var(--sl-text-sm);
+        color: var(--sl-color-gray-2);
+        line-height: 1.55;
+    }
+
+    .arcane-pill-list {
+        display: flex;
+        flex-wrap: wrap;
+        flex-wrap: balance;
+        align-content: flex-start;
+        gap: 0.4rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .arcane-pill {
+        display: inline-block;
+        padding: 0.2rem 0.55rem;
+        border: 1px solid var(--sl-color-hairline-light);
+        border-radius: 0.4rem;
+        background-color: var(--sl-color-bg);
+        font-family: var(--sl-font-mono);
+        font-size: 0.76rem;
+        line-height: 1.4;
+        color: var(--sl-color-gray-1);
+        text-decoration: none;
+        transition:
+            border-color 0.16s ease,
+            color 0.16s ease,
+            background-color 0.16s ease;
+    }
+
+    .arcane-pill:hover,
+    .arcane-pill:focus-visible {
+        border-color: var(--sl-color-accent);
+        background-color: var(--sl-color-accent-low);
+        color: var(--sl-color-accent-high);
+    }
+
+    /* SVG Diagram Tokens */
+    .arcane-diagram .svg-edge {
+        stroke: var(--sl-color-gray-4);
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .arcane-diagram .svg-edge-active {
+        stroke: var(--sl-color-accent);
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .arcane-diagram .svg-range {
+        stroke: var(--arcane-signal);
+        stroke-width: 2;
+        stroke-linecap: round;
+    }
+
+    .arcane-diagram .svg-range-dot {
+        fill: var(--arcane-signal);
+    }
+
+    .arcane-diagram .svg-node {
+        fill: var(--sl-color-gray-6);
+        stroke: var(--sl-color-gray-4);
+        stroke-width: 1.4;
+    }
+
+    .arcane-diagram .svg-node-active {
+        fill: var(--sl-color-accent-low);
+        stroke: var(--sl-color-accent);
+        stroke-width: 1.7;
+    }
+
+    .arcane-diagram .svg-node-accent {
+        fill: color-mix(in oklch, var(--arcane-logo-accent) 26%, var(--sl-color-bg));
+        stroke: var(--arcane-logo-accent);
+        stroke-width: 1.7;
+    }
+
+    .arcane-diagram .svg-cluster {
+        fill: color-mix(in oklch, var(--sl-color-gray-6) 55%, transparent);
+        stroke: var(--sl-color-hairline-light);
+        stroke-width: 1.3;
+        stroke-dasharray: 4 3;
+    }
+
+    .arcane-diagram .svg-cluster-accent {
+        fill: color-mix(in oklch, var(--sl-color-accent) 8%, transparent);
+        stroke: color-mix(in oklch, var(--sl-color-accent) 45%, transparent);
+        stroke-width: 1.3;
+        stroke-dasharray: 4 3;
+    }
+
+    .arcane-diagram .svg-stem {
+        stroke: color-mix(in oklch, var(--sl-color-accent) 45%, transparent);
+        stroke-width: 1.2;
+        stroke-dasharray: 2 2;
+    }
+
+    .arcane-diagram .svg-window {
+        fill: color-mix(in oklch, var(--sl-color-accent) 8%, transparent);
+        stroke: var(--arcane-signal);
+        stroke-width: 1.5;
+        stroke-dasharray: 4 3;
+    }
+
+    .arcane-diagram .svg-grid {
+        stroke: var(--sl-color-hairline);
+        stroke-width: 1;
+    }
+
+    .arcane-diagram .svg-cell-highlight {
+        fill: color-mix(in oklch, var(--sl-color-accent) 16%, transparent);
+    }
+
+    .arcane-diagram .svg-label-strong {
+        fill: var(--sl-color-white);
+        font-family: var(--sl-font-mono);
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .arcane-diagram .svg-mono-label {
+        fill: var(--sl-color-gray-3);
+        font-family: var(--sl-font-mono);
+        font-size: 10px;
+    }
+</style>
