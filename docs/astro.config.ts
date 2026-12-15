@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import rehypeKatex from "rehype-katex";
+import remarkBreaks from "remark-breaks";
 import remarkMath from "remark-math";
 import starlightTypeDoc, { typeDocSidebarGroup } from "starlight-typedoc";
 import { OptionDefaults } from "typedoc";
@@ -9,7 +10,7 @@ export default defineConfig({
     site: "https://axt-studio.github.io",
     base: "/Arcane",
     markdown: {
-        remarkPlugins: [remarkMath],
+        remarkPlugins: [remarkMath, remarkBreaks],
         rehypePlugins: [rehypeKatex],
     },
     integrations: [
