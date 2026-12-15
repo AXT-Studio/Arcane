@@ -1,5 +1,9 @@
 # AyaExpTech Arcane
 
+<p align="center">
+  <img width="256" height="256" src="https://axtech.dev/icons/AyaExpTech/arcane.svg" />
+</p>
+
 AyaExpTech Arcane (`/éɪéksték ɑːkéin/`のように発音)は、主に競技プログラミングに向けた、データ構造やアルゴリズムを提供するTypeScriptライブラリです。
 
 ## License
