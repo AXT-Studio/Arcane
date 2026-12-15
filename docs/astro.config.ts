@@ -15,6 +15,7 @@ export default defineConfig({
     integrations: [
         starlight({
             title: "Arcane",
+            favicon: "https://axtech.dev/icons/AyaExpTech/ayaexptech.svg",
             defaultLocale: "root",
             locales: {
                 root: {
@@ -29,7 +30,31 @@ export default defineConfig({
                     href: "https://github.com/AXT-Studio/Arcane",
                 },
             ],
-            customCss: ["katex/dist/katex.min.css"],
+            head: [
+                {
+                    tag: "link",
+                    attrs: {
+                        rel: "preconnect",
+                        href: "https://fonts.googleapis.com",
+                    },
+                },
+                {
+                    tag: "link",
+                    attrs: {
+                        rel: "preconnect",
+                        href: "https://fonts.gstatic.com",
+                        crossorigin: "",
+                    },
+                },
+                {
+                    tag: "link",
+                    attrs: {
+                        rel: "stylesheet",
+                        href: "https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;600;700&family=M+PLUS+1+Code:wght@400;500;600;700&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap",
+                    },
+                },
+            ],
+            customCss: ["katex/dist/katex.min.css", "./src/styles/custom.css"],
             plugins: [
                 starlightTypeDoc({
                     entryPoints: ["../src/mod.ts"],
