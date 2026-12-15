@@ -19,6 +19,8 @@
     --sl-color-accent-low: oklch(0.24 0.075 var(--brand-hue));
     --sl-color-accent: oklch(0.62 0.21 var(--brand-hue));
     --sl-color-accent-high: oklch(0.84 0.13 var(--brand-hue));
+    --arcane-logo-accent: oklch(0.68 0.16 253.3);
+    --arcane-signal: oklch(0.76 0.13 200);
 
     --sl-color-bg: var(--sl-color-black);
     --sl-color-bg-nav: color-mix(in oklch, var(--sl-color-black) 82%, transparent);
@@ -49,6 +51,8 @@
     --sl-color-accent-low: oklch(0.935 0.042 var(--brand-hue));
     --sl-color-accent: oklch(0.52 0.21 var(--brand-hue));
     --sl-color-accent-high: oklch(0.36 0.17 var(--brand-hue));
+    --arcane-logo-accent: oklch(0.55 0.17 253.3);
+    --arcane-signal: oklch(0.52 0.14 205);
 
     --sl-color-bg: var(--sl-color-black);
     --sl-color-bg-nav: color-mix(in oklch, var(--sl-color-black) 85%, transparent);
@@ -161,4 +165,189 @@ main .content-panel:not(:has(.hero)) h1#_top::before,
 .sl-markdown-content hr:not(:where(.not-content *)) {
     margin-block: 2.5rem;
     border-bottom: 1px solid var(--sl-color-hairline-light);
+}
+
+/* ======================================================
+   Landing page (splash template) hero & quickstart
+   ====================================================== */
+
+[data-has-hero] .page {
+    background:
+        radial-gradient(
+            ellipse 75% 42% at 68% 8%,
+            color-mix(in oklch, var(--arcane-logo-accent) 16%, transparent),
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse 55% 36% at 24% 12%,
+            color-mix(in oklch, var(--sl-color-accent) 12%, transparent),
+            transparent 72%
+        ),
+        var(--sl-color-bg);
+}
+
+[data-has-hero] .hero {
+    padding-block: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.75rem);
+}
+
+[data-has-hero] .hero .hero-html {
+    width: min(100%, 23rem);
+}
+
+.arcane-hero-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: min(100%, 22.5rem);
+    aspect-ratio: 1;
+    margin-inline: auto;
+}
+
+.arcane-hero-backdrop {
+    grid-area: 1 / 1;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+}
+
+.arcane-hero-backdrop .hero-grid {
+    stroke: var(--sl-color-hairline-light);
+    stroke-width: 1;
+    opacity: 0.7;
+}
+
+.arcane-hero-backdrop .hero-ring {
+    stroke: color-mix(in oklch, var(--sl-color-accent) 32%, var(--sl-color-hairline-light));
+    stroke-width: 1.25;
+}
+
+.arcane-hero-backdrop .hero-ring-dashed {
+    stroke: color-mix(in oklch, var(--arcane-logo-accent) 42%, transparent);
+    stroke-width: 1.25;
+    stroke-dasharray: 5 6;
+}
+
+.arcane-hero-backdrop .hero-constellation {
+    stroke: color-mix(in oklch, var(--sl-color-accent) 45%, transparent);
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.arcane-hero-backdrop .hero-dot {
+    fill: var(--sl-color-gray-4);
+}
+
+.arcane-hero-backdrop .hero-dot-accent {
+    fill: var(--arcane-logo-accent);
+}
+
+.arcane-hero-backdrop .hero-dot-signal {
+    fill: var(--arcane-signal);
+}
+
+.arcane-hero-emblem {
+    grid-area: 1 / 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 62%;
+    aspect-ratio: 1;
+}
+
+.arcane-hero-emblem::before {
+    content: "";
+    position: absolute;
+    inset: -16%;
+    border-radius: 999px;
+    background: radial-gradient(
+        circle,
+        color-mix(in oklch, var(--arcane-logo-accent) 34%, transparent) 0%,
+        color-mix(in oklch, var(--sl-color-accent) 16%, transparent) 48%,
+        transparent 74%
+    );
+    filter: blur(18px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.arcane-hero-emblem img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    filter: drop-shadow(
+        0 16px 28px color-mix(in oklch, var(--arcane-logo-accent) 26%, transparent)
+    );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .arcane-hero-emblem img {
+        animation: arcane-emblem-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes arcane-emblem-enter {
+        from {
+            opacity: 0;
+            transform: translateY(10px) scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+}
+
+/* Quickstart section */
+.arcane-quickstart {
+    margin-block: 0 3rem;
+}
+
+.arcane-quickstart-header {
+    margin-block-end: 1.5rem;
+}
+
+.arcane-quickstart-header h2 {
+    margin: 0 0 0.45rem;
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--sl-color-white);
+    line-height: 1.25;
+}
+
+.arcane-quickstart-header p {
+    margin: 0;
+    max-inline-size: 62ch;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+    line-height: 1.65;
+}
+
+.arcane-quickstart-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+.arcane-quickstart-pane {
+    min-inline-size: 0;
+    margin-block: 0;
+    padding: 1.2rem 1.25rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.85rem;
+    background-color: color-mix(in oklch, var(--sl-color-gray-6) 45%, var(--sl-color-bg));
+}
+
+.arcane-pane-title {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+}
+
+.arcane-quickstart-pane starlight-tabs {
+    margin-block: 0;
 }

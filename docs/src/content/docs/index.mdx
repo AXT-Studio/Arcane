@@ -4,6 +4,48 @@ description: 主に競技プログラミングに向けた、データ構造や�
 template: splash
 hero:
     tagline: 主に競技プログラミングに向けた、データ構造やアルゴリズムを提供する TypeScript ライブラリ
+    image:
+        html: |
+            <div class="arcane-hero-stage">
+                <svg class="arcane-hero-backdrop" viewBox="0 0 360 360" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="arcane-hero-fade" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="white" stop-opacity="1" />
+                            <stop offset="72%" stop-color="white" stop-opacity="0.55" />
+                            <stop offset="100%" stop-color="white" stop-opacity="0" />
+                        </radialGradient>
+                        <mask id="arcane-hero-mask">
+                            <rect width="360" height="360" fill="url(#arcane-hero-fade)" />
+                        </mask>
+                    </defs>
+                    <g mask="url(#arcane-hero-mask)">
+                        <path class="hero-grid" d="M60 0V360 M120 0V360 M180 0V360 M240 0V360 M300 0V360 M0 60H360 M0 120H360 M0 180H360 M0 240H360 M0 300H360" />
+                        <circle cx="180" cy="180" r="144" class="hero-ring" />
+                        <circle cx="180" cy="180" r="106" class="hero-ring-dashed" />
+                        <path class="hero-constellation" d="M64 112 L116 74 L180 48 L248 76 L296 122 M72 252 L126 286 L180 308 L238 286 L292 246" />
+                        <circle cx="64" cy="112" r="3.5" class="hero-dot" />
+                        <circle cx="116" cy="74" r="4" class="hero-dot-accent" />
+                        <circle cx="180" cy="48" r="4.5" class="hero-dot-signal" />
+                        <circle cx="248" cy="76" r="4" class="hero-dot-accent" />
+                        <circle cx="296" cy="122" r="3.5" class="hero-dot" />
+                        <circle cx="72" cy="252" r="3.5" class="hero-dot" />
+                        <circle cx="126" cy="286" r="4" class="hero-dot-accent" />
+                        <circle cx="180" cy="308" r="4" class="hero-dot-signal" />
+                        <circle cx="238" cy="286" r="4" class="hero-dot-accent" />
+                        <circle cx="292" cy="246" r="3.5" class="hero-dot" />
+                    </g>
+                </svg>
+                <div class="arcane-hero-emblem">
+                    <img
+                        src="https://axtech.dev/icons/AyaExpTech/arcane.svg"
+                        alt="AyaExpTech Arcane ロゴ"
+                        width="240"
+                        height="240"
+                        fetchpriority="high"
+                        decoding="async"
+                    />
+                </div>
+            </div>
     actions:
         - text: はじめる
           link: /Arcane/guides/getting-started/
@@ -11,5 +53,94 @@ hero:
         - text: API リファレンス
           link: /Arcane/api/readme/
           icon: open-book
-          variant: minimal
+          variant: secondary
 ---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import LandingHighlights from "../../components/LandingHighlights.astro";
+import LandingShowcase from "../../components/LandingShowcase.astro";
+
+<LandingHighlights />
+
+<LandingShowcase />
+
+<div class="arcane-quickstart">
+    <div class="arcane-quickstart-header not-content">
+        <h2>すぐに使い始める</h2>
+        <p>
+            JSR から 1 コマンドで追加できます。ブラウザや esm.sh 経由のインポートにも対応しています。
+        </p>
+    </div>
+
+    <div class="arcane-quickstart-grid">
+        <div class="arcane-quickstart-pane">
+            <h3 class="arcane-pane-title not-content">インストール</h3>
+            <Tabs>
+                <TabItem label="pnpm">
+                    ```sh
+                    pnpm add jsr:@ayaexptech/arcane
+                    ```
+                </TabItem>
+                <TabItem label="Vite+">
+                    ```sh
+                    vp add jsr:@ayaexptech/arcane
+                    ```
+                </TabItem>
+                <TabItem label="npm">
+                    ```sh
+                    npx jsr add @ayaexptech/arcane
+                    ```
+                </TabItem>
+                <TabItem label="Bun">
+                    ```sh
+                    bunx jsr add @ayaexptech/arcane
+                    ```
+                </TabItem>
+                <TabItem label="esm.sh">
+                    ```ts
+                    import { SegmentTree } from "https://esm.sh/jsr/@ayaexptech/arcane";
+                    ```
+                </TabItem>
+            </Tabs>
+        </div>
+
+        <div class="arcane-quickstart-pane">
+            <h3 class="arcane-pane-title not-content">コード例</h3>
+            <Tabs>
+                <TabItem label="SegmentTree">
+                    ```ts
+                    import { SegmentTree } from "@ayaexptech/arcane";
+
+                    // 区間最大値を O(log N) で求めるセグメント木
+                    const seg = new SegmentTree(-Infinity, (a, b) => Math.max(a, b), 4, [3, 1, 4, 1]);
+                    seg.set(1, 9);
+                    console.log(seg.query(0, 3)); // => 9
+                    ```
+                </TabItem>
+                <TabItem label="DisjointSet">
+                    ```ts
+                    import { DisjointSet } from "@ayaexptech/arcane";
+
+                    // 素集合データ構造 (Union-Find) — ならし O(α(N))
+                    const dsu = new DisjointSet(5);
+                    dsu.union(0, 1);
+                    dsu.union(1, 2);
+                    console.log(dsu.find(0) === dsu.find(2)); // => true
+                    console.log(dsu.componentCount); // => 3
+                    ```
+                </TabItem>
+                <TabItem label="BinarySearch">
+                    ```ts
+                    import { BinarySearch, CompareFn } from "@ayaexptech/arcane";
+
+                    // ソート済み配列上の二分探索 — O(log N)
+                    const arr = [1, 3, 5, 7, 9];
+                    const idx = BinarySearch.lower_bound(arr, 4, CompareFn.number_asc);
+                    console.log(idx); // => 2
+                    ```
+                </TabItem>
+            </Tabs>
+        </div>
+    </div>
+
+</div>

@@ -16,7 +16,10 @@ export default defineConfig({
     integrations: [
         starlight({
             title: "Arcane",
-            favicon: "https://axtech.dev/icons/AyaExpTech/ayaexptech.svg",
+            favicon: "https://axtech.dev/icons/AyaExpTech/arcane.svg",
+            components: {
+                SiteTitle: "./src/components/SiteTitle.astro",
+            },
             defaultLocale: "root",
             locales: {
                 root: {
