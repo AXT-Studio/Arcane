@@ -13,10 +13,13 @@ const modPow = (a: number, n: number, m: number) => {
 /**
  * 文字列のRolling Hashを計算する計算機を(インスタンスとして)提供するクラスです。
  * 文字列に対する直接のRolling Hashの計算の他、差分更新(左右の1文字追加・削除)の結果を計算することもできます。
- * 2整数の組(m, h)が必要で、(m, h)の選び方によってはハッシュの衝突耐性が大きく下がります。
- * また、多数の文字列を比較する場合は単独では衝突耐性が不十分であるため、そのような用途では異なる(m, h)の組を用意して2つ比較すべきです。
  *
- * @since 1.5.0
+ * @summary - Rolling hash calculator for strings supporting incremental updates and concatenation.
+ * @since - Introduced in v1.5.0
+ *
+ * @remarks
+ * - 2整数の組(m, h)が必要で、(m, h)の選び方によってはハッシュの衝突耐性が大きく下がります。
+ * - 多数の文字列を比較する場合は単独では衝突耐性が不十分であるため、そのような用途では異なる(m, h)の組を用意して2つ比較すべきです。
  */
 export class RollingHash {
     /** 1文字あたりに乗算する値 */
@@ -30,13 +33,18 @@ export class RollingHash {
 
     /**
      * Rolling Hashの計算を行うためのインスタンスを作成します。
-     * `65535 < m < h <= 94906266`を満たす、整数`m`と素数`h`の組を指定する必要があります。
-     * ただし、constructor内でそれらのチェックは行われず、条件を満たさない値を指定した場合エラーなくハッシュが意味を成さなくなる点に留意してください。
-     * (`h`の上限が`94906266`なのは、実装が`(h - 1) ** 2 + (h - 1) <= Number.MAX_SAFE_INTEGER`を前提としているためです)
-     * 指定しなかった場合、デフォルトでは`m = 1000003, h = 94906249`が使用されます。
-     * 2系統目が必要で選定を行いたくない場合は`m = 999983, h = 94906247`を使用することをおすすめします。
      *
-     * 時間計算量: 最悪 O(log h)
+     * @summary - Create a new `RollingHash` instance.
+     * @since - Introduced in v1.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log h), ただしhは法として指定した素数
+     * - 注意点
+     *     - `65535 < m < h <= 94906266`を満たす、整数`m`と素数`h`の組を指定する必要があります。
+     *     - constructor内でそれらのチェックは行われず、条件を満たさない値を指定した場合エラーなくハッシュが意味を成さなくなる点に留意してください。(`h`の上限が`94906266`なのは、実装が`(h - 1) ** 2 + (h - 1) <= Number.MAX_SAFE_INTEGER`を前提としているためです)
+     *     - 指定しなかった場合、デフォルトでは`m = 1000003, h = 94906249`が使用されます。
+     *     - 2系統目が必要で選定を行いたくない場合は`m = 999983, h = 94906247`を使用することをおすすめします。
      *
      * @example
      * ```ts
@@ -46,8 +54,8 @@ export class RollingHash {
      * console.log(rh2.hashOf("abcde")); // (0以上94906247未満の値がログ出力される)
      * ```
      *
-     * @param m - 65536以上h未満の整数
-     * @param h - m+1以上94906266以下の素数
+     * @param [m] - 65536以上h未満の整数
+     * @param [h] - m+1以上94906266以下の素数
      */
     constructor(m: number = 1000003, h: number = 94906249) {
         this.#m = m;
@@ -67,7 +75,12 @@ export class RollingHash {
      * 文字列のハッシュ値を計算します。
      * なお、空文字列のハッシュ値は(m, h)にかかわらず`0`です。
      *
-     * 時間計算量: 最悪 O(|s|) (※|s|はsの長さ)
+     * @summary - Compute the rolling hash of a string.
+     * @since - Introduced in v1.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(|s|), ただし|s|はsの長さ
      *
      * @example
      * ```ts
@@ -89,7 +102,12 @@ export class RollingHash {
     /**
      * すでにハッシュ値がわかっている文字列の末尾に指定の1文字を連結した文字列のハッシュを計算します。
      *
-     * 時間計算量: 最悪 O(1)
+     * @summary - Compute the hash after appending one character to the tail.
+     * @since - Introduced in v1.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -101,7 +119,7 @@ export class RollingHash {
      *
      * @param hash - 足す前の文字列のハッシュ
      * @param char - 末尾に足す文字(先頭の文字以外は無視されます)
-     * @returns ハッシュがhashである文字列の末尾にcharを連結した文字列のハッシュ
+     * @returns - ハッシュがhashである文字列の末尾にcharを連結した文字列のハッシュ
      */
     pushToTail(hash: number, char: string): number {
         return (hash * this.#m + char.charCodeAt(0)) % this.#h;
@@ -110,7 +128,14 @@ export class RollingHash {
     /**
      * すでにハッシュ値がわかっている文字列の先頭に指定の1文字を連結した文字列のハッシュを計算します。
      *
-     * 時間計算量: 償却 O(1)、最悪 O(currentLength)
+     * @summary - Compute the hash after prepending one character to the head.
+     * @since - Introduced in v1.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - 計算結果のキャッシュがまだない場合: worst O(currentLength), ただしcurrentLengthは足す前の文字列の長さ
+     *     - 計算結果のキャッシュが既にある場合: worst O(1)
+     *     - Q回の操作する場合の全体の計算量: worst O(Q + max(currentLength)), ただしmax(currentLength)は足す前の文字列の長さの最大値
      *
      * @example
      * ```ts
@@ -123,7 +148,7 @@ export class RollingHash {
      * @param char - 先頭に足す文字(先頭の文字以外は無視されます)
      * @param hash - 足す前の文字列のハッシュ
      * @param currentLength - 足す前の文字列の長さ (サロゲートペアは2文字カウント。str.lengthを与えればよいです。)
-     * @returns ハッシュがhashである文字列の先頭にcharを連結した文字列のハッシュ
+     * @returns - ハッシュがhashである文字列の先頭にcharを連結した文字列のハッシュ
      */
     pushToHead(char: string, hash: number, currentLength: number): number {
         return (hash + char.charCodeAt(0) * this.#power(currentLength)) % this.#h;
@@ -132,7 +157,12 @@ export class RollingHash {
     /**
      * すでにハッシュ値がわかっている文字列の末尾1文字を削除した文字列のハッシュを計算します。
      *
-     * 時間計算量: 最悪 O(1)
+     * @summary - Compute the hash after removing one character from the tail.
+     * @since - Introduced in v1.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -154,7 +184,14 @@ export class RollingHash {
     /**
      * すでにハッシュ値がわかっている文字列の先頭1文字を削除した文字列のハッシュを計算します。
      *
-     * 時間計算量: 償却 O(1)、最悪 O(currentLength)
+     * @summary - Compute the hash after removing one character from the head.
+     * @since - Introduced in v1.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - 計算結果のキャッシュがまだない場合: worst O(currentLength), ただしcurrentLengthは足す前の文字列の長さ
+     *     - 計算結果のキャッシュが既にある場合: worst O(1)
+     *     - Q回の操作する場合の全体の計算量: worst O(Q + max(currentLength)), ただしmax(currentLength)は足す前の文字列の長さの最大値
      *
      * @example
      * ```ts
@@ -176,7 +213,13 @@ export class RollingHash {
     /**
      * ハッシュがわかっている2つの文字列を連結した文字列のハッシュを計算します。
      *
-     * 時間計算量: 償却 O(1)、最悪 O(lenB)
+     * @summary - Compute the hash of the concatenation of two hashed strings.
+     * @since - Introduced in v1.5.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - 計算結果のキャッシュがまだない場合: worst O(lenB), ただしlenBは末尾側の文字列の長さ
+     *     - 計算結果のキャッシュが既にある場合: worst O(1)
      *
      * @example
      * ```ts
