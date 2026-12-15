@@ -4,43 +4,46 @@
 
 /**
  * 遅延評価セグメント木 (Lazy Segment Tree) です。
- * 長さNの配列に対して、「区間全要素への作用」と「区間の総モノイド積の計算」をいずれもO(log N)で行うことができます。
+ * 長さNの配列に対して、「区間全要素への作用」と「区間の総モノイド積の計算」をいずれも O(log N) で行うことができます。
  *
- * ただし、以下を定義できる必要があります。
- * - 定義するもの
- *     - `S`: 配列の要素の型
- *     - `op`: 集合`S`上の二項演算(op: S × S → S)
- *     - `e`: `op`の単位元となる`S`型の値
- *     - `F`: 作用を行う関数`mapping`がパラメーターとして求める情報の型
- *     - `mapping`: 要素(`S`型)と作用のパラメーター(`F`型)を受け取り、作用適用後の要素(`S`型)を返す関数
- *         - 第3引数として当該要素の担当区間の長さ`len`を受け取ることができます(不要なら受け取らなくてもOK)
- *     - `id`: `mapping`において、"要素を変更しない"ことを表す作用のパラメーター
- *     - `composition`: 2つの作用のパラメーター(`F`型)を1つの作用のパラメーターに合成したものを返す関数
- *         - `(newF: F, oldF: F) => F`を指定します。引数の順序(あとに適用する作用が先に記述される)に注意してください
- * - 満たす必要がある条件
- *     - (`S`, `op`, `e`)はモノイドである。すなわち、以下を満たす
- *         - 任意の(`a: S`, `b: S`, `c: S`)について、`op(a, op(b, c)) === op(op(a, b), c)`を満たす
- *         - 任意の`s: S`について、`op(s, e) === op(e, s) === s`を満たす(ような`e`が存在し、それが指定されている)
- *     - `mapping`は準同型である。すなわち、以下を満たす
- *         - 任意の(`a: S`, `b: S`, `f: F`)について、`mapping(op(a, b), f) === op(mapping(a, f), mapping(b, f))`を満たす
- *             - 第3引数`len`を使う場合、`a`, `b`の担当範囲の長さを`la: number`, `lb: number`として`mapping(op(a, b), f, la + lb) === op(mapping(a, f, la), mapping(b, f, lb))`を満たす
- *     - `mapping`・`composition`には単位元`id`が存在する。すなわち、以下をどちらも満たす(ような`id`が存在し、それが指定されている)
- *         - 任意の`s: S`, `len: number`について、`mapping(s, id, len) === s`を満たす
- *         - 任意の`f: F`について、`composition(id, f) === composition(f, id) === f`を満たす
- *     - `composition`は結合律を満たす。すなわち、以下を満たす
- *         - 任意の(`f: F`, `g: F`, `h: F`)について、`composition(f, composition(g, h)) === composition(composition(f, g), h)`を満たす
- *     - `composition`は正しくパラメーターを合成する。すなわち、以下を満たす
- *         - 任意の(`s: S`, `f1: F`, `f2: F`)について、`mapping(mapping(s, f1), f2) === mapping(s, composition(f2, f1))`を満たす
- *             - `mapping`で`len`を使う場合、`mapping(mapping(s, f1, len), f2, len) === mapping(s, composition(f2, f1), len)`を満たす
- *     - LazySegmentTreeが保持する値(とくにオブジェクト)は、その外側のプログラムや演算、作用などによって破壊されない。例えば……
- *         - `op`, `mapping`, `composition`は純粋関数である。すなわち、引数に副作用を与えない
- *         - 初期値として与えたオブジェクト、get()などで取得した内部の値、`apply()`の第3引数`f`などをあとから書き換えてはいけない
+ * @summary - Lazy propagation segment tree supporting range updates and range queries.
+ * @since - Introduced in v1.0.0
  *
- * 以下の点に注意してください。
+ * @remarks
+ * - ただし、以下を定義できる必要があります。
+ *     - 定義するもの
+ *         - `S`: 配列の要素の型
+ *         - `op`: 集合`S`上の二項演算(op: S × S → S)
+ *         - `e`: `op`の単位元となる`S`型の値
+ *         - `F`: 作用を行う関数`mapping`がパラメーターとして求める情報の型
+ *         - `mapping`: 要素(`S`型)と作用のパラメーター(`F`型)を受け取り、作用適用後の要素(`S`型)を返す関数
+ *             - 第3引数として当該要素の担当区間の長さ`len`を受け取ることができます(不要なら受け取らなくてもOK)
+ *         - `id`: `mapping`において、"要素を変更しない"ことを表す作用のパラメーター
+ *         - `composition`: 2つの作用のパラメーター(`F`型)を1つの作用のパラメーターに合成したものを返す関数
+ *             - `(newF: F, oldF: F) => F`を指定します。引数の順序(あとに適用する作用が先に記述される)に注意してください
+ *     - 満たす必要がある条件
+ *         - (`S`, `op`, `e`)はモノイドである。すなわち、以下を満たす
+ *             - 任意の(`a: S`, `b: S`, `c: S`)について、`op(a, op(b, c)) === op(op(a, b), c)`を満たす
+ *             - 任意の`s: S`について、`op(s, e) === op(e, s) === s`を満たす(ような`e`が存在し、それが指定されている)
+ *         - `mapping`は準同型である。すなわち、以下を満たす
+ *             - 任意の(`a: S`, `b: S`, `f: F`)について、`mapping(op(a, b), f) === op(mapping(a, f), mapping(b, f))`を満たす
+ *                 - 第3引数`len`を使う場合、`a`, `b`の担当範囲の長さを`la: number`, `lb: number`として`mapping(op(a, b), f, la + lb) === op(mapping(a, f, la), mapping(b, f, lb))`を満たす
+ *         - `mapping`・`composition`には単位元`id`が存在する。すなわち、以下をどちらも満たす(ような`id`が存在し、それが指定されている)
+ *             - 任意の`s: S`, `len: number`について、`mapping(s, id, len) === s`を満たす
+ *             - 任意の`f: F`について、`composition(id, f) === composition(f, id) === f`を満たす
+ *         - `composition`は結合律を満たす。すなわち、以下を満たす
+ *             - 任意の(`f: F`, `g: F`, `h: F`)について、`composition(f, composition(g, h)) === composition(composition(f, g), h)`を満たす
+ *         - `composition`は正しくパラメーターを合成する。すなわち、以下を満たす
+ *             - 任意の(`s: S`, `f1: F`, `f2: F`)について、`mapping(mapping(s, f1), f2) === mapping(s, composition(f2, f1))`を満たす
+ *                 - `mapping`で`len`を使う場合、`mapping(mapping(s, f1, len), f2, len) === mapping(s, composition(f2, f1), len)`を満たす
+ *         - LazySegmentTreeが保持する値(とくにオブジェクト)は、その外側のプログラムや演算、作用などによって破壊されない。例えば……
+ *             - `op`, `mapping`, `composition`は純粋関数である。すなわち、引数に副作用を与えない
+ *             - 初期値として与えたオブジェクト、get()などで取得した内部の値、`apply()`の第3引数`f`などをあとから書き換えてはいけない
  * - 配列は0-indexedで管理されます。つまり、最初の要素のindexは`0`、最後の要素のindexは`size - 1`になります。
  * - `S`や`F`がPrimitiveでない場合に発生するオーバーヘッドが、競技プログラミングにおいて実行時間制限を超える原因になることがあります。使用時には十分注意してください。
  *
- * @since 1.0.0
+ * @template S - 配列の要素の型
+ * @template F - 作用を行う関数`mapping`がパラメーターとして求める情報の型
  */
 export class LazySegmentTree<S, F> {
     /** 単位元 */
@@ -67,9 +70,15 @@ export class LazySegmentTree<S, F> {
     /**
      * 新しいLazySegmentTreeインスタンスを生成します。
      * 初期値として配列を与えることができます。初期値の長さが`size`に満たない場合、残りの要素はすべて`e`で初期化されます。
-     * (`e`がオブジェクトで初期化時に各要素が同じオブジェクトへの参照となってほしくない場合は、自力で初期化する必要があります。)
      *
-     * 時間計算量: O(N) (Nはセグメント木のサイズ`size`)
+     * @summary - Create a new `LazySegmentTree` instance.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(N), ただしNはセグメント木のサイズ`size`
+     * - 注意点
+     *     - `e`がオブジェクトで初期化時に各要素が同じオブジェクトへの参照となってほしくない場合は、自力で初期化する必要があります。
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -232,7 +241,12 @@ export class LazySegmentTree<S, F> {
     /**
      * 配列の`l`番目から`r - 1`番目までのすべての要素に、`f`で表される作用を作用させます。
      *
-     * 時間計算量: O(log N) (Nはセグメント木のサイズ)
+     * @summary - Apply action `f` to all elements in `[l, r)`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log N), ただしNはセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -274,7 +288,12 @@ export class LazySegmentTree<S, F> {
     /**
      * 配列の`l`番目から`r - 1`番目までのすべての要素のモノイド積を計算して返します。
      *
-     * 時間計算量: O(log N) (Nはセグメント木のサイズ)
+     * @summary - Compute the monoid product over `[l, r)`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log N), ただしNはセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -286,7 +305,7 @@ export class LazySegmentTree<S, F> {
      *
      * @param l - 区間の左端のindex (0-indexed, 含む)
      * @param r - 区間の右端のindex (0-indexed, 含まない)
-     * @returns 指定された区間の総モノイド積
+     * @returns - 指定された区間の総モノイド積
      */
     query(l: number, r: number): S {
         if (l === r) return this.#e;
@@ -317,7 +336,12 @@ export class LazySegmentTree<S, F> {
     /**
      * 半開区間`[l, r)`のモノイド積で、`l`を固定したときに条件`fn`を満たす最大の`r`を返します。
      *
-     * 時間計算量: O(log N) (Nはセグメント木のサイズ)
+     * @summary - Find the largest `r` such that `fn(query(l, r))` holds.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log N), ただしNはセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -331,8 +355,8 @@ export class LazySegmentTree<S, F> {
      *
      * @param l - 区間の左端のindex (0-indexed, 含む)
      * @param fn - 条件を表す関数
-     * @returns 条件を満たす最大のr (l以上size以下。sizeを返した場合、`r`を`size`まで広げても条件を満たすことを意味します)
-     * @throws `fn(e)`が`true`を返さない場合、および`l`が範囲外の場合に例外をスローします。
+     * @returns - 条件を満たす最大のr (l以上size以下。sizeを返した場合、`r`を`size`まで広げても条件を満たすことを意味します)
+     * @throws {Error} - `fn(e)`が`true`を返さない場合、および`l`が範囲外の場合に例外をスローします。
      */
     maxRight(l: number, fn: (s: S) => boolean): number {
         // fn(e)がtrueであることを確認
@@ -389,9 +413,14 @@ export class LazySegmentTree<S, F> {
     }
 
     /**
-     * 半開区間`[0, r)`のモノイド積で、`r`を固定したときに条件`fn`を満たす最小の`l`を返します。
+     * 半開区間`[l, r)`のモノイド積で、`r`を固定したときに条件`fn`を満たす最小の`l`を返します。
      *
-     * 時間計算量: O(log N) (Nはセグメント木のサイズ)
+     * @summary - Find the smallest `l` such that `fn(query(l, r))` holds.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log N), ただしNはセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -405,8 +434,8 @@ export class LazySegmentTree<S, F> {
      *
      * @param r - 区間の右端のindex (0-indexed, 含まない)
      * @param fn - 条件を表す関数
-     * @returns 条件を満たす最小のl (0以上r以下。0を返した場合、`l`を0まで狭めても条件を満たすことを意味します)
-     * @throws `fn(e)`が`true`を返さない場合、および`r`が範囲外の場合に例外をスローします。
+     * @returns - 条件を満たす最小のl (0以上r以下。0を返した場合、`l`を0まで狭めても条件を満たすことを意味します)
+     * @throws {Error} - `fn(e)`が`true`を返さない場合、および`r`が範囲外の場合に例外をスローします。
      */
     minLeft(r: number, fn: (s: S) => boolean): number {
         // fn(e)がtrueであることを確認
@@ -467,7 +496,12 @@ export class LazySegmentTree<S, F> {
     /**
      * 配列全体のモノイド積を返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Return the monoid product of all elements.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -478,7 +512,7 @@ export class LazySegmentTree<S, F> {
      * console.log(lazySegTree.queryAll()); // => 30 (全体の最大値は30になるため)
      * ```
      *
-     * @returns 配列全体のモノイド積
+     * @returns - 配列全体のモノイド積
      */
     queryAll(): S {
         return this.#data[1];
@@ -488,7 +522,12 @@ export class LazySegmentTree<S, F> {
      * `index`番目の要素に、`f`で表される作用を作用させます。
      * `apply(index, index + 1, f)`のエイリアスです。
      *
-     * 時間計算量: O(log N) (Nはセグメント木のサイズ)
+     * @summary - Apply action `f` to the element at `index`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log N), ただしNはセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -508,7 +547,12 @@ export class LazySegmentTree<S, F> {
      * `index`番目の要素を返します。
      * `query(index, index + 1)`のエイリアスです。
      *
-     * 時間計算量: O(log N) (Nはセグメント木のサイズ)
+     * @summary - Get the element at `index`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log N), ただしNはセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -519,7 +563,7 @@ export class LazySegmentTree<S, F> {
      * ```
      *
      * @param index - 要素のインデックス (0-indexed)
-     * @returns index番目の要素
+     * @returns - index番目の要素
      */
     get(index: number): S {
         const pos = index + this.#size;
@@ -532,7 +576,12 @@ export class LazySegmentTree<S, F> {
     /**
      * `index`番目の要素を`value`に上書きします。
      *
-     * 時間計算量: O(log N) (Nはセグメント木のサイズ)
+     * @summary - Overwrite the element at `index` with `value`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(log N), ただしNはセグメント木のサイズ
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -559,7 +608,12 @@ export class LazySegmentTree<S, F> {
     /**
      * セグメント木のサイズを返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Get the size of the segment tree.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example 作用: 作用の値が現在の値を超えるなら更新 / 区間総積: 区間の最大値
      * ```ts
@@ -567,7 +621,7 @@ export class LazySegmentTree<S, F> {
      * console.log(lazySegTree.size); // => 100 (セグメント木のサイズは100のまま)
      * ```
      *
-     * @returns セグメント木のサイズ
+     * @returns - セグメント木のサイズ
      */
     get size(): number {
         return this.#originalSize;
