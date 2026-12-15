@@ -1,4 +1,5 @@
 :root {
     --sl-font: "Ubuntu", "M PLUS 1", sans-serif;
     --sl-font-mono: "M PLUS 1 Code", monospace;
+    --sl-content-width: 54rem;
 }
