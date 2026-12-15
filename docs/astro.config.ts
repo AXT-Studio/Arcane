@@ -69,6 +69,9 @@ export default defineConfig({
                     typeDoc: {
                         blockTags: [...OptionDefaults.blockTags, "@yields"],
                         useCodeBlocks: true,
+                        parametersFormat: "table",
+                        classPropertiesFormat: "table",
+                        interfacePropertiesFormat: "table",
                     },
                 }),
             ],
