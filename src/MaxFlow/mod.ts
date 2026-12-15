@@ -9,10 +9,11 @@ import { Deque } from "../Deque/mod.ts";
 // ================================================================
 
 /**
- * 最大流問題(Max-Cost Flow Problem)を解くためのクラスです。
+ * 最大流問題(Maximum Flow Problem)を解くためのクラスです。
  * Dinic法を用います。
  *
- * @since 1.0.0
+ * @summary - Maximum flow solver using Dinic's algorithm.
+ * @since - Introduced in v1.0.0
  */
 export class MaxFlow {
     /** v_size := グラフの頂点数 */
@@ -32,7 +33,12 @@ export class MaxFlow {
      * 新しいMaxFlowインスタンスを生成します。
      * 頂点`0`〜`n-1`からなる、頂点数`n`のフローネットワークを初期化します。
      *
-     * 時間計算量: O(V) (Vは頂点数`n`)
+     * @summary - Create a new `MaxFlow` instance with `n` vertices.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(V), ただしVは頂点数`n`
      *
      * @example
      * ```ts
@@ -54,7 +60,12 @@ export class MaxFlow {
      * フローネットワークに、頂点`from`から頂点`to`への容量`cap`の辺を追加します。
      * また、この辺が何番目に追加された辺かを返します。
      *
-     * 時間計算量: O(1)
+     * @summary - Add a directed edge with capacity `cap` and return its edge ID.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - amortized O(1), worst O(V), ただしVは頂点数 (※動的配列`Array`に対する`push`の計算量に依存)
      *
      * @example
      * ```ts
@@ -66,7 +77,7 @@ export class MaxFlow {
      * @param from - 辺の始点番号 (0 <= from < n)
      * @param to - 辺の終点番号 (0 <= to < n, from == toも可)
      * @param cap - 辺の容量 (0 <= cap, cap ∈ ℤ)
-     * @returns 何番目に追加された辺か (0-indexed, getEdgeやchangeEdgeの引数として使用される)
+     * @returns - 何番目に追加された辺か (0-indexed, getEdgeやchangeEdgeの引数として使用される)
      */
     addEdge(from: number, to: number, cap: number): number {
         // 辺の公開index・順辺のdest[from]内のindex・逆辺のdest[to]内のindexを先に確定させておく
@@ -92,10 +103,14 @@ export class MaxFlow {
      * 現在のフローネットワーク(流れ)に対して、頂点`s`から頂点`t`への流量が最大になるようにフローを作ります。
      * (ただし、`max`を指定した場合は`s`→`t`の流量が`max`になった時点でフローの編集を終了します。)
      *
-     * 時間計算量: Vは頂点数、Eは辺数として、以下の通り
-     * - 一般の有向グラフ …… O(V^2 * E)
-     * - 辺の容量がすべて1である場合 …… O((V+E) * √E)
-     * - 辺の容量がすべて1で、かつ多重辺がない場合 …… O((V+E) * min(cbrt(V)^2, √E))
+     * @summary - Push maximum flow (up to `max`) from `s` to `t`.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - 一般の有向グラフ: worst O(V^2 * E), ただしVは頂点数、Eは辺数
+     *     - 辺の容量がすべて1である場合: worst O((V + E) * √E)
+     *     - 辺の容量がすべて1で、かつ多重辺がない場合: worst O((V + E) * min(cbrt(V)^2, √E))
      *
      * @example
      * ```ts
@@ -110,8 +125,8 @@ export class MaxFlow {
      *
      * @param s - フローの始点
      * @param t - フローの終点
-     * @param max - 流量の上限 (デフォルトはInfinity)
-     * @returns 点sから点tへ(追加で)流せた流量 (その流量を流すようなフローの詳細はflow()実行後にminCut()やgetEdge()などで取得可能)
+     * @param [max] - 流量の上限 (デフォルトはInfinity)
+     * @returns - 点sから点tへ(追加で)流せた流量 (その流量を流すようなフローの詳細はflow()実行後にminCut()やgetEdge()などで取得可能)
      * @throws {Error} - 頂点`s`と頂点`t`に同一頂点を指定した場合
      */
     flow(s: number, t: number, max: number = Infinity): number {
@@ -197,7 +212,12 @@ export class MaxFlow {
      * 頂点`i`(0 <= i < n)について、頂点`i`が、最小カットの`s`側の頂点集合に所属するかを取得します。
      * すなわち、(残余グラフにおいて)頂点`s`から頂点`i`まで(残余容量が正の辺だけを通って)到達可能かを返す配列を返します。
      *
-     * 時間計算量: O(V + E) (Vは頂点数、Eは辺数)
+     * @summary - Return the `s`-side reachability array for the minimum cut.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(V + E), ただしVは頂点数、Eは辺数
      *
      * @example
      * ```ts
@@ -213,7 +233,7 @@ export class MaxFlow {
      * ```
      *
      * @param s - 始点
-     * @returns 頂点`i`(0 <= i < n)について、頂点`i`が、最小カットの`s`側の頂点集合に所属するかを表す配列
+     * @returns - 頂点`i`(0 <= i < n)について、頂点`i`が、最小カットの`s`側の頂点集合に所属するかを表す配列
      */
     minCut(s: number): boolean[] {
         const isReachable = Array.from({ length: this.#v_size }, () => false);
@@ -237,7 +257,12 @@ export class MaxFlow {
      * `i`番目に追加された辺の情報(辺が結ぶ頂点、辺の容量、現在の流量)を返します。
      * 戻り値は、`i`番目の辺が、頂点`from`から`to`を結ぶ容量`cap`の辺で、現在の流量が`flow`であることを表します。
      *
-     * 時間計算量: O(1)
+     * @summary - Get the current state of the `i`-th added edge.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
      *
      * @example
      * ```ts
@@ -269,7 +294,12 @@ export class MaxFlow {
      * すべての辺の情報(辺が結ぶ頂点、辺の容量、現在の流量)を、追加された順番で返します。
      * 戻り値の`i`番目の要素は、`i`番目に追加された辺が、頂点`from`から`to`を結ぶ容量`cap`の辺で、現在の流量が`flow`であることを表します。
      *
-     * 時間計算量: O(E) (Eは辺の数)
+     * @summary - Get the current states of all added edges in insertion order.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(E), ただしEは辺の数
      *
      * @example
      * ```ts
@@ -292,9 +322,15 @@ export class MaxFlow {
 
     /**
      * `i`番目に追加した辺の容量を`cap`に、流量を`flow`に(強制的に)変更します。
-     * なお、このメソッドは値の整合性を自動検証しません。通常は`0 <= flow <= cap`となるように値を指定してください。
      *
-     * 時間計算量: O(1)
+     * @summary - Update the capacity and current flow of the `i`-th added edge.
+     * @since - Introduced in v1.0.0
+     *
+     * @remarks
+     * - 時間計算量
+     *     - worst O(1)
+     * - 注意点
+     *     - このメソッドは値の整合性を自動検証しません。通常は`0 <= flow <= cap`となるように値を指定してください。
      *
      * @example
      * ```ts
