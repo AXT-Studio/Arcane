@@ -489,7 +489,7 @@ export class ExtendedMath {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(n), ただしnは引数の個数で、bigintに対する演算がO(1)であることを仮定した場合
+     *     - worst O(n), ただしnは引数の個数で、bigintに対する演算が O(1) であることを仮定した場合
      *
      * @example
      * ```ts
@@ -518,7 +518,7 @@ export class ExtendedMath {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(n), ただしnは引数の個数で、bigintに対する演算がO(1)であることを仮定した場合
+     *     - worst O(n), ただしnは引数の個数で、bigintに対する演算が O(1) であることを仮定した場合
      *
      * @example
      * ```ts
@@ -547,7 +547,7 @@ export class ExtendedMath {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であることを仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であることを仮定した場合
      *
      * @example
      * ```ts
@@ -570,7 +570,7 @@ export class ExtendedMath {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であることを仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であることを仮定した場合
      *
      * @example
      * ```ts
@@ -593,7 +593,7 @@ export class ExtendedMath {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する各種演算をO(1)と仮定した場合。内部では除算・剰余・条件(三項)・加算を1回ずつ行う。
+     *     - worst O(1), ただしbigintに対する各種演算を O(1) と仮定した場合。内部では除算・剰余・条件(三項)・加算を1回ずつ行う。
      * - 注意点
      *     - ECMAScript標準のDivision演算子`/`でbigint同士の計算を行った場合と異なり、剰余が常に非負の数(0以上m未満)になるように商を返します
      *     - 言い換えると「a÷m (1未満の端数は負の無限大方向に丸め)」です。numberでは単にそのように書けば同じ事ができることに留意してください
@@ -665,7 +665,7 @@ export class ExtendedMath {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log m), ただしbigintに対する各種演算をO(1)と仮定した場合。
+     *     - worst O(log m), ただしbigintに対する各種演算を O(1) と仮定した場合。
      * - 注意点
      *     - O(log m) 回程度の再帰呼び出しを行うため、`m`に非常に大きな値を指定する場合はランタイム等のコールスタックサイズ制限に注意してください。
      *
@@ -707,7 +707,7 @@ export class ExtendedMath {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|n| log lcm(n)), ただしbigintに対する各種演算をO(1)と仮定した場合。
+     *     - worst O(|n| log lcm(n)), ただしbigintに対する各種演算を O(1) と仮定した場合。
      * - 注意点
      *     - "法が同じでa_iが異なる"のような自明な例外を除きます。
      *

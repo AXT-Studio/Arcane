@@ -422,7 +422,7 @@ export class DirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)出次数で、`compareFn`1回の計算量をO(1)と仮定した場合
+     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)出次数で、`compareFn`1回の計算量を O(1) と仮定した場合
      *
      * @example
      * ```ts
@@ -979,7 +979,7 @@ export class UndirectedGraph {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)出次数で、`compareFn`1回の計算量をO(1)と仮定した場合
+     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)次数で、`compareFn`1回の計算量を O(1) と仮定した場合
      *
      * @example
      * ```ts
@@ -1439,7 +1439,7 @@ export class WeightedDirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)出次数で、`compareFn`1回の計算量をO(1)と仮定した場合
+     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)出次数で、`compareFn`1回の計算量を O(1) と仮定した場合
      *
      * @example
      * ```ts
@@ -1929,7 +1929,7 @@ export class WeightedUndirectedGraph<W = number> {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)出次数で、`compareFn`1回の計算量をO(1)と仮定した場合
+     *     - worst O(V + ∑deg log deg), ただしdegは(各頂点の)次数で、`compareFn`1回の計算量を O(1) と仮定した場合
      *
      * @example
      * ```ts

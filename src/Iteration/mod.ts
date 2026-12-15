@@ -152,7 +152,7 @@ export class Iteration {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|array|), ただし|array|は配列長で、`callbackFn`1回の計算量がO(1)であると仮定した場合
+     *     - worst O(|array|), ただし|array|は配列長で、`callbackFn`1回の計算量が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -183,7 +183,7 @@ export class Iteration {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|array|), ただし|array|はarrayの長さで、`operator`1回の計算量がO(1)であると仮定した場合
+     *     - worst O(|array|), ただし|array|はarrayの長さで、`operator`1回の計算量が O(1) であると仮定した場合
      * - 注意点
      *     - 関数を指定することで、和以外の累積を行うこともできます。
      *     - 単位元を指定することで、戻り値の配列を半開区間[0, i)の累積にできます。指定がない場合は閉区間[0, i]とします。
@@ -212,7 +212,7 @@ export class Iteration {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|array|), ただし|array|はarrayの長さで、`operator`1回の計算量がO(1)であると仮定した場合
+     *     - worst O(|array|), ただし|array|はarrayの長さで、`operator`1回の計算量が O(1) であると仮定した場合
      * - 注意点
      *     - 関数を指定することで、和以外の累積を行うこともできます。
      *     - 単位元を指定することで、戻り値の配列を半開区間[0, i)の累積にできます。指定がない場合は閉区間[0, i]とします。
@@ -240,7 +240,7 @@ export class Iteration {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(|array|), ただし|array|はarrayの長さで、`operator`1回の計算量がO(1)であると仮定した場合
+     *     - worst O(|array|), ただし|array|はarrayの長さで、`operator`1回の計算量が O(1) であると仮定した場合
      * - 注意点
      *     - 関数を指定することで、和以外の累積を行うこともできます。
      *     - 単位元を指定することで、戻り値の配列を半開区間[0, i)の累積にできます。指定がない場合は閉区間[0, i]とします。
@@ -293,7 +293,7 @@ export class Iteration {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log n), ただしbigintのビットシフト演算がO(1)と仮定した場合
+     *     - worst O(log n), ただしbigintのビットシフト演算が O(1) と仮定した場合
      *
      * @example for-of文における使用
      * ```ts

@@ -399,7 +399,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -423,7 +423,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -448,7 +448,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -470,7 +470,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -493,7 +493,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -519,7 +519,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -544,7 +544,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      * - 注意点
      *     - 戻り値がbigint型`0`, `1`, `-1`ではなくnumber型`0`, `1`, `-1`であることに注意してください。
      *
@@ -581,7 +581,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -632,7 +632,7 @@ export class Vector2DInt {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      * - 注意点
      *     - 零ベクトルの入力は想定されておらず、零ベクトルが入力された場合の結果は未定義です。
      *

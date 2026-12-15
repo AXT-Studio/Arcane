@@ -30,7 +30,7 @@ export class ModOps {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -54,7 +54,7 @@ export class ModOps {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -79,7 +79,7 @@ export class ModOps {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -104,7 +104,7 @@ export class ModOps {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(n), ただしnは引数の数で、bigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(n), ただしnは引数の数で、bigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -132,7 +132,7 @@ export class ModOps {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -157,7 +157,7 @@ export class ModOps {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(1), ただしbigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(1), ただしbigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -182,7 +182,7 @@ export class ModOps {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(n), ただしnは引数の数で、bigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(n), ただしnは引数の数で、bigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -210,7 +210,7 @@ export class ModOps {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log b), ただしbは指数で、bigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(log b), ただしbは指数で、bigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -253,7 +253,7 @@ export class ModOps {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log m), ただしmはこの演算器の法で、bigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(log m), ただしmはこの演算器の法で、bigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
@@ -278,7 +278,7 @@ export class ModOps {
      *
      * @remarks
      * - 時間計算量
-     *     - worst O(log m), ただしmはこの演算器の法で、bigintに対する演算がO(1)であると仮定した場合
+     *     - worst O(log m), ただしmはこの演算器の法で、bigintに対する演算が O(1) であると仮定した場合
      *
      * @example
      * ```ts
