@@ -34,12 +34,8 @@ This project is licensed under the **Zero-Clause BSD License**. See the [LICENSE
 以下のリソースを参照してください。
 
 - [ドキュメントサイト (GitHub Pages)](https://axt-studio.github.io/Arcane/)
-- JSDocコメント
 - [JSRのドキュメントページ](https://jsr.io/@ayaexptech/arcane/doc)
-
-## Usage
-
-[JSRのドキュメントページ](https://jsr.io/@ayaexptech/arcane/doc)及びJSDocコメントを参照してください。
+- JSDocコメント
 
 ## Installation
 
