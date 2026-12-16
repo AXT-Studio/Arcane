@@ -120,6 +120,12 @@ export default defineConfig({
     integrations: [
         mermaid({
             autoTheme: true,
+            mermaidConfig: {
+                fontFamily: "'Ubuntu', 'M PLUS 1', sans-serif",
+                themeVariables: {
+                    fontFamily: "'Ubuntu', 'M PLUS 1', sans-serif",
+                },
+            },
         }),
         starlight({
             title: "Arcane",
@@ -272,7 +278,10 @@ export default defineConfig({
             sidebar: [
                 {
                     label: "Guides",
-                    items: [{ label: "Getting Started", slug: "guides/getting-started" }],
+                    items: [
+                        { label: "Getting Started", slug: "guides/getting-started" },
+                        { label: "Why Arcane?", slug: "guides/why-arcane" },
+                    ],
                 },
                 typeDocSidebarGroup,
             ],

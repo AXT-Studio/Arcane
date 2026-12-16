@@ -4,7 +4,7 @@
 
 /**
  * 双方向キュー (Deque: Double-Ended Queue) です。
- * 両端に対する要素の追加・削除、添字アクセス(参照・置換)、要素数の取得を定数時間で行うことができます。
+ * 両端に対する要素の追加・削除、添字アクセス(参照・置換)、要素数の取得を(償却)定数時間で行うことができます。
  *
  * @summary - Double-Ended Queue (Deque).
  * @since Introduced in v1.0.0
