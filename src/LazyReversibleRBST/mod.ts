@@ -780,17 +780,25 @@ export class LazyReversibleRBST<S, F> {
 
     /**
      * @private
-     * 再帰的に木を走査するためのジェネレーターです。自身とその子孫について、in-orderで走査してyieldします。
+     * 部分木を走査するためのジェネレーターです。自身とその子孫について、in-orderで走査してyieldします。
      *
      * @param node - 走査の開始点となるnode
      * @returns ジェネレーターは、LazyReversibleRBST内のnodeを根とする部分木の範囲の要素を先頭側から順にyieldします
      */
     *#inOrderTraversal(node: RBSTNode<S, F> | null): Generator<S, void, undefined> {
         if (node == null) return;
-        this.#push(node);
-        yield* this.#inOrderTraversal(node.left);
-        yield node.value;
-        yield* this.#inOrderTraversal(node.right);
+        const stack: RBSTNode<S, F>[] = [];
+        let current: RBSTNode<S, F> | null = node;
+        while (current !== null || stack.length > 0) {
+            while (current !== null) {
+                this.#push(current);
+                stack.push(current);
+                current = current.left;
+            }
+            current = stack.pop()!;
+            yield current.value;
+            current = current.right;
+        }
     }
 
     /**
@@ -801,7 +809,7 @@ export class LazyReversibleRBST<S, F> {
      *
      * @remarks
      * - 時間計算量
-     *     - $\mathrm{expected}\ O(N \log N)$, $\mathrm{worst}\ O(N^2)$, ただし $N$ は要素数 (※yieldの再帰呼び出しのコスト)
+     *     - $\mathrm{worst}\ O(N)$, ただし $N$ は要素数
      *
      * @example 作用: 区間加算 / 区間総積: 区間和
      * ```ts
@@ -825,7 +833,7 @@ export class LazyReversibleRBST<S, F> {
      *
      * @remarks
      * - 時間計算量
-     *     - 全要素の反復: $\mathrm{expected}\ O(N \log N)$, $\mathrm{worst}\ O(N^2)$, ただし $N$ は要素数 (※yieldの再帰呼び出しのコスト)
+     *     - 全要素の反復: $\mathrm{worst}\ O(N)$, ただし $N$ は要素数
      *
      * @example for...of ループを用いた反復処理
      * このメソッドが存在することで、`for...of`ループを使用して`LazyReversibleRBST`内の要素を反復処理できます。

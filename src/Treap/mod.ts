@@ -574,17 +574,24 @@ export class Treap<K, V> {
 
     /**
      * @private
-     * 再帰的にTreapを走査するためのジェネレーターです。
-     * 自身とその子孫について、in-orderで走査してyieldします
+     * Treapの部分木を走査するためのジェネレーターです。自身とその子孫について、in-orderで走査してyieldします
      *
      * @param node - 走査の開始点となるノード
      * @returns ジェネレーターは、Treap内の要素をキーの昇順で{ key, value }の形でyieldします。
      */
     *#inOrderTraversal(node: TreapNode<K, V> | null): Generator<{ key: K; value: V }, void, undefined> {
-        if (!node) return;
-        yield* this.#inOrderTraversal(node.left);
-        yield { key: node.key, value: node.value };
-        yield* this.#inOrderTraversal(node.right);
+        if (node == null) return;
+        const stack: TreapNode<K, V>[] = [];
+        let current: TreapNode<K, V> | null = node;
+        while (current !== null || stack.length > 0) {
+            while (current !== null) {
+                stack.push(current);
+                current = current.left;
+            }
+            current = stack.pop()!;
+            yield { key: current.key, value: current.value };
+            current = current.right;
+        }
     }
 
     /**
@@ -596,7 +603,7 @@ export class Treap<K, V> {
      *
      * @remarks
      * - 時間計算量
-     *     - 全要素の反復: $\mathrm{expected}\ O(N \log N)$, $\mathrm{worst}\ O(N^2)$, ただし $N$ は要素数 (※yieldの再帰呼び出しのコスト)
+     *     - 全要素の反復: $\mathrm{worst}\ O(N)$, ただし $N$ は要素数
      * - 注意点
      *     - イテレーターは、Treap内の要素をキーの昇順で列挙します。
      *     - イテレーターは、Treap内の要素を{ key, value }の形でyieldします。
