@@ -5,7 +5,7 @@ description: AyaExpTech Arcane のインストールと基本的な使い方
 
 AyaExpTech Arcane は、主に競技プログラミングに向けたデータ構造やアルゴリズムを提供する TypeScript ライブラリです。
 
-## インストール
+## Install
 
 本ライブラリは[JSR](https://jsr.io/@ayaexptech/arcane)にて公開されています。パッケージ名は `@ayaexptech/arcane` です。
 
@@ -30,8 +30,7 @@ import * as arcane from "https://esm.sh/jsr/@ayaexptech/arcane";
 import { BinarySearch } from "https://esm.sh/jsr/@ayaexptech/arcane";
 ```
 
-:::tip
-コードを直接コピペしないと使えない環境については、[AXT-AyaKoto/axt-arcane-bundler](https://github.com/AXT-AyaKoto/axt-arcane-bundler)を使用することができます。  
-自動で出典コメントが付与されるほか、JavaScriptへの変換(Type Stripping)を一緒に行う機能もあります。
-詳細は[`AXT-AyaKoto/axt-arcane-bundler`のリポジトリ・README](https://github.com/AXT-AyaKoto/axt-arcane-bundler)などを参照してください。
-:::
+> [!TIP]
+> コードを直接コピペしないと使えない環境については、[AXT-AyaKoto/axt-arcane-bundler](https://github.com/AXT-AyaKoto/axt-arcane-bundler)を使用することができます。
+> 自動で出典コメントが付与されるほか、JavaScriptへの変換(Type Stripping)を一緒に行う機能もあります。
+> 詳細は[`AXT-AyaKoto/axt-arcane-bundler`のリポジトリ・README](https://github.com/AXT-AyaKoto/axt-arcane-bundler)などを参照してください。
