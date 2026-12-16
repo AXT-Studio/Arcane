@@ -261,7 +261,7 @@ export class IntervalSet {
      *
      * @remarks
      * - 時間計算量
-     *     - 全要素の反復: $\mathrm{expected}\ O(m \log m)$, $\mathrm{worst}\ O(m^2)$, ただし $m$ は管理対象となっている区間数 (※yieldの再帰呼び出しのコスト)
+     *     - 全要素の反復: $\mathrm{worst}\ O(m)$, ただし $m$ は管理対象となっている区間数
      * - 注意点
      *     - 列挙の途中で管理区間の更新を行った場合の動作は未定義です。
      *
