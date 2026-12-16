@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://axt-studio.github.io/Arcane/sitemap-index.xml
